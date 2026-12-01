@@ -34,16 +34,6 @@ pub struct TradeReceipt {
 /// made the last unit cost several times more than the one after it.
 pub const SHIPPED_SCARCITY_CAP: f64 = 3.5;
 
-/// How long a port refuses to pay more for a good than it charged for it,
-/// under the shipped rules: the day of the purchase and the fortnight after.
-///
-/// Python lifts the cap after three days. By then a bought-out shelf has only
-/// partly restocked, so the goods sold straight back for more than they cost.
-/// Most shelves are back at their usual level within a week. The six with a
-/// restock rate of 0.3 do not restock at all without a market event, and on
-/// those a sale back can still pay once the fortnight is over.
-pub const SHIPPED_SELL_BACK_DAYS: i64 = 14;
-
 pub fn slot_buy_price(
     slot: &crate::model::MarketSlot,
     base_price: i64,
@@ -157,18 +147,26 @@ struct SellWalk {
 /// Each unit is priced at the stock and flood penalty it meets, with the
 /// function that sets the price on the shelf, and then adds itself to both.
 ///
-/// A unit bought at this port within [`SHIPPED_SELL_BACK_DAYS`] cannot be sold
-/// for more than it cost. Its cost is what the hold's books give up when that
-/// one unit leaves, so a lot never pays back more than its cost basis, and a
-/// sale comes to the same silver, and leaves the same cost on the units still
-/// in the hold, however it is split into orders. Rounding the average cost of
-/// each unit on its own let twelve units bought for 91 sell back for 96.
+/// A unit bought at this port can never be sold back to it for more than it
+/// cost, however long the captain waits. Python lifts that cap after three
+/// days, which let a captain buy a shelf out and sell it back into the
+/// shortage. A port-to-port trade is untouched: the cap follows the port the
+/// cargo was bought at.
+///
+/// A unit's cost is what the hold's books give up when that one unit leaves,
+/// so a lot never pays back more than its cost basis, and a sale comes to the
+/// same silver, and leaves the same cost on the units still in the hold,
+/// however it is split into orders. Rounding the average cost of each unit on
+/// its own let twelve units bought for 91 sell back for 96.
+///
+/// A lot that cost nothing was not bought. Pelts hunted in port are the one
+/// case: they carry the port they were taken at, and sell there at the shelf
+/// price like cargo from anywhere else.
 fn walk_sell_curve(
     slot: &crate::model::MarketSlot,
     good: &crate::content::GoodDef,
     pricing: Option<&PricingDef>,
     port_id: &str,
-    day: i64,
     cargo: &mut Vec<CargoItem>,
     qty: i64,
 ) -> SellWalk {
@@ -180,10 +178,12 @@ fn walk_sell_curve(
     // Whether the lot the last unit came from still has units in the hold.
     let mut lot_open = false;
     for _ in 0..qty {
-        let left_in_lot = cargo
+        // The lot the next unit comes from: how many units it holds and
+        // what they cost, before this one leaves.
+        let (left_in_lot, lot_cost) = cargo
             .iter()
             .find(|item| item.good_id == good.id)
-            .map_or(0, |item| item.quantity);
+            .map_or((0, 0), |item| (item.quantity, item.cost_basis));
         let Some(unit_lot) = consume_cargo_fifo(cargo, &good.id, 1).pop() else {
             break;
         };
@@ -196,9 +196,7 @@ fn walk_sell_curve(
             flood,
             true,
         );
-        if unit_lot.acquired_port == port_id
-            && day - unit_lot.acquired_day <= SHIPPED_SELL_BACK_DAYS
-        {
+        if unit_lot.acquired_port == port_id && lot_cost > 0 {
             unit = unit.min(unit_lot.cost_basis.max(0));
         }
         total = total.saturating_add(unit);
@@ -249,20 +247,50 @@ pub fn quote_sell(
             acquired_day: captain.day,
         });
     }
-    let walk = walk_sell_curve(
-        slot,
-        good,
-        pricing,
-        &port.id,
-        captain.day,
-        &mut cargo_copy,
-        qty,
-    );
+    let walk = walk_sell_curve(slot, good, pricing, &port.id, &mut cargo_copy, qty);
     let avg = py_round(walk.total as f64 / qty as f64).max(1);
     Some((walk.total, avg))
 }
 
-/// Advance every port market `days` times.
+/// How far a shelf moves toward its target in one day, before any market
+/// event.
+///
+/// Python moves it by `restock_rate`, faster the further it is from the
+/// target, and rounds the move to whole units. A rate of 0.3 rounds to nothing
+/// at every distance, so such a shelf never refilled unless a market event
+/// happened to fill it. Six shelves have that rate.
+///
+/// `shipped_day` is the day being ticked under the shipped rules, and `None`
+/// under the Python-compatible ones. Under the shipped rules a shelf that is
+/// short, and whose move rounds to nothing, gains one unit every
+/// `round(1 / restock_rate)` days: every third day at 0.3, so an empty shelf
+/// of four refills in twelve days and stays scarce.
+pub(crate) fn restock_step(slot: &crate::model::MarketSlot, shipped_day: Option<i64>) -> i64 {
+    let diff = slot.stock_target - slot.stock_current;
+    if diff == 0 {
+        return 0;
+    }
+    if (diff.abs() as f64) <= slot.restock_rate {
+        return diff;
+    }
+    let mut pull =
+        slot.restock_rate * (1.0 + diff.abs() as f64 / slot.stock_target.max(1) as f64 * 0.5);
+    if diff < 0 {
+        pull = -pull * 0.5;
+    }
+    let step = py_round(pull);
+    if step == 0 && diff > 0 && slot.restock_rate > 0.0 {
+        if let Some(day) = shipped_day {
+            let period = (1.0 / slot.restock_rate).round().max(1.0) as i64;
+            if day.rem_euclid(period) == 0 {
+                return 1;
+            }
+        }
+    }
+    step
+}
+
+/// Advance every port market `days` times, as Python does.
 ///
 /// `current_day == 0` skips seasonal demand, which is what `Session.advance`
 /// does: it calls `tick_markets` without `current_day`.
@@ -271,6 +299,19 @@ pub fn tick_markets(
     days: i64,
     rng: &mut PyRandom,
     current_day: i64,
+) -> Vec<String> {
+    tick_markets_ext(ports, days, rng, current_day, None)
+}
+
+/// [`tick_markets`], with the shipped rules' restock when `shipped_day` is
+/// the first day being ticked. See [`restock_step`]. The random draws are the
+/// same either way.
+pub fn tick_markets_ext(
+    ports: &mut [Port],
+    days: i64,
+    rng: &mut PyRandom,
+    current_day: i64,
+    shipped_day: Option<i64>,
 ) -> Vec<String> {
     let catalog = content::content();
     let mut messages = Vec::new();
@@ -281,20 +322,9 @@ pub fn tick_markets(
             None
         };
         for slot in &mut port.market {
-            for _ in 0..days {
-                let diff = slot.stock_target - slot.stock_current;
-                if diff == 0 {
-                    // Already at target.
-                } else if (diff.abs() as f64) > slot.restock_rate {
-                    let mut pull = slot.restock_rate
-                        * (1.0 + diff.abs() as f64 / slot.stock_target.max(1) as f64 * 0.5);
-                    if diff < 0 {
-                        pull = -pull * 0.5;
-                    }
-                    slot.stock_current += py_round(pull);
-                } else {
-                    slot.stock_current += diff;
-                }
+            for elapsed in 0..days {
+                slot.stock_current +=
+                    restock_step(slot, shipped_day.map(|day| day.saturating_add(elapsed)));
                 if slot.flood_penalty > 0.0 {
                     slot.flood_penalty = 0.0_f64.max(slot.flood_penalty - 0.05);
                 }
@@ -594,7 +624,6 @@ pub fn execute_sell_order(
             good,
             Some(pricing),
             &port.id,
-            captain.day,
             &mut captain.cargo,
             qty,
         );
@@ -667,4 +696,122 @@ pub fn estimate_cost_basis(captain: &Captain, good_id: &str, qty: i64) -> i64 {
 
 pub fn is_contraband(good_id: &str) -> bool {
     CONTRABAND.contains(&good_id)
+}
+
+#[cfg(test)]
+mod restock_tests {
+    use super::*;
+    use crate::model::MarketSlot;
+
+    fn shelf(stock: i64, target: i64, rate: f64) -> MarketSlot {
+        MarketSlot {
+            good_id: "silk".to_string(),
+            stock_current: stock,
+            stock_target: target,
+            restock_rate: rate,
+            local_affinity: 1.0,
+            spread: 0.15,
+            buy_price: 0,
+            sell_price: 0,
+            flood_penalty: 0.0,
+        }
+    }
+
+    /// Restock alone, with no market events, from day 1.
+    fn stock_by_day(mut slot: MarketSlot, days: i64, shipped: bool) -> Vec<i64> {
+        (1..=days)
+            .map(|day| {
+                slot.stock_current += restock_step(&slot, shipped.then_some(day));
+                slot.stock_current
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_shelf_at_rate_point_three_never_refills_in_python() {
+        assert_eq!(stock_by_day(shelf(0, 4, 0.3), 30, false), vec![0; 30]);
+    }
+
+    #[test]
+    fn the_same_shelf_gains_a_unit_every_third_day_under_the_shipped_rules() {
+        assert_eq!(
+            stock_by_day(shelf(0, 4, 0.3), 15, true),
+            [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4]
+        );
+    }
+
+    #[test]
+    fn a_shelf_that_python_restocks_moves_the_same_under_both_rules() {
+        for (stock, target, rate) in [
+            (0, 8, 0.8),
+            (0, 15, 1.5),
+            (3, 10, 1.0),
+            (0, 4, 0.5),
+            (30, 25, 2.5),
+            (9, 4, 0.3),
+            (7, 7, 0.3),
+        ] {
+            assert_eq!(
+                stock_by_day(shelf(stock, target, rate), 20, true),
+                stock_by_day(shelf(stock, target, rate), 20, false),
+                "stock {stock}, target {target}, rate {rate}"
+            );
+        }
+    }
+
+    /// The six shelves the rule is for, in the real world: emptied, then
+    /// ticked for twelve days under each set of rules with the same random
+    /// draws. No other shelf in the game moves differently.
+    #[test]
+    fn only_the_six_slow_shelves_differ_in_the_world() {
+        let world = crate::world::new_game("Ada", "merchant", 42, None).unwrap();
+        let mut python = world.ports.clone();
+        let mut shipped = world.ports.clone();
+        let mut slow = Vec::new();
+        for ports in [&mut python, &mut shipped] {
+            for port in ports.iter_mut() {
+                for slot in &mut port.market {
+                    if slot.restock_rate * 1.5 <= 0.5 {
+                        slot.stock_current = 0;
+                    }
+                }
+            }
+        }
+        let mut python_rng = PyRandom::from_seed(42);
+        let mut shipped_rng = PyRandom::from_seed(42);
+        for day in 1..=12 {
+            tick_markets(&mut python, 1, &mut python_rng, 0);
+            tick_markets_ext(&mut shipped, 1, &mut shipped_rng, 0, Some(day));
+        }
+        for (before, after) in python.iter().zip(&shipped) {
+            for (old, new) in before.market.iter().zip(&after.market) {
+                if old.restock_rate * 1.5 <= 0.5 {
+                    slow.push((
+                        format!("{} {}", before.id, old.good_id),
+                        old.stock_current,
+                        new.stock_current,
+                    ));
+                    assert!(
+                        new.stock_current >= old.stock_current,
+                        "{} {}",
+                        before.id,
+                        old.good_id
+                    );
+                } else {
+                    assert_eq!(
+                        new.stock_current, old.stock_current,
+                        "{} {} moved differently",
+                        before.id, old.good_id
+                    );
+                }
+            }
+        }
+        assert_eq!(slow.len(), 6, "{slow:?}");
+        // Python leaves them empty unless a market event filled them. The
+        // shipped rules bring at least five of the six back onto the shelf.
+        let refilled = slow.iter().filter(|(_, _, stock)| *stock > 0).count();
+        let python_empty = slow.iter().filter(|(_, stock, _)| *stock == 0).count();
+        assert!(refilled >= 5, "{slow:?}");
+        assert!(python_empty >= 3, "{slow:?}");
+    }
 }

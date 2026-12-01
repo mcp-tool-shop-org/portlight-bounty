@@ -10,8 +10,12 @@
 //! - `captains[id=<id>].pricing.<field>` for `buy_price_mult`,
 //!   `sell_price_mult` and `port_fee_mult`, and
 //!   `captains[id=<id>].voyage.provision_burn`, on the captains in
-//!   [`TUNED_CAPTAINS`]. Starting silver, the luxury bonus, holds, ships and
-//!   inspection are not reachable.
+//!   [`TUNED_CAPTAINS`]. The luxury bonus, holds, ships and inspection are
+//!   not reachable.
+//! - `captains[id=<id>].starting_silver`, on the captains in
+//!   [`SILVER_CAPTAINS`]: today the dockhand alone. `tuned` must be a whole
+//!   number above the extract's and at most [`SILVER_MAX_RATIO`] times it. No
+//!   other captain's purse is reachable.
 //! - `captains[id=bounty_hunter].bounty_reward_mult`: the claim reward
 //!   multiplier. The extract has no such field (its value is the default,
 //!   1.0, which the row's `base` must state), and `tuned` must be above 1.0 and
@@ -43,6 +47,14 @@ pub const TUNED_CAPTAINS: [&str; 5] = [
 
 /// Captains the overlay may append to a contract template's `captain_bias`.
 pub const BIAS_CAPTAINS: [&str; 3] = ["dockhand", "merchant_prince", "privateer"];
+
+/// Captains whose starting silver the overlay may raise. The dockhand starts
+/// poorest, and once an order was priced unit by unit its purse no longer
+/// covered a first contract's cargo.
+pub const SILVER_CAPTAINS: [&str; 1] = ["dockhand"];
+
+/// A starting purse may be raised to at most this many times the extract's.
+pub const SILVER_MAX_RATIO: i64 = 2;
 
 /// Captains whose claim reward the overlay may raise.
 pub const REWARD_CAPTAINS: [&str; 1] = ["bounty_hunter"];
@@ -79,6 +91,8 @@ enum Target<'a> {
     Bias { template: &'a str },
     /// `captains[id=..].bounty_reward_mult`
     Reward { id: &'a str },
+    /// `captains[id=..].starting_silver`
+    Silver { id: &'a str },
 }
 
 fn bracket_id<'a>(segment: &'a str, head: &str) -> Option<&'a str> {
@@ -131,6 +145,15 @@ fn parse_path(path: &str) -> Target<'_> {
             );
             Target::Reward { id }
         }
+        [head, "starting_silver"] => {
+            let id = bracket_id(head, "captains")
+                .unwrap_or_else(|| panic!("tuned overlay: path not allowed: {path}"));
+            assert!(
+                SILVER_CAPTAINS.contains(&id),
+                "tuned overlay: captain not allowed: {path}"
+            );
+            Target::Silver { id }
+        }
         [head, field] => {
             let template = bracket_id(head, "contracts")
                 .unwrap_or_else(|| panic!("tuned overlay: path not allowed: {path}"));
@@ -161,6 +184,12 @@ fn number(value: &Value, what: &str, path: &str) -> f64 {
         .unwrap_or_else(|| panic!("tuned overlay: {what} is not a number: {path}"));
     assert!(n.is_finite(), "tuned overlay: {what} is not finite: {path}");
     n
+}
+
+fn whole(value: &Value, what: &str, path: &str) -> i64 {
+    value
+        .as_i64()
+        .unwrap_or_else(|| panic!("tuned overlay: {what} is not a whole number: {path}"))
 }
 
 /// Parses the overlay and checks its shape. Panics on anything outside it.
@@ -220,6 +249,15 @@ pub fn rows(overlay: &Value) -> Vec<Row> {
                 assert!(
                     t > REWARD_MULT_DEFAULT && t <= REWARD_MULT_MAX,
                     "tuned overlay: reward multiplier outside ({REWARD_MULT_DEFAULT}, {REWARD_MULT_MAX}]: {path}"
+                );
+            }
+            Target::Silver { .. } => {
+                let b = whole(base, "base", path);
+                let t = whole(tuned, "tuned", path);
+                let most = b.saturating_mul(SILVER_MAX_RATIO);
+                assert!(
+                    t > b && t <= most,
+                    "tuned overlay: starting silver outside ({b}, {most}]: {path}"
                 );
             }
             Target::Bias { .. } => {
@@ -288,6 +326,21 @@ pub fn apply(base: &Value, overlay: &Value) -> Value {
                     "bounty_reward_mult".to_string(),
                     Value::Number(Number::from_f64(tuned).expect("finite")),
                 );
+                continue;
+            }
+            Target::Silver { id } => {
+                // A whole number in, a whole number out: the purse is an
+                // integer in the content, so it is not rewritten as a float.
+                let captain = find_mut(&mut out, "captains", id, &row.path);
+                let silver = captain
+                    .get_mut("starting_silver")
+                    .unwrap_or_else(|| panic!("tuned overlay: no such field: {}", row.path));
+                assert!(
+                    silver.as_i64() == row.base.as_i64(),
+                    "tuned overlay: base does not match content.json: {}",
+                    row.path
+                );
+                *silver = row.tuned.clone();
                 continue;
             }
             Target::Bias { template } => {

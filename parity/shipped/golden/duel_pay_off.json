@@ -362,9 +362,9 @@
         },
         {
           "good_id": "opium",
-          "stock": 3,
-          "buy_price": 160,
-          "sell_price": 157,
+          "stock": 4,
+          "buy_price": 120,
+          "sell_price": 118,
           "flood_penalty": 0.0
         }
       ]
@@ -552,9 +552,9 @@
         },
         {
           "good_id": "porcelain",
-          "stock": 2,
-          "buy_price": 237,
-          "sell_price": 233,
+          "stock": 3,
+          "buy_price": 158,
+          "sell_price": 155,
           "flood_penalty": 0.0
         }
       ]
@@ -1218,9 +1218,9 @@
         },
         {
           "good_id": "black_powder",
-          "stock": 3,
-          "buy_price": 143,
-          "sell_price": 140,
+          "stock": 4,
+          "buy_price": 107,
+          "sell_price": 105,
           "flood_penalty": 0.0
         }
       ]
@@ -1387,16 +1387,16 @@
         },
         {
           "good_id": "weapons",
-          "stock": 2,
-          "buy_price": 223,
-          "sell_price": 219,
+          "stock": 3,
+          "buy_price": 148,
+          "sell_price": 146,
           "flood_penalty": 0.0
         },
         {
           "good_id": "silk",
-          "stock": 4,
-          "buy_price": 173,
-          "sell_price": 170,
+          "stock": 5,
+          "buy_price": 138,
+          "sell_price": 136,
           "flood_penalty": 0.0
         },
         {

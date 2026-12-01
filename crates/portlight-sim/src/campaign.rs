@@ -129,9 +129,10 @@ pub struct HouseBooks {
     pub credit: Option<CreditBook>,
     /// What is owed on the credit line under the shipped rules: the principal
     /// drawn and the interest accrued. It is taken off the captain's silver
-    /// wherever a victory path asks how rich the captain is, so borrowed
-    /// silver does not win one. Always zero under the Python-compatible
-    /// rules, because Python counts borrowed silver as the captain's own.
+    /// wherever a victory path asks how rich the captain is, and for the
+    /// journal's wealth beat, so borrowed silver wins neither. Always zero
+    /// under the Python-compatible rules, because Python counts borrowed
+    /// silver as the captain's own.
     pub credit_owed: i64,
     /// Silver across counting-house accounts. Counted with carried silver
     /// wherever a reader asks how rich the captain is.

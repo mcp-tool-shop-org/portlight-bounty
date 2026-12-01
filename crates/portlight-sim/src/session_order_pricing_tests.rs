@@ -5,7 +5,7 @@
 //! scripts. These are the rules the game runs with, and Python has no say in
 //! them, so the checks here are properties and not goldens: an order costs the
 //! same however it is split, a price never falls as the shelf empties, and no
-//! amount of buying and selling at one dock makes money within a fortnight.
+//! amount of buying and selling at one dock makes money, however long the wait.
 
 use super::*;
 
@@ -115,8 +115,8 @@ fn can_sell_here(session: &Session, good: &str) -> bool {
     !economy::is_contraband(good) || port.has_feature("black_market")
 }
 
-/// Put `qty` of `good` in the hold as cargo from another port, long ago, so
-/// the same-port sell-back cap does not apply to it.
+/// Put `qty` of `good` in the hold as cargo from another port, so the
+/// same-port sell-back cap does not apply to it.
 fn stow_imported(session: &mut Session, good: &str, qty: i64) {
     session.world.captain.cargo.push(crate::model::CargoItem {
         good_id: good.to_string(),
@@ -421,9 +421,14 @@ fn a_same_day_round_trip_never_makes_money() {
     assert!(checked > 3000, "only {checked} cases were checked");
 }
 
+/// How long the dock-waiting checks wait. The cap they test never lapses, so
+/// this is only how far they look: well past the fortnight a shelf takes to
+/// refill, and past Python's three days ten times over.
+const LONGEST_WAIT: i64 = 30;
+
 /// Buy at a port, wait at the dock, and sell back. Whatever was bought, and
-/// whoever bought it, the sale never brings in more than the purchase cost on
-/// any day of the fortnight that follows.
+/// whoever bought it, the sale never brings in more than the purchase cost,
+/// on the day of the purchase or on any day of the month that follows.
 ///
 /// `take` picks how much of each shelf is bought.
 fn buy_wait_and_sell_back(take: fn(i64) -> i64) -> usize {
@@ -441,7 +446,7 @@ fn buy_wait_and_sell_back(take: fn(i64) -> i64) -> usize {
                 bought.push((good, qty, cost));
             }
             let bought_on = session.world.captain.day;
-            for days in 0..=14 {
+            for days in 0..=LONGEST_WAIT {
                 assert_eq!(
                     session.world.captain.day,
                     bought_on + days,
@@ -466,7 +471,7 @@ fn buy_wait_and_sell_back(take: fn(i64) -> i64) -> usize {
 #[test]
 fn buying_out_a_shelf_and_waiting_never_makes_money() {
     let checked = buy_wait_and_sell_back(|stock| stock);
-    assert!(checked > 15_000, "only {checked} cases were checked");
+    assert!(checked > 30_000, "only {checked} cases were checked");
 }
 
 #[test]
@@ -474,8 +479,43 @@ fn buying_part_of_a_shelf_and_waiting_never_makes_money() {
     let one_unit = buy_wait_and_sell_back(|stock| stock.min(1));
     let half = buy_wait_and_sell_back(|stock| stock / 2);
     assert!(
-        one_unit > 15_000 && half > 15_000,
+        one_unit > 30_000 && half > 30_000,
         "only {one_unit} and {half} cases were checked"
+    );
+}
+
+/// The cap is on what was paid. Pelts hunted in port were not bought there,
+/// so the port pays its shelf price for them, as it would for pelts from
+/// anywhere else.
+#[test]
+fn pelts_hunted_in_port_sell_at_the_shelf_price() {
+    let mut session = docked_at("porto_novo");
+    session.world.captain.cargo.clear();
+    let mut pelts = 0;
+    for _ in 0..40 {
+        session.hunt().unwrap();
+        pelts = economy::cargo_quantity(&session.world.captain.cargo, "pelts");
+        if pelts >= 2 {
+            break;
+        }
+    }
+    assert!(pelts >= 2, "forty hunts brought in {pelts} pelts");
+    let lot = &session.world.captain.cargo[0];
+    assert_eq!(
+        (lot.cost_basis, lot.acquired_port.as_str()),
+        (0, "porto_novo")
+    );
+
+    // What the same pelts fetch when they come from another port.
+    let mut from_elsewhere = session.clone();
+    from_elsewhere.world.captain.cargo.clear();
+    let shelf_price = from_elsewhere.quote_sell("pelts", pelts).unwrap().0;
+    assert!(shelf_price > 0);
+
+    assert_eq!(session.quote_sell("pelts", pelts).unwrap().0, shelf_price);
+    assert_eq!(
+        session.sell("pelts", pelts).unwrap().receipt.total_price,
+        shelf_price
     );
 }
 

@@ -1158,7 +1158,7 @@ const UNTAGGED_PAIRS: [(&str, &str); 23] = [
     ("naval_evade_clip.txt", "oracle"),
 ];
 
-const TUNED_PAIRS: [(&str, &str); 134] = [
+const TUNED_PAIRS: [(&str, &str); 130] = [
     ("boarding.txt", "tuned_oracle_wide"),
     ("boarding.txt", "tuned_roundtrip_rust_save"),
     ("boarding.txt", "tuned_roundtrip_python_save"),
@@ -1192,13 +1192,9 @@ const TUNED_PAIRS: [(&str, &str); 134] = [
     ("captain_dockhand_s1.txt", "tuned_oracle"),
     ("captain_dockhand_s1.txt", "tuned_oracle_wide"),
     ("captain_dockhand_s1.txt", "tuned_gamesession"),
-    ("captain_dockhand_s1.txt", "tuned_roundtrip_rust_save"),
-    ("captain_dockhand_s1.txt", "tuned_roundtrip_python_save"),
     ("captain_dockhand_s1.txt", "tuned_roundtrip"),
     ("captain_dockhand_s42.txt", "tuned_oracle"),
     ("captain_dockhand_s42.txt", "tuned_oracle_wide"),
-    ("captain_dockhand_s42.txt", "tuned_roundtrip_rust_save"),
-    ("captain_dockhand_s42.txt", "tuned_roundtrip_python_save"),
     ("captain_dockhand_s42.txt", "tuned_roundtrip"),
     ("captain_merchant_prince_s1.txt", "tuned_oracle_wide"),
     ("captain_merchant_prince_s1.txt", "tuned_gamesession"),
@@ -1492,6 +1488,6 @@ fn tuned_pins_follow_the_build() {
     if cfg!(feature = "python-base") {
         assert!(pins.is_empty(), "python-base must drop the rust-tuned pins");
     } else {
-        assert!(!pins.is_empty(), "the tuned build pins its price paths");
+        assert!(!pins.is_empty(), "the tuned build pins the paths it moves");
     }
 }

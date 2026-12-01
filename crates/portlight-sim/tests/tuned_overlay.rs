@@ -2,7 +2,8 @@
 
 use portlight_sim::content::{content, overlay_active};
 use portlight_sim::tuned::{
-    apply, base_value, diff_paths, overlay_value, rows, tuned_value, BIAS_CAPTAINS, TUNED_CAPTAINS,
+    apply, base_value, diff_paths, overlay_value, rows, tuned_value, BIAS_CAPTAINS,
+    SILVER_CAPTAINS, SILVER_MAX_RATIO, TUNED_CAPTAINS,
 };
 use serde_json::{json, Value};
 use std::panic::catch_unwind;
@@ -72,12 +73,16 @@ fn overlay_reaches_only_the_allow_list() {
                     "pricing.sell_price_mult",
                     "pricing.port_fee_mult",
                     "voyage.provision_burn",
-                    "bounty_reward_mult"
+                    "bounty_reward_mult",
+                    "starting_silver"
                 ]
                 .iter()
                 .any(|f| path.ends_with(f)),
                 "{path}"
             );
+            if path.ends_with("starting_silver") {
+                assert!(SILVER_CAPTAINS.contains(&id), "{path}");
+            }
         } else {
             assert!(path.starts_with("contracts[id="), "{path}");
             assert!(path.ends_with(".captain_bias"), "{path}");
@@ -90,9 +95,11 @@ fn overlay_reaches_only_the_allow_list() {
 }
 
 #[test]
-fn silver_and_every_other_path_is_refused() {
+fn every_other_path_is_refused() {
     for path in [
-        "captains[id=dockhand].starting_silver",
+        "captains[id=scholar].starting_silver",
+        "captains[id=merchant].starting_silver",
+        "captains[id=dockhand].starting_provisions",
         "captains[id=dockhand].pricing.luxury_sell_bonus",
         "captains[id=dockhand].voyage.speed_bonus",
         "captains[id=dockhand].inspection.seizure_risk",
@@ -109,6 +116,70 @@ fn silver_and_every_other_path_is_refused() {
         assert!(
             catch_unwind(|| apply(&base, &overlay)).is_err(),
             "{path} must be refused"
+        );
+    }
+}
+
+/// The dockhand's purse is the one starting purse the overlay can reach, and
+/// only upward, by a whole number, to at most double.
+#[test]
+fn starting_silver_is_the_dockhands_alone_and_bounded() {
+    let path = "captains[id=dockhand].starting_silver";
+    let base = base_value();
+    let silver_of = |content: &Value, id: &str| {
+        content["captains"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|captain| captain["id"] == id)
+            .unwrap()["starting_silver"]
+            .clone()
+    };
+    let current = silver_of(&base, "dockhand").as_i64().unwrap();
+    assert_eq!(SILVER_CAPTAINS, ["dockhand"]);
+
+    let raised = apply(
+        &base,
+        &overlay_of(json!([{"path": path, "base": current, "tuned": current + 150}])),
+    );
+    // Still a whole number: the content reads the purse as an integer.
+    assert_eq!(silver_of(&raised, "dockhand"), json!(current + 150));
+    assert!(silver_of(&raised, "dockhand").is_i64());
+    let most = current * SILVER_MAX_RATIO;
+    apply(
+        &base,
+        &overlay_of(json!([{"path": path, "base": current, "tuned": most}])),
+    );
+
+    for (tuned, needle) in [
+        (json!(current), "starting silver outside"),
+        (json!(current - 1), "starting silver outside"),
+        (json!(most + 1), "starting silver outside"),
+        (json!(450.5), "not a whole number"),
+        (json!("450"), "not a whole number"),
+    ] {
+        rejects(
+            overlay_of(json!([{"path": path, "base": current, "tuned": tuned}])),
+            needle,
+        );
+    }
+    rejects(
+        overlay_of(json!([{"path": path, "base": current + 1, "tuned": current + 150}])),
+        "base does not match",
+    );
+    for captain in base["captains"].as_array().unwrap() {
+        let id = captain["id"].as_str().unwrap();
+        if id == "dockhand" {
+            continue;
+        }
+        let silver = captain["starting_silver"].as_i64().unwrap();
+        rejects(
+            overlay_of(json!([{
+                "path": format!("captains[id={id}].starting_silver"),
+                "base": silver,
+                "tuned": silver + 50
+            }])),
+            "captain not allowed",
         );
     }
 }
@@ -234,10 +305,10 @@ fn content_follows_the_feature() {
         .as_f64()
         .unwrap();
     assert_eq!(dock.pricing.buy_price_mult, want_buy);
-    // Starting silver is never overlaid.
+    // Starting silver follows the feature too: the extract's under
+    // `python-base`, and the overlay's otherwise.
     for captain in &content().captains {
-        let base = base_value();
-        let silver = base["captains"]
+        let silver = want["captains"]
             .as_array()
             .unwrap()
             .iter()

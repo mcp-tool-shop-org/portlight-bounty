@@ -132,7 +132,12 @@ def levers_for(script: str, overlay_rows: list[dict]) -> str:
         if row["path"].startswith("captains[id="):
             # Rows that change a snapshot value. The claim reward changes only
             # what a claim pays, and no parity script claims as that captain.
-            if ".pricing." not in row["path"] and ".voyage." not in row["path"]:
+            changes_a_snapshot = (
+                ".pricing." in row["path"]
+                or ".voyage." in row["path"]
+                or row["path"].endswith(".starting_silver")
+            )
+            if not changes_a_snapshot:
                 continue
             if captain is None or f"[id={captain}]" in row["path"]:
                 parts.append(f"{row['path']} {row['base']} -> {row['tuned']}")

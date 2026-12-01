@@ -495,7 +495,11 @@ pub fn evaluate_narrative(
     if region == "South Seas" {
         fired.fire("south_seas_discovery", "", "South Seas");
     }
-    if world.captain.silver + books.banked >= 2000 {
+    // Carried plus banked, less what is owed on a credit line: the beat is
+    // for silver the captain has made. `credit_owed` is zero under the
+    // Python-compatible rules, where borrowed silver counts as it does in
+    // Python.
+    if world.captain.silver + books.banked - books.credit_owed.max(0) >= 2000 {
         fired.fire("wealth_milestone", "", "");
     }
 

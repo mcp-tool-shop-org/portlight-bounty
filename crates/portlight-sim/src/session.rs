@@ -2795,7 +2795,11 @@ impl Session {
         let sailed = self.world.voyage.status == VoyageStatus::AtSea;
         let mut day_sink: Option<SinkOutcome> = None;
         let mut turn = if !sailed {
-            let shocks = economy::tick_markets(&mut self.world.ports, 1, &mut self.rng, 0);
+            // The shipped rules restock a slow shelf by the calendar, so they
+            // are told the day. Python's are not.
+            let shipped_day = (!self.oracle_compat).then_some(self.world.day);
+            let shocks =
+                economy::tick_markets_ext(&mut self.world.ports, 1, &mut self.rng, 0, shipped_day);
             self.world.day = self.world.day.saturating_add(1);
             self.world.captain.day = self.world.captain.day.saturating_add(1);
             if self.world.captain.provisions > 0 {
@@ -7455,6 +7459,47 @@ mod bank_tests {
         assert!(silver_lines(&python)
             .iter()
             .all(|line| line.starts_with(&format!("Silver: {} /", carried + 100))));
+    }
+
+    /// The journal's wealth beat marks silver the captain has made. Silver
+    /// drawn on a credit line does not bring it on.
+    #[test]
+    fn silver_drawn_on_a_credit_line_does_not_bring_on_the_wealth_beat() {
+        fn wealth_beat(session: &Session) -> bool {
+            session
+                .narrative()
+                .fired
+                .iter()
+                .any(|beat| beat == "wealth_milestone")
+        }
+        // The journal looks when a sale is made.
+        fn make_a_sale(session: &mut Session) {
+            session.buy("grain", 1).unwrap();
+            session.sell("grain", 1).unwrap();
+        }
+
+        let mut session = Session::new("Ada", "merchant", 11, Some("porto_novo")).unwrap();
+        session.world.captain.silver = 1_990;
+        session.take_credit("merchant_line", 100).unwrap();
+        make_a_sale(&mut session);
+        assert!(session.world().captain.silver >= 2_000);
+        assert!(
+            !wealth_beat(&session),
+            "100 silver drawn on credit brought on the wealth beat"
+        );
+
+        // Two hundred more of the captain's own does.
+        session.world.captain.silver += 200;
+        make_a_sale(&mut session);
+        assert!(wealth_beat(&session));
+
+        // Python counts borrowed silver, and the Python-compatible rules still do.
+        let mut python = Session::new("Ada", "merchant", 11, Some("porto_novo")).unwrap();
+        python.set_oracle_compat(true);
+        python.world.captain.silver = 1_990;
+        python.take_credit("merchant_line", 100).unwrap();
+        make_a_sale(&mut python);
+        assert!(wealth_beat(&python));
     }
 
     #[test]
