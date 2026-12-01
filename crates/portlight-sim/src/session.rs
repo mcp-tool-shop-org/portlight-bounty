@@ -360,6 +360,8 @@ pub struct Session {
     pending_victory: bool,
     narrative: NarrativeState,
     oracle_compat: bool,
+    /// [`Session::load`] found the slot damaged and read its backup.
+    loaded_from_backup: bool,
 }
 
 impl Session {
@@ -421,6 +423,7 @@ impl Session {
             pending_victory: false,
             narrative: NarrativeState::default(),
             oracle_compat: false,
+            loaded_from_backup: false,
         };
         session.refresh_new_game_board();
         session
@@ -434,10 +437,16 @@ impl Session {
         self.oracle_compat
     }
 
-    /// Write this game to a Python version-12 JSON slot under `base_path/saves`.
+    /// Write this game to a JSON slot under `base_path/saves`: the Python
+    /// version-12 shape, or version 13 once a counting-house account is open.
     ///
     /// Silver is clamped at zero first, matching `GameSession._save`. The
     /// MT19937 state is not written. `trade_seq` is the length of the ledger.
+    ///
+    /// The slot being replaced is kept as `<slot>.json.bak` when it still
+    /// reads as a save. A damaged slot is not copied, so it cannot overwrite
+    /// the last good backup. A custom captain's template is written under
+    /// `custom_captain`, a key the Python game ignores.
     pub fn save(&mut self, base_path: impl AsRef<Path>, slot: &str) -> Result<PathBuf, SimError> {
         if self.world.captain.silver < 0 {
             self.world.captain.silver = 0;
@@ -461,13 +470,29 @@ impl Session {
         )
     }
 
-    /// Load a Python JSON slot.
+    /// Load a JSON slot, version 1 to 13.
     ///
-    /// `Ok(None)` means the file is missing or corrupt, which is `load_game`
-    /// returning `None`. A newer version or a broken migration chain returns
-    /// the Python `SaveVersionError` text. The RNG is reseeded with
-    /// `Random(seed + day)`. Prices are recalculated with the captain's
-    /// modifiers, matching `GameSession.load`.
+    /// `Ok(None)` means there is no such slot. A damaged slot is read from
+    /// `<slot>.json.bak` when that backup is sound, and
+    /// [`Session::loaded_from_backup`] is then true. With no sound backup the
+    /// error is [`SimError::SaveCorrupt`]. Python's `load_game` returns `None`
+    /// for a damaged file and keeps no backup; this is a deliberate difference,
+    /// so that a player is never told a damaged game does not exist.
+    ///
+    /// A newer version or a broken migration chain returns the Python
+    /// `SaveVersionError` text, and the backup is not tried.
+    ///
+    /// The RNG is reseeded with `Random(seed + day)`, as `GameSession.load`
+    /// does, and that is intended: the generator state is not in the file. Two
+    /// things follow. Loading the same slot twice gives the same draws, so a
+    /// reload replays the day rather than rolling it again. And a loaded game
+    /// does not continue the stream of the game that was saved, so the two
+    /// differ from the first random draw on.
+    ///
+    /// Prices are recalculated with the captain's modifiers, matching
+    /// `GameSession.load`. A custom captain's template comes back from the
+    /// `custom_captain` key. A save without that key, which is every Python
+    /// save, loads with no template and reprices as the merchant.
     pub fn load(base_path: impl AsRef<Path>, slot: &str) -> Result<Option<Self>, SimError> {
         let Some(loaded) = save::read_save(base_path.as_ref(), slot)? else {
             return Ok(None);
@@ -516,10 +541,32 @@ impl Session {
             pending_victory: loaded.pending_victory,
             narrative: loaded.narrative,
             oracle_compat: false,
+            loaded_from_backup: loaded.loaded_from_backup,
         };
         reprice_all(&mut session.world);
         session.project_books();
         Ok(session)
+    }
+
+    /// True when [`Session::load`] found the slot damaged and read
+    /// `<slot>.json.bak` instead. The game is then the one before the last
+    /// save, so a caller should tell the player. It stays true for the life of
+    /// this session. The next [`Session::save`] writes a sound slot and leaves
+    /// the backup that was just read in place.
+    pub fn loaded_from_backup(&self) -> bool {
+        self.loaded_from_backup
+    }
+
+    /// Drop a restored custom template and reprice as Python does.
+    ///
+    /// Python keeps no template in a save, so a custom captain it loads trades
+    /// at merchant prices. The parity loader ([`crate::script::load_snapshot`]
+    /// and an unmarked script's `load`) calls this so its snapshot still
+    /// compares equal to Python's. The game itself never does.
+    pub(crate) fn forget_custom_template(&mut self) {
+        if self.world.custom_captain.take().is_some() {
+            reprice_all(&mut self.world);
+        }
     }
 
     pub fn world(&self) -> &World {
@@ -4548,11 +4595,13 @@ mod tests {
     /// `GameSession.captain_template` (`app/session.py` lines 488–496) falls
     /// back to `CAPTAIN_TEMPLATES[MERCHANT]` on `KeyError` or `ValueError`.
     /// `_pricing` (lines 540–543) is what `buy`, `sell`, and `_recalc` read,
-    /// including the reprice in `load` (line 536). A custom captain after a
-    /// fresh load has no registered template, so those three trade at merchant
-    /// prices. Voyage lookups do not.
+    /// including the reprice in `load` (line 536). A custom captain loaded
+    /// from a save with no template has none registered, so those three trade
+    /// at merchant prices. Voyage lookups do not. Every Python save is such a
+    /// save. A Rust save keeps the template under `custom_captain`
+    /// (`tests/save_recovery.rs`), so this test takes that key out first.
     #[test]
-    fn loaded_custom_captain_buys_and_sells_at_merchant_prices() {
+    fn custom_captain_loaded_without_a_template_trades_at_merchant_prices() {
         let spec = CustomCaptainSpec {
             trade_points: 7,
             sailing_points: 1,
@@ -4589,7 +4638,15 @@ mod tests {
             std::env::temp_dir().join(format!("portlight-custom-pricing-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        session.save(&dir, "default").unwrap();
+        let path = session.save(&dir, "default").unwrap();
+        let mut raw: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        assert!(raw
+            .as_object_mut()
+            .unwrap()
+            .remove("custom_captain")
+            .is_some());
+        std::fs::write(&path, serde_json::to_string_pretty(&raw).unwrap()).unwrap();
         let mut loaded = Session::load(&dir, "default").unwrap().unwrap();
         let _ = std::fs::remove_dir_all(&dir);
 

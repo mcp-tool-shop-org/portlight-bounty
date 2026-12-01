@@ -37,7 +37,7 @@ godot --headless --path godot --import --quit
 godot --path godot
 ```
 
-New game, then The Merchant, and leave the name as Ada if you want the voyage the screenshots show. Sail, trade, and take a contract from the port row. Save writes a version-12 or version-13 slot beside New game (version 13 once a counting-house account is open). A loaded custom captain keeps the name, the silver, and the day. The custom template itself is not in the save, so prices after a load are the merchant's. That matches the Python game.
+New game, then The Merchant, and leave the name as Ada if you want the voyage the screenshots show. Sail, trade, and take a contract from the port row. Save writes a version-12 or version-13 slot beside New game (version 13 once a counting-house account is open). Each save keeps the slot it replaces as a backup, and a damaged slot loads from that backup. A loaded custom captain keeps the name, the silver, the day, and its own prices, because the save carries the captain's template. A save written by the Python game has no template, so that captain loads with the merchant's prices, as it does in Python.
 
 At sea the port row hides. Next day advances the voyage. The day's report opens over the chart when the day has something to say.
 
