@@ -298,7 +298,7 @@ def main() -> int:
         print(f"{OUT} matches Python ({len(cases)} cases)")
         return 0
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as fh:
+    with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(payload)
     print(f"wrote {OUT} ({len(cases)} cases)")
     return 0
