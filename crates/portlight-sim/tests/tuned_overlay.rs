@@ -3,7 +3,7 @@
 use portlight_sim::content::{content, overlay_active};
 use portlight_sim::tuned::{
     apply, base_value, diff_paths, overlay_value, rows, tuned_value, BIAS_CAPTAINS,
-    SILVER_CAPTAINS, SILVER_MAX_RATIO, TUNED_CAPTAINS,
+    PRICE_ONLY_CAPTAINS, SILVER_CAPTAINS, SILVER_MAX_RATIO, TUNED_CAPTAINS,
 };
 use serde_json::{json, Value};
 use std::panic::catch_unwind;
@@ -66,20 +66,21 @@ fn overlay_reaches_only_the_allow_list() {
         let path = row.path.as_str();
         if let Some(rest) = path.strip_prefix("captains[id=") {
             let id = rest.split(']').next().unwrap();
-            assert!(TUNED_CAPTAINS.contains(&id), "{path}");
-            assert!(
-                [
-                    "pricing.buy_price_mult",
-                    "pricing.sell_price_mult",
-                    "pricing.port_fee_mult",
-                    "voyage.provision_burn",
-                    "bounty_reward_mult",
-                    "starting_silver"
-                ]
-                .iter()
-                .any(|f| path.ends_with(f)),
-                "{path}"
-            );
+            let price_only = PRICE_ONLY_CAPTAINS.contains(&id);
+            assert!(price_only || TUNED_CAPTAINS.contains(&id), "{path}");
+            let prices = [
+                "pricing.buy_price_mult",
+                "pricing.sell_price_mult",
+                "pricing.port_fee_mult",
+            ];
+            let beyond_prices = [
+                "voyage.provision_burn",
+                "bounty_reward_mult",
+                "starting_silver",
+            ];
+            let reachable = prices.iter().any(|f| path.ends_with(f))
+                || (!price_only && beyond_prices.iter().any(|f| path.ends_with(f)));
+            assert!(reachable, "{path}");
             if path.ends_with("starting_silver") {
                 assert!(SILVER_CAPTAINS.contains(&id), "{path}");
             }
@@ -105,6 +106,10 @@ fn every_other_path_is_refused() {
         "captains[id=dockhand].inspection.seizure_risk",
         "captains[id=merchant].pricing.buy_price_mult",
         "captains[id=navigator].pricing.buy_price_mult",
+        "captains[id=merchant_prince].pricing.sell_price_mult",
+        "captains[id=corsair].voyage.provision_burn",
+        "captains[id=corsair].starting_silver",
+        "captains[id=corsair].pricing.luxury_sell_bonus",
         "captains.dockhand.pricing.buy_price_mult",
         "ships[id=cutter].hold",
         "goods[id=grain].base_price",
@@ -182,6 +187,89 @@ fn starting_silver_is_the_dockhands_alone_and_bounded() {
             "captain not allowed",
         );
     }
+}
+
+/// The corsair's three price terms are within the overlay's reach, under the
+/// same bounds as every other price row. Nothing else of the corsair's is:
+/// not its burn, not its purse.
+#[test]
+fn the_corsair_is_tunable_in_price_terms_alone() {
+    assert_eq!(PRICE_ONLY_CAPTAINS, ["corsair"]);
+    assert!(!TUNED_CAPTAINS.contains(&"corsair"));
+    assert!(!SILVER_CAPTAINS.contains(&"corsair"));
+    let base = base_value();
+    let corsair = base["captains"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|captain| captain["id"] == "corsair")
+        .unwrap()
+        .clone();
+
+    for field in ["buy_price_mult", "sell_price_mult", "port_fee_mult"] {
+        let path = format!("captains[id=corsair].pricing.{field}");
+        let current = corsair["pricing"][field].as_f64().unwrap();
+        let tuned = apply(
+            &base,
+            &overlay_of(json!([{"path": path, "base": current, "tuned": current + 0.05}])),
+        );
+        let mut changed = Vec::new();
+        diff_paths(&base, &tuned, "", &mut changed);
+        assert_eq!(changed, vec![index_path(&base, &path)], "{path}");
+        for outside in [0.49, 1.51] {
+            rejects(
+                overlay_of(json!([{"path": path, "base": current, "tuned": outside}])),
+                "outside",
+            );
+        }
+    }
+
+    // The fence. Each row names the extract's real value, so it is refused for
+    // what it reaches and not for a wrong base.
+    let burn = corsair["voyage"]["provision_burn"].as_f64().unwrap();
+    rejects(
+        overlay_of(json!([{
+            "path": "captains[id=corsair].voyage.provision_burn",
+            "base": burn,
+            "tuned": burn + 0.05
+        }])),
+        "only this captain's pricing is allowed",
+    );
+    let silver = corsair["starting_silver"].as_i64().unwrap();
+    rejects(
+        overlay_of(json!([{
+            "path": "captains[id=corsair].starting_silver",
+            "base": silver,
+            "tuned": silver + 50
+        }])),
+        "captain not allowed",
+    );
+    rejects(
+        overlay_of(json!([{
+            "path": "captains[id=corsair].bounty_reward_mult",
+            "base": 1.0,
+            "tuned": 1.2
+        }])),
+        "captain not allowed",
+    );
+    let speed = corsair["voyage"]["speed_bonus"].as_f64().unwrap();
+    rejects(
+        overlay_of(json!([{
+            "path": "captains[id=corsair].voyage.speed_bonus",
+            "base": speed,
+            "tuned": speed + 0.5
+        }])),
+        "only this captain's pricing is allowed",
+    );
+    let luxury = corsair["pricing"]["luxury_sell_bonus"].as_f64().unwrap();
+    rejects(
+        overlay_of(json!([{
+            "path": "captains[id=corsair].pricing.luxury_sell_bonus",
+            "base": luxury,
+            "tuned": luxury + 0.6
+        }])),
+        "pricing field not allowed",
+    );
 }
 
 #[test]

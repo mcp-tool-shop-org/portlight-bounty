@@ -55,7 +55,7 @@ cargo test --locked --workspace --exclude portlight-godot
 
 `portlight --help` lists every script command. Exit codes are 0 when the run worked, 1 when the simulation or a file failed, and 2 when the command was not understood. Failures are sentences. There is no telemetry and no `--debug` switch.
 
-The Python game at commit `9b02494` is the source of the rules. Five captain archetypes carry a small Rust-tuned pricing and burn overlay (`crates/portlight-sim/data/tuned_overlay.json`), and The Bounty Hunter claims +25% on bounties; building with `--features python-base` turns the overlay off so the simulation matches Python unmodified.
+The Python game at commit `9b02494` is the source of the rules. Six captain archetypes carry a small Rust-tuned overlay on a buying price, the provision burn or the starting silver (`crates/portlight-sim/data/tuned_overlay.json`), and The Bounty Hunter claims +25% on bounties; building with `--features python-base` turns the overlay off so the simulation matches Python unmodified.
 
 ## What 0.3.2 is
 
