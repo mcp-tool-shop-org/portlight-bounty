@@ -37,6 +37,14 @@ Portlight Bounty is a local game. The simulation does not open a
 network connection. The Godot chart does not phone home. There is no
 account, no telemetry, and no crash uploader.
 
+One thing can listen, and only when asked. Started with
+`--playtest-port=N`, the chart's playtest bridge accepts one client on
+`127.0.0.1:N`, so a local test driver can read the screen and press its
+buttons, including Save and Load. It is not reachable from another
+machine and it has no password, so any program on the same computer
+can drive a game that was started with that flag. Without the flag no
+port is opened.
+
 Data it writes: a version-12 or version-13 save, in a folder you choose
 from the chart, or in the directory you pass to `portlight script --save-dir`
 and `portlight load`. The chart's default folder is `saves/` under

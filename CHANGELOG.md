@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Licence:** the pictures (every .png, .jpg, .jpeg, .svg, .webp and .gif file) are now licensed CC BY 4.0, credit "mcp-tool-shop"; everything else stays MIT. Pictures in v0.3.2 and earlier, and identical copies of them later, also remain available under MIT. README (8 languages), the handbook art page, the landing card and the footer say so.
+- **CI:** every action in `ci.yml` is pinned to a commit, the Godot job builds on the Rust version `rust-toolchain.toml` pins (it used a floating `stable`), and the coverage job fails under 90% line coverage for the three measured crates (91.12% when set). Codecov's project threshold is 1%.
+- **Docs:** the README and SECURITY.md now say that the chart opens a local port when started with `--playtest-port=N`. They said the game opens no network connection.
 
 ## [0.3.2] - 2026-10-18
 

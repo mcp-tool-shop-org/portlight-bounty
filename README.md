@@ -74,7 +74,7 @@ Version 0.3.2 ships without audio assets (the chart runs silent) and has no Elev
 
 ## Trust
 
-The game is local. It does not open a network connection, it does not have an account, and it does not send telemetry. It reads the catalog baked into the binary, a script you name, and a save you name. It writes a version-12 or version-13 save into a folder you choose. The chart's default folder is `saves/` under the working directory.
+The game is local. It makes no outbound connection, it does not have an account, and it does not send telemetry. It opens no port unless you start it with `--playtest-port=N`. Then the playtest bridge listens on `127.0.0.1:N` for one local test driver, which can press the game's buttons. It reads the catalog baked into the binary, a script you name, and a save you name. It writes a version-12 or version-13 save into a folder you choose. The chart's default folder is `saves/` under the working directory.
 
 Report a vulnerability in private on this repository. See [SECURITY.md](SECURITY.md). There is no separate mailbox.
 
