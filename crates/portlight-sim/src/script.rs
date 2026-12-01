@@ -44,12 +44,19 @@ pub fn run_and_save(script: &str, base: &Path, slot: &str) -> Result<Snapshot, S
     Ok(finish(session.as_ref(), log))
 }
 
-/// Snapshot a slot the way `Session::load` restores it. `Ok(None)` means the
-/// file is missing or corrupt.
+/// Snapshot a slot the way Python's `GameSession.load` restores it. `Ok(None)`
+/// means there is no such slot. A damaged slot is read from its backup, or is
+/// [`SimError::SaveCorrupt`] when there is none.
+///
+/// This is the parity loader: `tools/parity/check.py` compares its snapshot
+/// with Python's for the same file. So a custom captain comes back without the
+/// template a Rust save keeps, and reprices as the merchant, as in Python.
+/// [`Session::load`] is what the game calls, and it restores the template.
 pub fn load_snapshot(base: &Path, slot: &str) -> Result<Option<Snapshot>, SimError> {
-    let Some(session) = Session::load(base, slot)? else {
+    let Some(mut session) = Session::load(base, slot)? else {
         return Ok(None);
     };
+    session.forget_custom_template();
     Ok(Some(finish(Some(&session), Vec::new())))
 }
 
@@ -301,6 +308,11 @@ fn dispatch(
                 return Err(SimError::Sentence(format!("No save in slot {}", tokens[1])));
             };
             loaded.set_oracle_compat(oracle_compat);
+            if oracle_compat {
+                // Python has no template to restore. Only a script marked
+                // for the shipped rules keeps a custom captain's own prices.
+                loaded.forget_custom_template();
+            }
             *session = Some(loaded);
             Ok(())
         }

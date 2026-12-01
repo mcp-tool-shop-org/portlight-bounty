@@ -8,7 +8,7 @@
 use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct GoodDef {
@@ -73,7 +73,7 @@ pub struct RouteDef {
     pub lore: String,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
 pub struct PricingDef {
     pub buy_price_mult: f64,
     pub sell_price_mult: f64,
@@ -81,7 +81,7 @@ pub struct PricingDef {
     pub port_fee_mult: f64,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
 pub struct VoyageModsDef {
     pub provision_burn: f64,
     pub speed_bonus: f64,
@@ -89,14 +89,14 @@ pub struct VoyageModsDef {
     pub cargo_damage_mult: f64,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
 pub struct InspectionDef {
     pub inspection_chance_mult: f64,
     pub seizure_risk: f64,
     pub fine_mult: f64,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
 pub struct ReputationDef {
     pub commercial_trust: i64,
     pub customs_heat: i64,
@@ -108,7 +108,7 @@ pub struct ReputationDef {
     pub underworld: BTreeMap<String, i64>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
 pub struct CaptainDef {
     pub id: String,
     pub name: String,
