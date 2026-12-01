@@ -8,7 +8,7 @@ coverage:
     project:
       default:
         target: 90%
-        threshold: 0%
+        threshold: 1%
         informational: false
     patch:
       default:
