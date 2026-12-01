@@ -6978,7 +6978,8 @@
             "crates/portlight-sim/src/culture.rs",
             "crates/portlight-sim/src/port_arrival_engine.rs",
             "crates/portlight-sim/src/consequences.rs",
-            "crates/portlight-sim/src/narrative.rs"
+            "crates/portlight-sim/src/narrative.rs",
+            "crates/portlight-sim/src/session_order_pricing_tests.rs"
           ],
           "importsFiles": [
             "crates/portlight-sim/src/bank.rs",
@@ -7010,6 +7011,7 @@
             "crates/portlight-sim/src/reputation.rs",
             "crates/portlight-sim/src/save.rs",
             "crates/portlight-sim/src/sea_culture.rs",
+            "crates/portlight-sim/src/session_order_pricing_tests.rs",
             "crates/portlight-sim/src/ship.rs",
             "crates/portlight-sim/src/skills.rs",
             "crates/portlight-sim/src/training.rs",
@@ -7020,6 +7022,19 @@
             "crates/portlight-sim/src/world.rs"
           ],
           "path": "crates/portlight-sim/src/session.rs",
+          "testsInside": true
+        },
+        {
+          "hash": "c5f339f3c00c7e63a733b57001be090774a5b05daab29cd7bd8f5dcbc57554e2",
+          "importOrder": [
+            "crates/portlight-sim/src/session.rs",
+            "crates/portlight-sim/src/model.rs"
+          ],
+          "importsFiles": [
+            "crates/portlight-sim/src/model.rs",
+            "crates/portlight-sim/src/session.rs"
+          ],
+          "path": "crates/portlight-sim/src/session_order_pricing_tests.rs",
           "testsInside": true
         },
         {
@@ -7461,7 +7476,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 40,
+      "testedBy": 41,
       "unresolvedNamed": [
         {
           "path": "crates/portlight-sim/src/memory.rs",
@@ -7472,14 +7487,9 @@
           "path": "crates/portlight-sim/src/memory.rs",
           "specifier": "md5::Md5",
           "why": "other"
-        },
-        {
-          "path": "crates/portlight-sim/src/session.rs",
-          "specifier": "mod order_pricing_tests",
-          "why": "other"
         }
       ],
-      "unresolvedSites": 3
+      "unresolvedSites": 2
     },
     {
       "dynamicReads": 0,
@@ -7494,7 +7504,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "add93cbdcdefb3e87a2593510a154f9790126fc59ecd325bc6dadea6117ec17d",
+          "hash": "1aa834107f5c67a10f4eebe25d0658e1a8b4b2f857ecfd95b8dac3d4e8bbc217",
           "path": "CHANGELOG.md"
         },
         {
@@ -10256,7 +10266,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 0,
-          "files": 51
+          "files": 52
         },
         {
           "boundary": "tools",
@@ -10963,6 +10973,20 @@
         {
           "job": "coverage",
           "matched": true,
+          "path": "crates/portlight-sim/src/session_order_pricing_tests.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "crates/portlight-sim/src/session_order_pricing_tests.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "coverage",
+          "matched": true,
           "path": "crates/portlight-sim/src/skills.rs",
           "runKind": "executes",
           "via": "cargo test"
@@ -11132,7 +11156,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 74,
+      "runsCount": 75,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -11149,7 +11173,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 48,
+          "files": 49,
           "job": "test",
           "runner": "cargo test",
           "step": "Test"
@@ -11161,7 +11185,7 @@
           "step": "Shipped-rules goldens"
         },
         {
-          "files": 48,
+          "files": 49,
           "job": "test",
           "runner": "cargo test",
           "step": "Test (python-base, tuned overlay off)"
@@ -11186,7 +11210,7 @@
         },
         {
           "coverage": true,
-          "files": 48,
+          "files": 49,
           "job": "coverage",
           "runner": "cargo test",
           "step": "Test with coverage"
@@ -11417,7 +11441,7 @@
             "file": "crates/portlight-sim/src/content.rs",
             "from": "crates/portlight-chart/src/assets.rs"
           },
-          "files": 43
+          "files": 44
         }
       ],
       "readers": [],
@@ -11469,7 +11493,7 @@
             "file": "crates/portlight-sim/src/lib.rs",
             "from": "crates/portlight-cli/src/main.rs"
           },
-          "files": 43
+          "files": 44
         }
       ],
       "readers": [],
@@ -11564,8 +11588,8 @@
   ],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "708118edc07ec1f75a91ae12d83fc7d3c72511ae",
-    "tracked": 892
+    "commit": "32dfa64b5616d129aa8a76ce5f422c34f5b366eb",
+    "tracked": 893
   },
   "landings": [
     {
@@ -13033,7 +13057,7 @@
   "overlaps": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 68,
+  "testFiles": 69,
   "testsNotRun": [
     "tools/test_build_hf_art_dataset.py"
   ],
