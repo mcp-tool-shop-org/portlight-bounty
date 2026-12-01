@@ -506,14 +506,20 @@ fn load_reseeds_with_seed_plus_day() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// A missing slot is `None`, as `load_game` returns. A damaged one is not:
+/// Python returns `None` there too, and this port reports the damage instead
+/// (see `tests/save_recovery.rs`).
 #[test]
-fn missing_and_corrupt_slots_are_absent() {
+fn a_missing_slot_is_absent_and_a_corrupt_one_is_an_error() {
     let dir = scratch("absent");
     assert!(Session::load(&dir, "default").unwrap().is_none());
     let path = dir.join("saves");
     fs::create_dir_all(&path).unwrap();
     fs::write(path.join("default.json"), b"{not json").unwrap();
-    assert!(Session::load(&dir, "default").unwrap().is_none());
+    assert_eq!(
+        Session::load(&dir, "default").unwrap_err().to_string(),
+        "Save file is corrupt"
+    );
     fs::write(path.join("default.json"), b"{\"version\": 14}").unwrap();
     let err = Session::load(&dir, "default").unwrap_err();
     assert_eq!(
