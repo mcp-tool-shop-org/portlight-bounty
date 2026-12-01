@@ -6,7 +6,7 @@
   "captain": {
     "name": "Ada",
     "captain_type": "merchant",
-    "silver": 589,
+    "silver": 502,
     "provisions": 24,
     "day": 7,
     "wanted_level": 0,
@@ -32,23 +32,23 @@
     "standing": {
       "regional": {
         "East Indies": 0,
-        "Mediterranean": 11,
+        "Mediterranean": 12,
         "North Atlantic": 0,
         "South Seas": 0,
         "West Africa": 0
       },
       "heat": {
         "East Indies": 0,
-        "Mediterranean": 7,
+        "Mediterranean": 3,
         "North Atlantic": 0,
         "South Seas": 0,
         "West Africa": 0
       },
-      "commercial_trust": 15,
+      "commercial_trust": 17,
       "port_standing": [
         {
           "port_id": "al_manar",
-          "value": 1
+          "value": 3
         }
       ],
       "underworld": {},
@@ -58,7 +58,7 @@
           "port_id": "al_manar",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (-16% margin)",
+          "description": "Aggressive grain sale drew attention (-29% margin)",
           "heat_delta": 3,
           "standing_delta": 0,
           "trust_delta": 0
@@ -68,10 +68,10 @@
           "port_id": "al_manar",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (106% margin)",
-          "heat_delta": 4,
-          "standing_delta": 0,
-          "trust_delta": 0
+          "description": "Profitable grain trade (+32% margin)",
+          "heat_delta": 0,
+          "standing_delta": 1,
+          "trust_delta": 2
         }
       ]
     },
@@ -187,7 +187,7 @@
           "stock": 41,
           "buy_price": 9,
           "sell_price": 7,
-          "flood_penalty": 0.39999999999999997
+          "flood_penalty": 0.4000000000000001
         },
         {
           "good_id": "porcelain",
@@ -1432,54 +1432,9 @@
   ],
   "victory": [
     {
-      "path_id": "shadow_network",
-      "name": "Shadow Network",
-      "candidate_strength": 16.7,
-      "completion_day": 0,
-      "completion_summary": "",
-      "requirements": [
-        {
-          "description": "2+ discreet luxury completions",
-          "status": "missing",
-          "detail": "Discreet completions: 0",
-          "action": "Complete 2 more discreet luxury deliveries"
-        },
-        {
-          "description": "Operated under meaningful heat (>= 10)",
-          "status": "missing",
-          "detail": "Max heat: 7",
-          "action": "Shadow commerce requires operating under customs pressure (heat 7, need 10+)"
-        },
-        {
-          "description": "Heat manageable (<= 40)",
-          "status": "met",
-          "detail": "Max heat: 7",
-          "action": "Reduce heat from 7 — network collapses above 40"
-        },
-        {
-          "description": "Profitable under pressure (profit >= 2000)",
-          "status": "missing",
-          "detail": "Profit: 105, heat: 7",
-          "action": "Build profitability while maintaining shadow operations"
-        },
-        {
-          "description": "1500+ silver on hand",
-          "status": "missing",
-          "detail": "Silver: 589",
-          "action": "Accumulate 911 more silver"
-        },
-        {
-          "description": "Trade volume under heat (8+ trades)",
-          "status": "missing",
-          "detail": "Trades: 3, max heat: 7",
-          "action": "Complete more trades while operating under customs pressure"
-        }
-      ]
-    },
-    {
       "path_id": "lawful_house",
       "name": "Lawful Trade House",
-      "candidate_strength": 0.0,
+      "candidate_strength": 26.7,
       "completion_day": 0,
       "completion_summary": "",
       "requirements": [
@@ -1509,15 +1464,60 @@
         },
         {
           "description": "Max heat <= 5",
-          "status": "blocked",
-          "detail": "Max heat: 7",
-          "action": "Reduce customs heat from 7 to 5 or below"
+          "status": "met",
+          "detail": "Max heat: 3",
+          "action": "Reduce customs heat from 3 to 5 or below"
         },
         {
           "description": "2000+ silver",
           "status": "missing",
-          "detail": "Silver: 589",
-          "action": "Earn 1411 more silver"
+          "detail": "Silver: 502",
+          "action": "Earn 1498 more silver"
+        }
+      ]
+    },
+    {
+      "path_id": "shadow_network",
+      "name": "Shadow Network",
+      "candidate_strength": 16.7,
+      "completion_day": 0,
+      "completion_summary": "",
+      "requirements": [
+        {
+          "description": "2+ discreet luxury completions",
+          "status": "missing",
+          "detail": "Discreet completions: 0",
+          "action": "Complete 2 more discreet luxury deliveries"
+        },
+        {
+          "description": "Operated under meaningful heat (>= 10)",
+          "status": "missing",
+          "detail": "Max heat: 3",
+          "action": "Shadow commerce requires operating under customs pressure (heat 3, need 10+)"
+        },
+        {
+          "description": "Heat manageable (<= 40)",
+          "status": "met",
+          "detail": "Max heat: 3",
+          "action": "Reduce heat from 3 — network collapses above 40"
+        },
+        {
+          "description": "Profitable under pressure (profit >= 2000)",
+          "status": "missing",
+          "detail": "Profit: 18, heat: 3",
+          "action": "Build profitability while maintaining shadow operations"
+        },
+        {
+          "description": "1500+ silver on hand",
+          "status": "missing",
+          "detail": "Silver: 502",
+          "action": "Accumulate 998 more silver"
+        },
+        {
+          "description": "Trade volume under heat (8+ trades)",
+          "status": "missing",
+          "detail": "Trades: 3, max heat: 3",
+          "action": "Complete more trades while operating under customs pressure"
         }
       ]
     },
@@ -1561,8 +1561,8 @@
         {
           "description": "2000+ silver",
           "status": "missing",
-          "detail": "Silver: 589",
-          "action": "Earn 1411 more silver"
+          "detail": "Silver: 502",
+          "action": "Earn 1498 more silver"
         }
       ]
     },
@@ -1600,8 +1600,8 @@
         {
           "description": "3000+ silver",
           "status": "missing",
-          "detail": "Silver: 589",
-          "action": "Earn 2411 more silver"
+          "detail": "Silver: 502",
+          "action": "Earn 2498 more silver"
         },
         {
           "description": "3+ active licenses",
@@ -1697,8 +1697,8 @@
         "action": "buy",
         "good_id": "grain",
         "quantity": 20,
-        "unit_price": 8,
-        "total_price": 160,
+        "unit_price": 10,
+        "total_price": 201,
         "stock_before": 40,
         "stock_after": 20,
         "day": 1
@@ -1890,8 +1890,8 @@
         "action": "sell",
         "good_id": "grain",
         "quantity": 10,
-        "unit_price": 16,
-        "total_price": 165,
+        "unit_price": 13,
+        "total_price": 134,
         "stock_before": 21,
         "stock_after": 31,
         "day": 7
@@ -1907,8 +1907,8 @@
         "action": "sell",
         "good_id": "grain",
         "quantity": 10,
-        "unit_price": 10,
-        "total_price": 100,
+        "unit_price": 8,
+        "total_price": 85,
         "stock_before": 31,
         "stock_after": 41,
         "day": 7

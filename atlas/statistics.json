@@ -134,12 +134,12 @@
           "portlight-godot"
         ]
       },
-      "cohesion": 0.74078,
+      "cohesion": 0.733051,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "portlight-sim",
-      "qualifyingSourceCommits": 40,
+      "qualifyingSourceCommits": 42,
       "rebaseline": null
     },
     {
@@ -201,7 +201,7 @@
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0.347826,
+      "cohesion": 0.4,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
@@ -214,8 +214,8 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 53,
-        "lines": 1208,
+        "commits": 56,
+        "lines": 1272,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -229,8 +229,8 @@
         "path": ".gitignore"
       },
       {
-        "commits": 9,
-        "lines": 149,
+        "commits": 12,
+        "lines": 160,
         "path": "CHANGELOG.md"
       },
       {
@@ -279,8 +279,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 34,
-        "lines": 661,
+        "commits": 36,
+        "lines": 665,
         "path": "README.md"
       },
       {
@@ -299,8 +299,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 6,
-        "lines": 80,
+        "commits": 7,
+        "lines": 88,
         "path": "SECURITY.md"
       },
       {
@@ -309,8 +309,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 14,
-        "lines": 462,
+        "commits": 15,
+        "lines": 476,
         "path": "atlas/README.md"
       },
       {
@@ -319,23 +319,23 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 14,
-        "lines": 1952,
+        "commits": 15,
+        "lines": 2023,
         "path": "atlas/page.json"
       },
       {
-        "commits": 14,
-        "lines": 14190,
+        "commits": 15,
+        "lines": 14266,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 14,
-        "lines": 36935,
+        "commits": 15,
+        "lines": 36941,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 2,
-        "lines": 38,
+        "commits": 3,
+        "lines": 40,
         "path": "codecov.yml"
       },
       {
@@ -569,8 +569,8 @@
         "path": "crates/portlight-sim/src/consequences.rs"
       },
       {
-        "commits": 10,
-        "lines": 1259,
+        "commits": 11,
+        "lines": 1271,
         "path": "crates/portlight-sim/src/content.rs"
       },
       {
@@ -684,13 +684,13 @@
         "path": "crates/portlight-sim/src/reputation.rs"
       },
       {
-        "commits": 14,
-        "lines": 4473,
+        "commits": 15,
+        "lines": 4622,
         "path": "crates/portlight-sim/src/save.rs"
       },
       {
-        "commits": 18,
-        "lines": 982,
+        "commits": 20,
+        "lines": 1078,
         "path": "crates/portlight-sim/src/script.rs"
       },
       {
@@ -699,8 +699,8 @@
         "path": "crates/portlight-sim/src/sea_culture.rs"
       },
       {
-        "commits": 33,
-        "lines": 8641,
+        "commits": 34,
+        "lines": 8722,
         "path": "crates/portlight-sim/src/session.rs"
       },
       {
@@ -774,9 +774,19 @@
         "path": "crates/portlight-sim/tests/parity.rs"
       },
       {
-        "commits": 13,
-        "lines": 971,
+        "commits": 14,
+        "lines": 981,
         "path": "crates/portlight-sim/tests/save_parity.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 488,
+        "path": "crates/portlight-sim/tests/save_recovery.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 207,
+        "path": "crates/portlight-sim/tests/shipped_rules.rs"
       },
       {
         "commits": 3,
@@ -794,8 +804,8 @@
         "path": "docs/HANDOFF-GROK-BOTS.md"
       },
       {
-        "commits": 24,
-        "lines": 630,
+        "commits": 27,
+        "lines": 636,
         "path": "docs/PORTING-PLAN.md"
       },
       {
@@ -4439,8 +4449,143 @@
         "path": "parity/scripts/work_at_sea.txt"
       },
       {
-        "commits": 10,
-        "lines": 90,
+        "commits": 1,
+        "lines": 50,
+        "path": "parity/shipped/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 1899,
+        "path": "parity/shipped/golden/contract_delivery_reputation.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1697,
+        "path": "parity/shipped/golden/dock_wait_sell_back.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1920,
+        "path": "parity/shipped/golden/duel_pay_off.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1666,
+        "path": "parity/shipped/golden/order_pricing.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1726,
+        "path": "parity/shipped/golden/order_pricing_single_units.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1946,
+        "path": "parity/shipped/golden/pending_duel_freeze.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1688,
+        "path": "parity/shipped/golden/pending_duel_still_at_sea.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1841,
+        "path": "parity/shipped/golden/same_day_round_trips.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1685,
+        "path": "parity/shipped/golden/same_port_sell_back.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1766,
+        "path": "parity/shipped/golden/unpaid_wages_at_sea.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1588,
+        "path": "parity/shipped/golden/weapon_field_repair_not_owned.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1588,
+        "path": "parity/shipped/golden/weapon_maintain_not_owned.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1588,
+        "path": "parity/shipped/golden/weapon_smith_not_owned.json"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "parity/shipped/scripts/contract_delivery_reputation.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 9,
+        "path": "parity/shipped/scripts/dock_wait_sell_back.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "parity/shipped/scripts/duel_pay_off.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "parity/shipped/scripts/order_pricing.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "parity/shipped/scripts/order_pricing_single_units.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "parity/shipped/scripts/pending_duel_freeze.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "parity/shipped/scripts/pending_duel_still_at_sea.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "parity/shipped/scripts/same_day_round_trips.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "parity/shipped/scripts/same_port_sell_back.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 9,
+        "path": "parity/shipped/scripts/unpaid_wages_at_sea.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "parity/shipped/scripts/weapon_field_repair_not_owned.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "parity/shipped/scripts/weapon_maintain_not_owned.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "parity/shipped/scripts/weapon_smith_not_owned.txt"
+      },
+      {
+        "commits": 11,
+        "lines": 92,
         "path": "playtest/README.md"
       },
       {
@@ -4509,8 +4654,8 @@
         "path": "site/src/content/docs/handbook/art.md"
       },
       {
-        "commits": 3,
-        "lines": 45,
+        "commits": 4,
+        "lines": 47,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
@@ -4639,87 +4784,38 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-11-11T22:28:35.193Z",
+  "generatedAt": "2026-12-01T15:27:40.703Z",
   "generatedFrom": {
-    "commit": "0b72cb94f97939c76af8c7f2ab4dadbc9cd0d313"
+    "commit": "708118edc07ec1f75a91ae12d83fc7d3c72511ae"
   },
   "pairs": [
     {
       "a": "CHANGELOG.md",
-      "b": "SCORECARD.md",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
-    },
-    {
-      "a": "CHANGELOG.md",
       "b": "SECURITY.md",
-      "either": 9,
-      "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "SHIP_GATE.md",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "atlas/README.md",
-      "either": 14,
+      "either": 12,
       "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "atlas/page.json",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "atlas/statistics.json",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "atlas/structure.json",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
+      "strength": 0.583333
     },
     {
       "a": "CHANGELOG.md",
       "b": "site/src/content/docs/handbook/art.md",
-      "either": 9,
+      "either": 12,
       "shared": 7,
-      "strength": 0.777778
+      "strength": 0.583333
     },
     {
       "a": "CHANGELOG.md",
       "b": "site/src/content/docs/handbook/index.md",
-      "either": 9,
+      "either": 12,
       "shared": 6,
-      "strength": 0.666667
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "site/src/content/docs/handbook/reference.md",
-      "either": 10,
-      "shared": 5,
       "strength": 0.5
     },
     {
       "a": "CHANGELOG.md",
       "b": "site/src/site-config.ts",
-      "either": 9,
+      "either": 12,
       "shared": 7,
-      "strength": 0.777778
+      "strength": 0.583333
     },
     {
       "a": "Cargo.lock",
@@ -4731,9 +4827,9 @@
     {
       "a": "Cargo.lock",
       "b": "SECURITY.md",
-      "either": 7,
+      "either": 8,
       "shared": 4,
-      "strength": 0.571429
+      "strength": 0.5
     },
     {
       "a": "Cargo.lock",
@@ -4773,9 +4869,9 @@
     {
       "a": "SCORECARD.md",
       "b": "SECURITY.md",
-      "either": 6,
+      "either": 7,
       "shared": 5,
-      "strength": 0.833333
+      "strength": 0.714286
     },
     {
       "a": "SCORECARD.md",
@@ -4815,37 +4911,37 @@
     {
       "a": "SECURITY.md",
       "b": "SHIP_GATE.md",
-      "either": 6,
+      "either": 7,
       "shared": 5,
-      "strength": 0.833333
+      "strength": 0.714286
     },
     {
       "a": "SECURITY.md",
       "b": "site/src/content/docs/handbook/art.md",
-      "either": 7,
+      "either": 8,
       "shared": 6,
-      "strength": 0.857143
+      "strength": 0.75
     },
     {
       "a": "SECURITY.md",
       "b": "site/src/content/docs/handbook/index.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "SECURITY.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "SECURITY.md",
       "b": "site/src/site-config.ts",
-      "either": 7,
+      "either": 8,
       "shared": 6,
-      "strength": 0.857143
+      "strength": 0.75
     },
     {
       "a": "SHIP_GATE.md",
@@ -4878,43 +4974,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
@@ -5004,9 +5100,9 @@
     {
       "a": "crates/portlight-sim/src/content.rs",
       "b": "crates/portlight-sim/tests/parity.rs",
-      "either": 11,
+      "either": 12,
       "shared": 6,
-      "strength": 0.545455
+      "strength": 0.5
     },
     {
       "a": "crates/portlight-sim/src/lib.rs",
@@ -5018,13 +5114,6 @@
     {
       "a": "crates/portlight-sim/src/lib.rs",
       "b": "crates/portlight-sim/src/save.rs",
-      "either": 13,
-      "shared": 7,
-      "strength": 0.538462
-    },
-    {
-      "a": "crates/portlight-sim/src/lib.rs",
-      "b": "crates/portlight-sim/src/script.rs",
       "either": 14,
       "shared": 7,
       "strength": 0.5
@@ -5046,13 +5135,6 @@
     {
       "a": "crates/portlight-sim/src/model.rs",
       "b": "crates/portlight-sim/src/save.rs",
-      "either": 11,
-      "shared": 6,
-      "strength": 0.545455
-    },
-    {
-      "a": "crates/portlight-sim/src/model.rs",
-      "b": "crates/portlight-sim/src/script.rs",
       "either": 12,
       "shared": 6,
       "strength": 0.5
@@ -5074,23 +5156,9 @@
     {
       "a": "crates/portlight-sim/src/save.rs",
       "b": "crates/portlight-sim/tests/save_parity.rs",
-      "either": 13,
-      "shared": 7,
-      "strength": 0.538462
-    },
-    {
-      "a": "crates/portlight-sim/src/script.rs",
-      "b": "crates/portlight-sim/src/snapshot.rs",
-      "either": 12,
-      "shared": 6,
-      "strength": 0.5
-    },
-    {
-      "a": "crates/portlight-sim/src/script.rs",
-      "b": "tools/parity/oracle.py",
       "either": 14,
-      "shared": 7,
-      "strength": 0.5
+      "shared": 8,
+      "strength": 0.571429
     },
     {
       "a": "crates/portlight-sim/src/snapshot.rs",
@@ -5312,9 +5380,9 @@
     {
       "a": "playtest/README.md",
       "b": "playtest/probe-bridge.mjs",
-      "either": 10,
+      "either": 11,
       "shared": 6,
-      "strength": 0.6
+      "strength": 0.545455
     },
     {
       "a": "site/src/content/docs/handbook/art.md",
@@ -5383,16 +5451,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-11-05T17:27:18-05:00",
-    "inScopeFiles": 868,
+    "headDate": "2026-12-01T10:03:53-05:00",
+    "inScopeFiles": 897,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 122,
+    "qualifyingCommits": 126,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-09T22:27:18.000Z",
+    "since": "2026-06-04T15:03:53.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -5408,7 +5476,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 14,
+    "sourceFilesReachingStrongFloor": 15,
     "strength": 0.5,
     "windowDays": 180
   },

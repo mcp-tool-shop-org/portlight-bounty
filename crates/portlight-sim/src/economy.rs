@@ -27,6 +27,21 @@ pub struct TradeReceipt {
     pub stock_after: i64,
 }
 
+/// How far scarcity can lift a price under the shipped rules: a good is never
+/// worth more than this many times what it is worth at its target stock.
+///
+/// The ceiling holds at every stock level. Applied only to an empty shelf, it
+/// made the last unit cost several times more than the one after it.
+pub const SHIPPED_SCARCITY_CAP: f64 = 3.5;
+
+/// How long a port refuses to pay more for a good than it charged for it,
+/// under the shipped rules: the day of the purchase and the fortnight after.
+///
+/// Python lifts the cap after three days. By then a bought-out shelf has only
+/// partly restocked, so the goods sold straight back for more than they cost.
+/// A fortnight outlasts the restock of every shelf in the game.
+pub const SHIPPED_SELL_BACK_DAYS: i64 = 14;
+
 pub fn slot_buy_price(
     slot: &crate::model::MarketSlot,
     base_price: i64,
@@ -35,8 +50,8 @@ pub fn slot_buy_price(
     cap_scarcity: bool,
 ) -> i64 {
     let mut scarcity = slot.stock_target as f64 / stock.max(1) as f64;
-    if cap_scarcity && stock <= 0 {
-        scarcity = scarcity.min(3.5);
+    if cap_scarcity {
+        scarcity = scarcity.min(SHIPPED_SCARCITY_CAP);
     }
     let raw = base_price as f64 * scarcity / slot.local_affinity.max(0.1);
     let buy_mult = pricing.map(|p| p.buy_price_mult).unwrap_or(1.0);
@@ -53,8 +68,8 @@ pub fn slot_sell_price(
     cap_scarcity: bool,
 ) -> i64 {
     let mut scarcity = slot.stock_target as f64 / stock.max(1) as f64;
-    if cap_scarcity && stock <= 0 {
-        scarcity = scarcity.min(3.5);
+    if cap_scarcity {
+        scarcity = scarcity.min(SHIPPED_SCARCITY_CAP);
     }
     let raw = base_price as f64 * scarcity / slot.local_affinity.max(0.1);
     let mut sell_mult = 1.0;
@@ -99,8 +114,11 @@ pub fn recalculate_prices_ext(port: &mut Port, pricing: Option<&PricingDef>, cap
     }
 }
 
-/// Quote `(total_price, avg_unit_price)` for buying `qty` units of `good_id`
-/// walking the per-unit scarcity curve.
+/// Quote `(total_price, avg_unit_price)` for buying `qty` units of `good_id`.
+///
+/// Each unit is priced at the stock left when it is bought, with the same
+/// function that sets the price on the shelf. So an order costs what the same
+/// units cost bought one at a time, however it is split.
 pub fn quote_buy(
     port: &Port,
     good_id: &str,
@@ -112,23 +130,99 @@ pub fn quote_buy(
     }
     let slot = port.slot(good_id)?;
     let good = content::content().good(good_id)?;
-    let base_unit = slot.buy_price.max(1);
     let mut total = 0i64;
     for u in 0..qty {
-        let unit = if u < 5 {
-            base_unit
-        } else {
-            let stepped = (slot.stock_current - u / 5).max(0);
-            slot_buy_price(slot, good.base_price, pricing, stepped, true).max(base_unit)
-        };
-        total = total.saturating_add(unit);
+        let stock = (slot.stock_current - u).max(0);
+        total = total.saturating_add(slot_buy_price(slot, good.base_price, pricing, stock, true));
     }
     let avg = py_round(total as f64 / qty as f64).max(1);
     Some((total, avg))
 }
 
-/// Quote `(total_price, avg_unit_price)` for selling `qty` units of `good_id`
-/// walking the per-unit stock and flood-penalty curve.
+/// What a sale on the shipped curve comes to.
+struct SellWalk {
+    total: i64,
+    /// The flood penalty after the last unit, built up one unit at a time so
+    /// it is the same number whether the units went in one order or several.
+    flood_penalty: f64,
+    /// What left the hold, one entry for each lot the units came from.
+    slices: Vec<CargoItem>,
+}
+
+/// Sell `qty` units of `good` out of `cargo`, oldest lot first, one unit at a
+/// time on the shipped curve.
+///
+/// Each unit is priced at the stock and flood penalty it meets, with the
+/// function that sets the price on the shelf, and then adds itself to both.
+///
+/// A unit bought at this port within [`SHIPPED_SELL_BACK_DAYS`] cannot be sold
+/// for more than it cost. Its cost is what the hold's books give up when that
+/// one unit leaves, so a lot never pays back more than its cost basis, and a
+/// sale comes to the same silver, and leaves the same cost on the units still
+/// in the hold, however it is split into orders. Rounding the average cost of
+/// each unit on its own let twelve units bought for 91 sell back for 96.
+fn walk_sell_curve(
+    slot: &crate::model::MarketSlot,
+    good: &crate::content::GoodDef,
+    pricing: Option<&PricingDef>,
+    port_id: &str,
+    day: i64,
+    cargo: &mut Vec<CargoItem>,
+    qty: i64,
+) -> SellWalk {
+    let target = slot.stock_target.max(1) as f64;
+    let mut stock = slot.stock_current;
+    let mut flood = slot.flood_penalty;
+    let mut total = 0i64;
+    let mut slices: Vec<CargoItem> = Vec::new();
+    // Whether the lot the last unit came from still has units in the hold.
+    let mut lot_open = false;
+    for _ in 0..qty {
+        let left_in_lot = cargo
+            .iter()
+            .find(|item| item.good_id == good.id)
+            .map_or(0, |item| item.quantity);
+        let Some(unit_lot) = consume_cargo_fifo(cargo, &good.id, 1).pop() else {
+            break;
+        };
+        let mut unit = slot_sell_price(
+            slot,
+            good.base_price,
+            &good.category,
+            pricing,
+            stock,
+            flood,
+            true,
+        );
+        if unit_lot.acquired_port == port_id
+            && day - unit_lot.acquired_day <= SHIPPED_SELL_BACK_DAYS
+        {
+            unit = unit.min(unit_lot.cost_basis.max(0));
+        }
+        total = total.saturating_add(unit);
+        stock = stock.saturating_add(1);
+        flood = 1.0_f64.min(flood + 1.0 / target * 0.3);
+        match slices.last_mut() {
+            Some(slice) if lot_open => {
+                slice.quantity = slice.quantity.saturating_add(unit_lot.quantity);
+                slice.cost_basis = slice.cost_basis.saturating_add(unit_lot.cost_basis);
+            }
+            _ => slices.push(unit_lot),
+        }
+        lot_open = left_in_lot > 1;
+    }
+    SellWalk {
+        total,
+        flood_penalty: flood,
+        slices,
+    }
+}
+
+/// Quote `(total_price, avg_unit_price)` for selling `qty` units of `good_id`.
+///
+/// The units come out of the hold oldest first, as a sale takes them, and are
+/// priced by the same walk as [`execute_sell_order`]. Units the hold does not
+/// have are quoted as cargo from somewhere else.
 pub fn quote_sell(
     captain: &Captain,
     port: &Port,
@@ -142,70 +236,28 @@ pub fn quote_sell(
     let slot = port.slot(good_id)?;
     let good = content::content().good(good_id)?;
     let mut cargo_copy = captain.cargo.clone();
-    let slices = consume_cargo_fifo(&mut cargo_copy, good_id, qty);
-    let target = slot.stock_target.max(1) as f64;
-    let base_sell = slot.sell_price.max(1);
-    let mut u_idx = 0i64;
-    let mut total = 0i64;
-    if slices.is_empty() {
-        for u in 0..qty {
-            let unit = if u < 5 {
-                base_sell
-            } else {
-                let sim_stock = slot.stock_current.saturating_add(u / 5);
-                let sim_flood = 1.0_f64.min(slot.flood_penalty + (u as f64 / 5.0) / target * 0.3);
-                slot_sell_price(
-                    slot,
-                    good.base_price,
-                    &good.category,
-                    pricing,
-                    sim_stock,
-                    sim_flood,
-                    true,
-                )
-                .min(base_sell)
-            };
-            total = total.saturating_add(unit);
-        }
-    } else {
-        for slice in &slices {
-            let same_port =
-                slice.acquired_port == port.id && (captain.day - slice.acquired_day) <= 3;
-            let cost_per_unit = if same_port && slice.quantity > 0 {
-                Some(slice.cost_basis as f64 / slice.quantity as f64)
-            } else {
-                None
-            };
-            for _ in 0..slice.quantity {
-                let mut unit_price = if u_idx < 5 {
-                    base_sell
-                } else {
-                    let sim_stock = slot.stock_current.saturating_add(u_idx / 5);
-                    let sim_flood =
-                        1.0_f64.min(slot.flood_penalty + (u_idx as f64 / 5.0) / target * 0.3);
-                    slot_sell_price(
-                        slot,
-                        good.base_price,
-                        &good.category,
-                        pricing,
-                        sim_stock,
-                        sim_flood,
-                        true,
-                    )
-                    .min(base_sell)
-                };
-                if let Some(cpu) = cost_per_unit {
-                    if (unit_price as f64) > cpu {
-                        unit_price = 1.max(py_round(cpu));
-                    }
-                }
-                total = total.saturating_add(unit_price);
-                u_idx += 1;
-            }
-        }
+    let short = qty.saturating_sub(cargo_quantity(&cargo_copy, good_id));
+    if short > 0 {
+        cargo_copy.push(CargoItem {
+            good_id: good_id.to_string(),
+            quantity: short,
+            cost_basis: 0,
+            acquired_port: String::new(),
+            acquired_region: String::new(),
+            acquired_day: captain.day,
+        });
     }
-    let avg = py_round(total as f64 / qty as f64).max(1);
-    Some((total, avg))
+    let walk = walk_sell_curve(
+        slot,
+        good,
+        pricing,
+        &port.id,
+        captain.day,
+        &mut cargo_copy,
+        qty,
+    );
+    let avg = py_round(walk.total as f64 / qty as f64).max(1);
+    Some((walk.total, avg))
 }
 
 /// Advance every port market `days` times.
@@ -528,53 +580,27 @@ pub fn execute_sell_order(
         });
     }
 
-    let slices = consume_cargo_fifo(&mut captain.cargo, good_id, qty);
     let stock_before = port.market[slot_idx].stock_current;
     let sell_price = port.market[slot_idx].sell_price;
     let target = port.market[slot_idx].stock_target.max(1) as f64;
     let mut total = 0i64;
+    let mut walked_flood = None;
+    let slices;
     if let (Some(pricing), Some(good)) = (curve_pricing, content::content().good(good_id)) {
-        let base_sell = sell_price.max(1);
-        let mut u_idx = 0i64;
-        for slice in &slices {
-            let same_port =
-                slice.acquired_port == port.id && (captain.day - slice.acquired_day) <= 3;
-            let cost_per_unit = if same_port && slice.quantity > 0 {
-                Some(slice.cost_basis as f64 / slice.quantity as f64)
-            } else {
-                None
-            };
-            for _ in 0..slice.quantity {
-                let mut unit_price = if u_idx < 5 {
-                    base_sell
-                } else {
-                    let sim_stock = port.market[slot_idx]
-                        .stock_current
-                        .saturating_add(u_idx / 5);
-                    let sim_flood = 1.0_f64.min(
-                        port.market[slot_idx].flood_penalty + (u_idx as f64 / 5.0) / target * 0.3,
-                    );
-                    slot_sell_price(
-                        &port.market[slot_idx],
-                        good.base_price,
-                        &good.category,
-                        Some(pricing),
-                        sim_stock,
-                        sim_flood,
-                        true,
-                    )
-                    .min(base_sell)
-                };
-                if let Some(cpu) = cost_per_unit {
-                    if (unit_price as f64) > cpu {
-                        unit_price = 1.max(py_round(cpu));
-                    }
-                }
-                total = total.saturating_add(unit_price);
-                u_idx += 1;
-            }
-        }
+        let walk = walk_sell_curve(
+            &port.market[slot_idx],
+            good,
+            Some(pricing),
+            &port.id,
+            captain.day,
+            &mut captain.cargo,
+            qty,
+        );
+        total = walk.total;
+        walked_flood = Some(walk.flood_penalty);
+        slices = walk.slices;
     } else {
+        slices = consume_cargo_fifo(&mut captain.cargo, good_id, qty);
         for slice in &slices {
             let mut unit_price = sell_price;
             let same_port =
@@ -590,9 +616,15 @@ pub fn execute_sell_order(
     }
     captain.silver = captain.silver.saturating_add(total);
     port.market[slot_idx].stock_current = port.market[slot_idx].stock_current.saturating_add(qty);
-    let flood_increase = qty as f64 / target * 0.3;
-    port.market[slot_idx].flood_penalty =
-        1.0_f64.min(port.market[slot_idx].flood_penalty + flood_increase);
+    port.market[slot_idx].flood_penalty = match walked_flood {
+        // The shipped curve built the penalty up unit by unit.
+        Some(flood) => flood,
+        // Python adds the whole order at once.
+        None => {
+            let flood_increase = qty as f64 / target * 0.3;
+            1.0_f64.min(port.market[slot_idx].flood_penalty + flood_increase)
+        }
+    };
     let unit_price = if qty != 0 {
         py_round(total as f64 / qty as f64)
     } else {

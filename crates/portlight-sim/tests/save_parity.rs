@@ -246,7 +246,7 @@ fn played_slot_matches_the_python_loader() {
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).unwrap();
     session.save(&dir, "played").unwrap();
-    let loaded = Session::load(&dir, "played").unwrap().unwrap();
+    let mut loaded = Session::load(&dir, "played").unwrap().unwrap();
 
     assert_eq!(loaded.trade_seq(), session.trade_seq());
     assert_eq!(loaded.books().total_buys, session.books().total_buys);
@@ -280,7 +280,25 @@ fn played_slot_matches_the_python_loader() {
         )
     });
     let golden: Value = serde_json::from_str(&golden_text).unwrap();
+    // The slot carries 500 silver drawn on credit. Python counts that as the
+    // captain's own, and the shipped rules do not, so the comparison with
+    // Python's loader is made under the Python-compatible rules.
+    let shipped_silver = silver_line(&loaded);
+    loaded.set_oracle_compat(true);
     close(&golden, &snap(&loaded), "save_roundtrip");
+    assert_eq!(silver_line(&loaded), "Silver: 446");
+    assert_eq!(shipped_silver, "Silver: -54");
+}
+
+/// The silver a loaded game shows on its first victory path.
+fn silver_line(session: &Session) -> String {
+    session
+        .victory()
+        .iter()
+        .flat_map(|path| path.requirements.iter())
+        .map(|requirement| requirement.detail.clone())
+        .find(|detail| detail.starts_with("Silver: "))
+        .expect("a silver requirement")
 }
 
 #[test]

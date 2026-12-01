@@ -1,9 +1,12 @@
 # v0.3.2
 # Almost no silver at sea. Wages go unpaid, and a crew already at the ship's
 # minimum does not desert.
+# The purchases leave eight silver: three go on the port fee, three on the
+# first day's wages, and the second day's wages cannot be paid.
 new merchant Ada 7
-buy porcelain 3
-buy grain 2
+buy porcelain 2
+buy dyes 3
+buy grain 1
 depart al_manar
 advance
 advance

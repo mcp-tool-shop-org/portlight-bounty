@@ -6,7 +6,7 @@
   "captain": {
     "name": "Ada",
     "captain_type": "merchant",
-    "silver": 1323,
+    "silver": 1046,
     "provisions": 26,
     "day": 5,
     "wanted_level": 0,
@@ -58,7 +58,7 @@
           "port_id": "corsairs_rest",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (39% margin)",
+          "description": "Aggressive grain sale drew attention (-26% margin)",
           "heat_delta": 3,
           "standing_delta": 0,
           "trust_delta": 0
@@ -323,7 +323,7 @@
           "stock": 31,
           "buy_price": 5,
           "sell_price": 4,
-          "flood_penalty": 0.69
+          "flood_penalty": 0.6900000000000004
         },
         {
           "good_id": "black_powder",
@@ -1450,8 +1450,8 @@
         {
           "description": "2000+ silver",
           "status": "missing",
-          "detail": "Silver: 1323",
-          "action": "Earn 677 more silver"
+          "detail": "Silver: 1046",
+          "action": "Earn 954 more silver"
         }
       ]
     },
@@ -1483,14 +1483,14 @@
         {
           "description": "Profitable under pressure (profit >= 2000)",
           "status": "missing",
-          "detail": "Profit: 176, heat: 2",
+          "detail": "Profit: -101, heat: 2",
           "action": "Build profitability while maintaining shadow operations"
         },
         {
           "description": "1500+ silver on hand",
           "status": "missing",
-          "detail": "Silver: 1323",
-          "action": "Accumulate 177 more silver"
+          "detail": "Silver: 1046",
+          "action": "Accumulate 454 more silver"
         },
         {
           "description": "Trade volume under heat (8+ trades)",
@@ -1540,8 +1540,8 @@
         {
           "description": "2000+ silver",
           "status": "missing",
-          "detail": "Silver: 1323",
-          "action": "Earn 677 more silver"
+          "detail": "Silver: 1046",
+          "action": "Earn 954 more silver"
         }
       ]
     },
@@ -1579,8 +1579,8 @@
         {
           "description": "3000+ silver",
           "status": "missing",
-          "detail": "Silver: 1323",
-          "action": "Earn 1677 more silver"
+          "detail": "Silver: 1046",
+          "action": "Earn 1954 more silver"
         },
         {
           "description": "3+ active licenses",
@@ -1624,7 +1624,6 @@
       "first_voyage",
       "survived_storm",
       "first_trade",
-      "first_profit",
       "first_contract",
       "first_big_contract"
     ],
@@ -1646,12 +1645,6 @@
         "day": 5,
         "port_id": "corsairs_rest",
         "region": "Mediterranean"
-      },
-      {
-        "beat_id": "first_profit",
-        "day": 5,
-        "port_id": "corsairs_rest",
-        "region": ""
       },
       {
         "beat_id": "first_contract",
@@ -1708,8 +1701,8 @@
         "action": "buy",
         "good_id": "grain",
         "quantity": 26,
-        "unit_price": 8,
-        "total_price": 208,
+        "unit_price": 12,
+        "total_price": 304,
         "stock_before": 40,
         "stock_after": 14,
         "day": 1
@@ -1868,8 +1861,8 @@
         "action": "sell",
         "good_id": "grain",
         "quantity": 23,
-        "unit_price": 17,
-        "total_price": 384,
+        "unit_price": 9,
+        "total_price": 203,
         "stock_before": 8,
         "stock_after": 31,
         "day": 5

@@ -19,6 +19,7 @@ use std::fmt::Write as _;
 use std::path::PathBuf;
 
 use portlight_sim::content;
+use portlight_sim::economy;
 use portlight_sim::model::VoyageStatus;
 use portlight_sim::session::Session;
 use portlight_sim::voyage::LaneSuitability;
@@ -189,25 +190,113 @@ fn open_lanes(session: &Session) -> Vec<portlight_sim::voyage::SailLane> {
     lanes
 }
 
-/// Best trade from `here`: (margin, good, destination), ties to the lowest ids.
-fn best_trade(session: &Session, here: &str) -> Option<(i64, String, String)> {
-    let port = session.world().port(here)?;
-    let mut goods: Vec<_> = port
+/// What the next unit of `good` costs here after `taken` units of the same
+/// order: the difference between two order quotes.
+fn next_unit_cost(session: &Session, good: &str, taken: i64) -> Option<i64> {
+    let upto = session.quote_buy(good, taken + 1)?.0;
+    let before = if taken > 0 {
+        session.quote_buy(good, taken)?.0
+    } else {
+        0
+    };
+    Some(upto - before)
+}
+
+/// What the port at `to` should pay for one more unit of `good` once `sold`
+/// units of this cargo are on its shelf.
+///
+/// The game quotes a sale only at the dock, so this is the trader's estimate
+/// from what the far shelf shows today: the price curve the port uses, scaled
+/// to the price it posts. Each unit sold adds one to the stock and
+/// 0.3 / target to the flood penalty. The shelf will have moved by the time
+/// the ship arrives, so it is an estimate and nothing more.
+fn far_unit_fetch(session: &Session, to: &str, good: &str, sold: i64) -> Option<i64> {
+    let there = slot(session, to, good)?;
+    let def = content::content().good(good)?;
+    let target = there.stock_target.max(1) as f64;
+    let on_curve = |units: i64| {
+        let flood = (there.flood_penalty + units as f64 / target * 0.3).min(1.0);
+        economy::slot_sell_price(
+            there,
+            def.base_price,
+            &def.category,
+            None,
+            there.stock_current + units,
+            flood,
+            true,
+        )
+    };
+    let shown = on_curve(0).max(1);
+    Some(there.sell_price.saturating_mul(on_curve(sold)) / shown)
+}
+
+/// The cargo worth carrying from `here` to `to`: what it should clear, and
+/// the orders that make it up.
+///
+/// An order is priced unit by unit at both ends, so the plan is built the
+/// same way. It adds one unit at a time, always the unit with the widest gap
+/// between what it costs here and what it should fetch there, until no unit
+/// pays or the budget (60% of the purse) or the hold runs out. Ties go to the
+/// lowest good id.
+fn plan_cargo(session: &Session, here: &str, to: &str) -> (i64, Vec<(String, i64)>) {
+    let Some(port) = session.world().port(here) else {
+        return (0, Vec::new());
+    };
+    let mut goods: Vec<(String, i64)> = port
         .market
         .iter()
         .filter(|s| s.buy_price > 0 && s.stock_current > 0)
+        .filter(|s| slot(session, to, &s.good_id).is_some())
+        .map(|s| (s.good_id.clone(), s.stock_current))
         .collect();
-    goods.sort_by(|a, b| a.good_id.cmp(&b.good_id));
-    let mut best: Option<(i64, String, String)> = None;
-    for lane in open_lanes(session) {
-        for good in &goods {
-            let Some(there) = slot(session, &lane.destination_id, &good.good_id) else {
+    goods.sort();
+    let mut taken = vec![0i64; goods.len()];
+    let mut budget = session.world().captain.silver * 6 / 10;
+    let mut space = (capacity(session) - held(session)).max(0);
+    let mut profit = 0;
+    while space > 0 {
+        // (margin, index into goods, cost) of the best unit still on offer.
+        let mut best: Option<(i64, usize, i64)> = None;
+        for (index, (good, stock)) in goods.iter().enumerate() {
+            if taken[index] >= *stock {
+                continue;
+            }
+            let (Some(cost), Some(fetch)) = (
+                next_unit_cost(session, good, taken[index]),
+                far_unit_fetch(session, to, good, taken[index]),
+            ) else {
                 continue;
             };
-            let margin = there.sell_price - good.buy_price;
-            if best.as_ref().is_none_or(|(m, _, _)| margin > *m) {
-                best = Some((margin, good.good_id.clone(), lane.destination_id.clone()));
+            let margin = fetch - cost;
+            if margin > 0 && cost <= budget && best.is_none_or(|(m, _, _)| margin > m) {
+                best = Some((margin, index, cost));
             }
+        }
+        let Some((margin, index, cost)) = best else {
+            break;
+        };
+        taken[index] += 1;
+        budget -= cost;
+        space -= 1;
+        profit += margin;
+    }
+    let orders = goods
+        .into_iter()
+        .zip(taken)
+        .filter(|(_, units)| *units > 0)
+        .map(|((good, _), units)| (good, units))
+        .collect();
+    (profit, orders)
+}
+
+/// Best trade from `here`: (expected profit, destination), the open lane
+/// whose planned cargo should clear the most. Ties go to the lowest id.
+fn best_trade(session: &Session, here: &str) -> Option<(i64, String)> {
+    let mut best: Option<(i64, String)> = None;
+    for lane in open_lanes(session) {
+        let (profit, _) = plan_cargo(session, here, &lane.destination_id);
+        if best.as_ref().is_none_or(|(p, _)| profit > *p) {
+            best = Some((profit, lane.destination_id.clone()));
         }
     }
     best
@@ -252,23 +341,40 @@ fn reserved(session: &Session) -> Vec<String> {
         .collect()
 }
 
-/// Sell every lot whose sale beats its cost basis.
+/// Sell each good while the next unit fetches more than a unit of it cost.
+///
+/// A sale is priced unit by unit, and each unit sold lowers the price of the
+/// next. The dock's own quote says what the next unit fetches. Units that
+/// would go for less than their average cost stay in the hold for another
+/// port.
 fn sell_winners(session: &mut Session, here: &str, stats: &mut Stats) {
     let keep = reserved(session);
-    let mut lots: Vec<(String, i64, i64)> = session
-        .world()
-        .captain
-        .cargo
-        .iter()
-        .map(|c| (c.good_id.clone(), c.quantity, c.cost_basis))
-        .collect();
-    lots.sort();
-    for (good, qty, basis) in lots {
-        let Some(price) = slot(session, here, &good).map(|s| s.sell_price) else {
+    // good -> (units held, what they cost), over every lot of that good.
+    let mut lots: std::collections::BTreeMap<String, (i64, i64)> = Default::default();
+    for lot in &session.world().captain.cargo {
+        let entry = lots.entry(lot.good_id.clone()).or_default();
+        entry.0 += lot.quantity;
+        entry.1 += lot.cost_basis;
+    }
+    for (good, (qty, basis)) in lots {
+        if qty <= 0 || keep.contains(&good) || slot(session, here, &good).is_none() {
             continue;
-        };
-        if qty > 0 && price * qty > basis && !keep.contains(&good) {
-            if let Ok(sale) = session.sell(&good, qty) {
+        }
+        let mut units = 0;
+        let mut so_far = 0;
+        while units < qty {
+            let Some((upto, _)) = session.quote_sell(&good, units + 1) else {
+                break;
+            };
+            // The next unit against the average cost of a unit, in whole silver.
+            if (upto - so_far).saturating_mul(qty) <= basis {
+                break;
+            }
+            so_far = upto;
+            units += 1;
+        }
+        if units > 0 {
+            if let Ok(sale) = session.sell(&good, units) {
                 stats.contracts += count_completed(&sale.contracts);
             }
         }
@@ -280,30 +386,6 @@ fn count_completed(outcomes: &[portlight_sim::model::ContractOutcome]) -> i64 {
         .iter()
         .filter(|o| o.outcome_type.starts_with("completed"))
         .count() as i64
-}
-
-fn buy_for(session: &mut Session, here: &str, to: &str, good: &str, cap_qty: i64) {
-    let Some(s) = slot(session, here, good) else {
-        return;
-    };
-    let target_sell = slot(session, to, good)
-        .map(|s| s.sell_price)
-        .unwrap_or(i64::MAX);
-    let price = s.buy_price.max(1);
-    let stock = s.stock_current;
-    let budget = session.world().captain.silver * 6 / 10;
-    let space = (capacity(session) - held(session)).max(0);
-    let mut qty = (budget / price).min(space).min(stock).min(cap_qty);
-    while qty > 0
-        && session
-            .quote_buy(good, qty)
-            .is_none_or(|(total, _)| total > budget || total >= target_sell.saturating_mul(qty))
-    {
-        qty -= 1;
-    }
-    if qty > 0 {
-        let _ = session.buy(good, qty);
-    }
 }
 
 fn prepare_and_sail(session: &mut Session, dest: &str) -> bool {
@@ -661,7 +743,7 @@ fn play(captain_type: &str, strategy: Strategy, seed: i128) -> Run {
             }
             if dest.is_none() {
                 match best_trade(&session, &here) {
-                    Some((margin, good, to)) if margin > 0 => {
+                    Some((profit, to)) if profit > 0 => {
                         let need = session
                             .sail_lanes()
                             .into_iter()
@@ -672,7 +754,11 @@ fn play(captain_type: &str, strategy: Strategy, seed: i128) -> Run {
                         if have < need {
                             let _ = session.provision(need - have);
                         }
-                        buy_for(&mut session, &here, &to, &good, i64::MAX);
+                        // Provisions came out of the purse, so the cargo is
+                        // planned again before it is bought.
+                        for (good, units) in plan_cargo(&session, &here, &to).1 {
+                            let _ = session.buy(&good, units);
+                        }
                         dest = Some(to);
                     }
                     _ => {

@@ -6,7 +6,7 @@
   "captain": {
     "name": "Ada",
     "captain_type": "merchant",
-    "silver": 574,
+    "silver": 442,
     "provisions": 26,
     "day": 5,
     "wanted_level": 0,
@@ -32,23 +32,23 @@
     "standing": {
       "regional": {
         "East Indies": 0,
-        "Mediterranean": 10,
+        "Mediterranean": 11,
         "North Atlantic": 0,
         "South Seas": 0,
         "West Africa": 0
       },
       "heat": {
         "East Indies": 0,
-        "Mediterranean": 4,
+        "Mediterranean": 0,
         "North Atlantic": 0,
         "South Seas": 0,
         "West Africa": 0
       },
-      "commercial_trust": 15,
+      "commercial_trust": 17,
       "port_standing": [
         {
           "port_id": "porto_novo",
-          "value": 0
+          "value": 2
         }
       ],
       "underworld": {},
@@ -58,10 +58,10 @@
           "port_id": "porto_novo",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive pelts sale drew attention (123% margin)",
-          "heat_delta": 4,
-          "standing_delta": 0,
-          "trust_delta": 0
+          "description": "Profitable pelts trade (+46% margin)",
+          "heat_delta": 0,
+          "standing_delta": 1,
+          "trust_delta": 2
         }
       ]
     }
@@ -465,8 +465,8 @@
         {
           "good_id": "silk",
           "stock": 1,
-          "buy_price": 692,
-          "sell_price": 680,
+          "buy_price": 485,
+          "sell_price": 476,
           "flood_penalty": 0.0
         }
       ]
@@ -1164,8 +1164,8 @@
         {
           "good_id": "rum",
           "stock": 1,
-          "buy_price": 264,
-          "sell_price": 259,
+          "buy_price": 115,
+          "sell_price": 113,
           "flood_penalty": 0.0
         },
         {
@@ -1407,7 +1407,7 @@
     {
       "path_id": "lawful_house",
       "name": "Lawful Trade House",
-      "candidate_strength": 16.7,
+      "candidate_strength": 26.7,
       "completion_day": 0,
       "completion_summary": "",
       "requirements": [
@@ -1438,21 +1438,21 @@
         {
           "description": "Max heat <= 5",
           "status": "met",
-          "detail": "Max heat: 4",
-          "action": "Reduce customs heat from 4 to 5 or below"
+          "detail": "Max heat: 0",
+          "action": "Reduce customs heat from 0 to 5 or below"
         },
         {
           "description": "2000+ silver",
           "status": "missing",
-          "detail": "Silver: 574",
-          "action": "Earn 1426 more silver"
+          "detail": "Silver: 442",
+          "action": "Earn 1558 more silver"
         }
       ]
     },
     {
       "path_id": "shadow_network",
       "name": "Shadow Network",
-      "candidate_strength": 16.7,
+      "candidate_strength": 0.0,
       "completion_day": 0,
       "completion_summary": "",
       "requirements": [
@@ -1465,31 +1465,31 @@
         {
           "description": "Operated under meaningful heat (>= 10)",
           "status": "missing",
-          "detail": "Max heat: 4",
-          "action": "Shadow commerce requires operating under customs pressure (heat 4, need 10+)"
+          "detail": "Max heat: 0",
+          "action": "Shadow commerce requires operating under customs pressure (heat 0, need 10+)"
         },
         {
           "description": "Heat manageable (<= 40)",
           "status": "met",
-          "detail": "Max heat: 4",
-          "action": "Reduce heat from 4 — network collapses above 40"
+          "detail": "Max heat: 0",
+          "action": "Reduce heat from 0 — network collapses above 40"
         },
         {
           "description": "Profitable under pressure (profit >= 2000)",
           "status": "missing",
-          "detail": "Profit: 36, heat: 4",
+          "detail": "Profit: -96, heat: 0",
           "action": "Build profitability while maintaining shadow operations"
         },
         {
           "description": "1500+ silver on hand",
           "status": "missing",
-          "detail": "Silver: 574",
-          "action": "Accumulate 926 more silver"
+          "detail": "Silver: 442",
+          "action": "Accumulate 1058 more silver"
         },
         {
           "description": "Trade volume under heat (8+ trades)",
           "status": "missing",
-          "detail": "Trades: 2, max heat: 4",
+          "detail": "Trades: 2, max heat: 0",
           "action": "Complete more trades while operating under customs pressure"
         }
       ]
@@ -1534,8 +1534,8 @@
         {
           "description": "2000+ silver",
           "status": "missing",
-          "detail": "Silver: 574",
-          "action": "Earn 1426 more silver"
+          "detail": "Silver: 442",
+          "action": "Earn 1558 more silver"
         }
       ]
     },
@@ -1573,8 +1573,8 @@
         {
           "description": "3000+ silver",
           "status": "missing",
-          "detail": "Silver: 574",
-          "action": "Earn 2426 more silver"
+          "detail": "Silver: 442",
+          "action": "Earn 2558 more silver"
         },
         {
           "description": "3+ active licenses",
@@ -1601,8 +1601,7 @@
   ],
   "narrative": {
     "fired": [
-      "first_trade",
-      "first_profit"
+      "first_trade"
     ],
     "journal": [
       {
@@ -1610,12 +1609,6 @@
         "day": 5,
         "port_id": "porto_novo",
         "region": "Mediterranean"
-      },
-      {
-        "beat_id": "first_profit",
-        "day": 5,
-        "port_id": "porto_novo",
-        "region": ""
       }
     ]
   },
@@ -1635,8 +1628,8 @@
         "action": "buy",
         "good_id": "pelts",
         "quantity": 8,
-        "unit_price": 13,
-        "total_price": 107,
+        "unit_price": 24,
+        "total_price": 190,
         "stock_before": 8,
         "stock_after": 0,
         "day": 1
@@ -1684,8 +1677,8 @@
         "action": "sell",
         "good_id": "pelts",
         "quantity": 8,
-        "unit_price": 18,
-        "total_price": 143,
+        "unit_price": 12,
+        "total_price": 94,
         "stock_before": 5,
         "stock_after": 13,
         "day": 5

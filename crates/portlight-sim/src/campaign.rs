@@ -127,6 +127,12 @@ pub struct HouseBooks {
     /// Paid, non-denied insurance claims. Area 4 writes this.
     pub claims_paid: i64,
     pub credit: Option<CreditBook>,
+    /// What is owed on the credit line under the shipped rules: the principal
+    /// drawn and the interest accrued. It is taken off the captain's silver
+    /// wherever a victory path asks how rich the captain is, so borrowed
+    /// silver does not win one. Always zero under the Python-compatible
+    /// rules, because Python counts borrowed silver as the captain's own.
+    pub credit_owed: i64,
     /// Silver across counting-house accounts. Counted with carried silver
     /// wherever a reader asks how rich the captain is.
     pub banked: i64,
@@ -358,7 +364,8 @@ fn infra_regions(world: &World, books: &HouseBooks) -> Vec<String> {
     regions
 }
 
-/// Carried plus banked silver minus unpaid emergency loans.
+/// Carried plus banked silver, minus unpaid emergency loans and
+/// [`HouseBooks::credit_owed`].
 fn wealth(world: &World, books: &HouseBooks) -> i64 {
     let fee_debt: i64 = world
         .captain
@@ -371,6 +378,7 @@ fn wealth(world: &World, books: &HouseBooks) -> i64 {
         .silver
         .saturating_add(books.banked)
         .saturating_sub(fee_debt)
+        .saturating_sub(books.credit_owed.max(0))
 }
 
 fn scored(strength: f64) -> f64 {
@@ -519,7 +527,13 @@ fn evaluate_shadow(world: &World, books: &HouseBooks) -> VictoryPathStatus {
         .iter()
         .filter(|f| f.fee_type == "emergency_loan")
         .fold(0i64, |acc, f| acc.saturating_add(f.amount.max(0)));
-    let net_silver = world.captain.silver.saturating_sub(fee_debt);
+    // On hand, less what is owed: an emergency loan or a credit line drawn
+    // down is silver in the hold that is not the captain's.
+    let net_silver = world
+        .captain
+        .silver
+        .saturating_sub(fee_debt)
+        .saturating_sub(books.credit_owed.max(0));
     let discreet_action = if discreet < 2 {
         format!("Complete {} more discreet luxury deliveries", 2 - discreet)
     } else {

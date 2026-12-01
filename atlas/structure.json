@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "19391b253ee214ffc2e38766eba73dbdae8816844b1bd487c63f370308665fdf",
+          "hash": "b4646039bfc2105c62c39516af2c78bc1b923137f951316c9a291bac16d169fc",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -36,7 +36,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "570300c2d79cead82bcbd144f0f27863c6c4d81cce08c8774351825e853f9bc4",
+          "hash": "e23e236ddd6d90d6979698f019c5d0f9c54d54599bf1f48ed0ed6ac131200eb1",
           "path": "docs/PORTING-PLAN.md"
         },
         {
@@ -2931,6 +2931,114 @@
         {
           "hash": "2d4cab2e244b3186955fda6e20c323d0fc365b6f374393e4af16f2a69eac011b",
           "path": "parity/scripts/work_at_sea.txt"
+        },
+        {
+          "hash": "601c9b6c79a55ca19fbe162defdb2af671fe6cde569c4c2a5d7b78869fbadd41",
+          "path": "parity/shipped/README.md"
+        },
+        {
+          "hash": "fac75c9018faf9193c355e5b4292c2ea4f3a76afbbe97753a459a279eba03474",
+          "path": "parity/shipped/golden/contract_delivery_reputation.json"
+        },
+        {
+          "hash": "f8aa25454c4bd79224006ff7ed82546059fc967ac4d1cd74d665af2b0acd55fa",
+          "path": "parity/shipped/golden/dock_wait_sell_back.json"
+        },
+        {
+          "hash": "d754784db1a0410fa57b91aace7435daf87ef2fffe36fa589bc043ab44b3f20e",
+          "path": "parity/shipped/golden/duel_pay_off.json"
+        },
+        {
+          "hash": "bad14fde1ede5e194df0200e774ad77da88f165751766ebfd46e9c5b9cc798a6",
+          "path": "parity/shipped/golden/order_pricing.json"
+        },
+        {
+          "hash": "47314ed8031052e16a7d22d2afb07c69993ef075376984ba6822db0ab7780a50",
+          "path": "parity/shipped/golden/order_pricing_single_units.json"
+        },
+        {
+          "hash": "40c30390fab3008781f918c397791cf55bcfd830d675314d6bf56e4281833b2a",
+          "path": "parity/shipped/golden/pending_duel_freeze.json"
+        },
+        {
+          "hash": "c8d96d703e497056856da50c5f1de6db97734c8840835bda19c907ce78de74e5",
+          "path": "parity/shipped/golden/pending_duel_still_at_sea.json"
+        },
+        {
+          "hash": "525fb3da30662cb5b7c1ff1abe44a5a4aac81f23f8e06e775e02c4c780e09827",
+          "path": "parity/shipped/golden/same_day_round_trips.json"
+        },
+        {
+          "hash": "57336404abe46761559fab8dfcd0fb0594e739db7c0c53e5e1d741857393b870",
+          "path": "parity/shipped/golden/same_port_sell_back.json"
+        },
+        {
+          "hash": "50709596723260c503faf387253219063c70567a78b7cd4798bdf6bf5a8f1543",
+          "path": "parity/shipped/golden/unpaid_wages_at_sea.json"
+        },
+        {
+          "hash": "a363a6eca7ba4dbf785eafba3d3ebaf77e8cad155ec913f6bbd91ce00811beb7",
+          "path": "parity/shipped/golden/weapon_field_repair_not_owned.json"
+        },
+        {
+          "hash": "cd2687405fdfc6ab4ec7801cddf08f119740d7ce86661cc4b707eeaca8e9fc1f",
+          "path": "parity/shipped/golden/weapon_maintain_not_owned.json"
+        },
+        {
+          "hash": "49a22b47ae9541654096466ec1d250e63b383d1c70e12b8b90e2bc5c33356a41",
+          "path": "parity/shipped/golden/weapon_smith_not_owned.json"
+        },
+        {
+          "hash": "9980b1cc70282837c326e4810e74b703e8e50ce177a33baf09c7404518b204d4",
+          "path": "parity/shipped/scripts/contract_delivery_reputation.txt"
+        },
+        {
+          "hash": "2e4db3acc7bdad55949f5a30a03d921b824c9310c296216ecf62e08dd67a6605",
+          "path": "parity/shipped/scripts/dock_wait_sell_back.txt"
+        },
+        {
+          "hash": "e217bbc3ec9869679e9d7c3eae1ea3d7885e13496781b8facb432ae9e6233c02",
+          "path": "parity/shipped/scripts/duel_pay_off.txt"
+        },
+        {
+          "hash": "7ee7313d7b87de548beb69b0867c5b1bb45a068943e86655140625fcb8221af1",
+          "path": "parity/shipped/scripts/order_pricing.txt"
+        },
+        {
+          "hash": "2845d24d0a3e0b36086ecfa1aafcb6ab7c31892d09d0f1ee4baf839c28a3f89e",
+          "path": "parity/shipped/scripts/order_pricing_single_units.txt"
+        },
+        {
+          "hash": "6dc760acc41c1de25633722e973e8cd9b2ca600fb6b5d27891540ad083977e98",
+          "path": "parity/shipped/scripts/pending_duel_freeze.txt"
+        },
+        {
+          "hash": "b2f3e27a0c668032b202d0426ef37a331ac7c87f1e49c6598c7a964e0cf27eae",
+          "path": "parity/shipped/scripts/pending_duel_still_at_sea.txt"
+        },
+        {
+          "hash": "4a2b20a49ed9d2fa07642efe0d966e18eb1e87a9c88df65ab218e6753cab19c8",
+          "path": "parity/shipped/scripts/same_day_round_trips.txt"
+        },
+        {
+          "hash": "99e68daeebb041fb2c24f695a3ad2e49e98ac5c36805267f8b5f08e0f77723af",
+          "path": "parity/shipped/scripts/same_port_sell_back.txt"
+        },
+        {
+          "hash": "d413d1e6396d8d37c17efd48d40d7de20781c5a131cb14e2a6a3ce350d0ec4d6",
+          "path": "parity/shipped/scripts/unpaid_wages_at_sea.txt"
+        },
+        {
+          "hash": "0b5b96fd0f0d1947379e681c7e029d2fb3656f33bd232e9a6e3445e41cb2434d",
+          "path": "parity/shipped/scripts/weapon_field_repair_not_owned.txt"
+        },
+        {
+          "hash": "677dc642fc4877d307c31b0b650c32d1b5fed932af1351907cd12f0d0be01c05",
+          "path": "parity/shipped/scripts/weapon_maintain_not_owned.txt"
+        },
+        {
+          "hash": "3ee3d11b90abf5737dc384bb9ae730fc20b7501b7a7ae27149602fa611fac10b",
+          "path": "parity/shipped/scripts/weapon_smith_not_owned.txt"
         }
       ],
       "globs": [
@@ -4765,10 +4873,10 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 1,
+      "dynamicReads": 0,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 0,
+      "dynamicWrites": 1,
       "entryPoints": [
         "crates/portlight-sim/src/lib.rs"
       ],
@@ -4955,7 +5063,7 @@
             "evaluate_milestones",
             "evaluate_victory_closure"
           ],
-          "hash": "78b60c70af221259910d25051cd1b099b97d10d50b637590cffc61dca332b043",
+          "hash": "549ab370869c7f212676f94be8a3c6bc85ccaf00323dae2754509302bd4a909f",
           "importsFiles": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/model.rs",
@@ -5053,7 +5161,7 @@
             "ship_class_rank",
             "upgrade_slots"
           ],
-          "hash": "447a3c6c414269bc0e6edfe8bd13f3dd22d1261d2356eee91b70b89abce23bf3",
+          "hash": "a52d34aea71ae91a0fb3612be06a0e871d4ccc074ef6ca3d5ad1eef77c85b903",
           "importsFiles": [
             "crates/portlight-sim/src/tuned.rs"
           ],
@@ -5222,60 +5330,60 @@
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 395
+              "line": 447
             },
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 403
+              "line": 455
             },
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 410
+              "line": 462
             },
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 414
+              "line": 466
             },
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 431
+              "line": 483
             },
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 437
+              "line": 489
             },
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 446
+              "line": 498
             },
             {
               "in": "execute_sell_order",
               "kind": "err",
-              "line": 509
+              "line": 561
             },
             {
               "in": "execute_sell_order",
               "kind": "err",
-              "line": 515
+              "line": 567
             },
             {
               "in": "execute_sell_order",
               "kind": "err",
-              "line": 521
+              "line": 573
             },
             {
               "in": "execute_sell_order",
               "kind": "err",
-              "line": 525
+              "line": 577
             }
           ],
-          "hash": "3fcb38369fba90b5bffc71b110b664bdf9d0d831a21f4ceb84cab83177ed8034",
+          "hash": "f8810a0ea6a54cc60acadbe73b69571120402afd2e66ce8fc1d6f7b696770979",
           "importOrder": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/error.rs",
@@ -5948,90 +6056,110 @@
             {
               "in": "list_save_slots",
               "kind": "match-err",
-              "line": 137
+              "line": 149
             },
             {
               "in": "write_save",
               "kind": "match-err",
-              "line": 286
+              "line": 301
             },
             {
               "in": "write_save",
               "kind": "err",
-              "line": 288
+              "line": 303
             },
             {
               "in": "write_save",
               "kind": "match-err",
-              "line": 293
+              "line": 310
             },
             {
               "in": "write_save",
               "kind": "err",
-              "line": 295
+              "line": 312
+            },
+            {
+              "in": "read_slot_file",
+              "kind": "match-err",
+              "line": 335
+            },
+            {
+              "in": "read_slot_file",
+              "kind": "err",
+              "line": 335
+            },
+            {
+              "in": "read_slot_file",
+              "kind": "match-err",
+              "line": 336
+            },
+            {
+              "in": "read_slot_file",
+              "kind": "err",
+              "line": 336
             },
             {
               "in": "read_save",
               "kind": "match-err",
-              "line": 314
+              "line": 369
+            },
+            {
+              "in": "read_save",
+              "kind": "match-err",
+              "line": 369
             },
             {
               "in": "read_save",
               "kind": "err",
-              "line": 314
+              "line": 369
             },
             {
               "in": "read_save",
               "kind": "match-err",
-              "line": 318
+              "line": 370
             },
             {
               "in": "read_save",
               "kind": "match-err",
-              "line": 322
+              "line": 375
             },
             {
               "in": "read_save",
               "kind": "err",
-              "line": 322
-            },
-            {
-              "in": "read_save",
-              "kind": "match-err",
-              "line": 323
+              "line": 375
             },
             {
               "in": "migrate_inner",
               "kind": "err",
-              "line": 338
+              "line": 390
             },
             {
               "in": "migrate_inner",
               "kind": "err",
-              "line": 366
+              "line": 418
             },
             {
               "in": "migrate_inner",
               "kind": "err",
-              "line": 374
+              "line": 426
             },
             {
               "in": "read_version",
               "kind": "err",
-              "line": 384
+              "line": 436
             },
             {
               "in": "object_clone",
               "kind": "err",
-              "line": 662
+              "line": 714
             },
             {
               "in": "truthy_object",
               "kind": "err",
-              "line": 672
+              "line": 724
             }
           ],
-          "hash": "b8364efb02bdac26311bdd3eb6b8f9ae6e20d79c5f752d76ed1f10faccc6a6d5",
+          "hash": "14ec18e4ef792ea33304c02fcd22053692ade0c7d2bda6826d7d9cccdd7ce848",
           "importsFiles": [
             "crates/portlight-sim/src/campaign.rs",
             "crates/portlight-sim/src/combat.rs",
@@ -6048,138 +6176,124 @@
           "exports": [
             "load_snapshot",
             "run_and_save",
-            "run_script"
+            "run_script",
+            "runs_shipped_rules"
           ],
           "failurePaths": [
             {
               "in": "execute",
               "kind": "match-err",
-              "line": 58
+              "line": 80
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 95
+              "line": 117
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 119
+              "line": 141
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 129
+              "line": 151
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 144
+              "line": 166
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 178
+              "line": 200
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 187
+              "line": 209
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 196
+              "line": 218
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 204
+              "line": 226
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 213
+              "line": 235
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 223
+              "line": 245
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 232
+              "line": 254
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 242
+              "line": 264
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 251
+              "line": 273
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 260
+              "line": 282
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 269
+              "line": 291
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 277
+              "line": 299
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 284
+              "line": 306
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 287
+              "line": 309
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 296
+              "line": 324
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 305
+              "line": 333
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 313
+              "line": 341
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 322
-            },
-            {
-              "in": "dispatch",
-              "kind": "err",
-              "line": 346
-            },
-            {
-              "in": "dispatch",
-              "kind": "err",
-              "line": 356
-            },
-            {
-              "in": "dispatch",
-              "kind": "err",
-              "line": 365
+              "line": 350
             },
             {
               "in": "dispatch",
@@ -6189,7 +6303,7 @@
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 383
+              "line": 384
             },
             {
               "in": "dispatch",
@@ -6199,12 +6313,12 @@
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 400
+              "line": 402
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 414
+              "line": 411
             },
             {
               "in": "dispatch",
@@ -6219,72 +6333,72 @@
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 435
-            },
-            {
-              "in": "dispatch",
-              "kind": "err",
               "line": 442
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 461
+              "line": 449
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 468
+              "line": 456
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 475
+              "line": 463
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 490
+              "line": 470
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 502
+              "line": 489
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 512
+              "line": 496
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 519
+              "line": 503
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 526
+              "line": 518
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 533
+              "line": 530
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 542
+              "line": 540
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 553
+              "line": 547
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 563
+              "line": 554
+            },
+            {
+              "in": "dispatch",
+              "kind": "err",
+              "line": 561
             },
             {
               "in": "dispatch",
@@ -6294,40 +6408,55 @@
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 577
+              "line": 581
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 584
+              "line": 591
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 610
+              "line": 598
             },
             {
               "in": "dispatch",
               "kind": "err",
-              "line": 616
+              "line": 605
+            },
+            {
+              "in": "dispatch",
+              "kind": "err",
+              "line": 612
+            },
+            {
+              "in": "dispatch",
+              "kind": "err",
+              "line": 638
+            },
+            {
+              "in": "dispatch",
+              "kind": "err",
+              "line": 644
             },
             {
               "in": "dispatch_bounty",
               "kind": "err",
-              "line": 629
+              "line": 657
             },
             {
               "in": "dispatch_bounty",
               "kind": "err",
-              "line": 654
+              "line": 682
             },
             {
               "in": "dispatch_bounty",
               "kind": "err",
-              "line": 678
+              "line": 706
             }
           ],
-          "hash": "f598ba5866d2960a3349966b461a91c4618778adbb596809fe2cfe04d71c83df",
+          "hash": "66190678d15361f01f3ff724de9b4603e72a0171b4174d4904ab54b7aaef4a32",
           "importsFiles": [
             "crates/portlight-sim/src/custom_captain.rs",
             "crates/portlight-sim/src/error.rs",
@@ -6373,445 +6502,445 @@
             {
               "in": "new_custom",
               "kind": "err",
-              "line": 398
+              "line": 403
             },
             {
               "in": "buy",
               "kind": "err",
-              "line": 612
+              "line": 699
             },
             {
               "in": "sell",
               "kind": "err",
-              "line": 647
+              "line": 735
             },
             {
               "in": "hire_crew",
               "kind": "err",
-              "line": 773
+              "line": 862
             },
             {
               "in": "hire_crew",
               "kind": "err",
-              "line": 778
+              "line": 867
             },
             {
               "in": "hire_crew",
               "kind": "err",
-              "line": 787
+              "line": 876
             },
             {
               "in": "hire_crew",
               "kind": "err",
-              "line": 802
+              "line": 891
             },
             {
               "in": "provision",
               "kind": "err",
-              "line": 833
+              "line": 922
             },
             {
               "in": "provision",
               "kind": "err",
-              "line": 847
+              "line": 936
             },
             {
               "in": "work",
               "kind": "err",
-              "line": 866
+              "line": 955
             },
             {
               "in": "hunt",
               "kind": "err",
-              "line": 884
+              "line": 973
             },
             {
               "in": "hunt_bounty",
               "kind": "err",
-              "line": 975
+              "line": 1064
             },
             {
               "in": "duel",
               "kind": "err",
-              "line": 1038
+              "line": 1127
             },
             {
               "in": "duel",
               "kind": "err",
-              "line": 1044
+              "line": 1133
             },
             {
               "in": "duel",
               "kind": "err",
-              "line": 1049
+              "line": 1138
             },
             {
               "in": "resolve_pending_duel",
               "kind": "err",
-              "line": 1058
+              "line": 1147
             },
             {
               "in": "pay_off_duel",
               "kind": "err",
-              "line": 1073
+              "line": 1162
             },
             {
               "in": "encounter_choice_with",
               "kind": "err",
-              "line": 1178
+              "line": 1267
             },
             {
               "in": "encounter_choice_with",
               "kind": "err",
-              "line": 1182
+              "line": 1271
             },
             {
               "in": "encounter_choice_with",
               "kind": "err",
-              "line": 1185
+              "line": 1274
             },
             {
               "in": "encounter_choice_with",
               "kind": "err",
-              "line": 1191
+              "line": 1280
             },
             {
               "in": "naval_round",
               "kind": "err",
-              "line": 1225
+              "line": 1314
             },
             {
               "in": "naval_round",
               "kind": "err",
-              "line": 1236
+              "line": 1325
             },
             {
               "in": "resolve_boarding",
               "kind": "err",
-              "line": 1333
+              "line": 1422
             },
             {
               "in": "fight",
               "kind": "err",
-              "line": 1362
+              "line": 1451
             },
             {
               "in": "fight",
               "kind": "err",
-              "line": 1371
+              "line": 1460
             },
             {
               "in": "repair",
               "kind": "err",
-              "line": 1498
+              "line": 1587
             },
             {
               "in": "repair",
-              "kind": "err",
-              "line": 1504
-            },
-            {
-              "in": "repair",
-              "kind": "err",
-              "line": 1520
-            },
-            {
-              "in": "rename_ship",
-              "kind": "err",
-              "line": 1537
-            },
-            {
-              "in": "rename_ship",
-              "kind": "err",
-              "line": 1547
-            },
-            {
-              "in": "sell_fleet_ship",
               "kind": "err",
               "line": 1593
             },
             {
-              "in": "fire_crew",
+              "in": "repair",
               "kind": "err",
-              "line": 1603
+              "line": 1609
+            },
+            {
+              "in": "rename_ship",
+              "kind": "err",
+              "line": 1626
+            },
+            {
+              "in": "rename_ship",
+              "kind": "err",
+              "line": 1636
+            },
+            {
+              "in": "sell_fleet_ship",
+              "kind": "err",
+              "line": 1682
             },
             {
               "in": "fire_crew",
               "kind": "err",
-              "line": 1606
+              "line": 1692
             },
             {
               "in": "fire_crew",
               "kind": "err",
-              "line": 1613
+              "line": 1695
+            },
+            {
+              "in": "fire_crew",
+              "kind": "err",
+              "line": 1702
             },
             {
               "in": "capture",
               "kind": "err",
-              "line": 1645
+              "line": 1734
             },
             {
               "in": "capture",
-              "kind": "err",
-              "line": 1662
-            },
-            {
-              "in": "capture",
-              "kind": "err",
-              "line": 1678
-            },
-            {
-              "in": "capture",
-              "kind": "err",
-              "line": 1691
-            },
-            {
-              "in": "ensure_encounter",
-              "kind": "err",
-              "line": 1738
-            },
-            {
-              "in": "ensure_encounter",
               "kind": "err",
               "line": 1751
             },
             {
-              "in": "finalize_victory",
+              "in": "capture",
               "kind": "err",
-              "line": 2215
+              "line": 1767
+            },
+            {
+              "in": "capture",
+              "kind": "err",
+              "line": 1780
+            },
+            {
+              "in": "ensure_encounter",
+              "kind": "err",
+              "line": 1827
+            },
+            {
+              "in": "ensure_encounter",
+              "kind": "err",
+              "line": 1840
             },
             {
               "in": "finalize_victory",
               "kind": "err",
-              "line": 2219
+              "line": 2304
+            },
+            {
+              "in": "finalize_victory",
+              "kind": "err",
+              "line": 2308
             },
             {
               "in": "buy_infrastructure",
-              "kind": "err",
-              "line": 2475
-            },
-            {
-              "in": "buy_infrastructure",
-              "kind": "err",
-              "line": 2481
-            },
-            {
-              "in": "buy_infrastructure",
-              "kind": "err",
-              "line": 2488
-            },
-            {
-              "in": "buy_infrastructure",
-              "kind": "err",
-              "line": 2493
-            },
-            {
-              "in": "take_credit",
-              "kind": "err",
-              "line": 2507
-            },
-            {
-              "in": "take_credit",
-              "kind": "err",
-              "line": 2523
-            },
-            {
-              "in": "take_credit",
-              "kind": "err",
-              "line": 2536
-            },
-            {
-              "in": "buy_insurance",
               "kind": "err",
               "line": 2564
             },
             {
-              "in": "complete_contract",
+              "in": "buy_infrastructure",
               "kind": "err",
-              "line": 2962
+              "line": 2570
+            },
+            {
+              "in": "buy_infrastructure",
+              "kind": "err",
+              "line": 2577
+            },
+            {
+              "in": "buy_infrastructure",
+              "kind": "err",
+              "line": 2582
+            },
+            {
+              "in": "take_credit",
+              "kind": "err",
+              "line": 2596
+            },
+            {
+              "in": "take_credit",
+              "kind": "err",
+              "line": 2612
+            },
+            {
+              "in": "take_credit",
+              "kind": "err",
+              "line": 2625
+            },
+            {
+              "in": "buy_insurance",
+              "kind": "err",
+              "line": 2653
             },
             {
               "in": "complete_contract",
               "kind": "err",
-              "line": 2965
+              "line": 3052
+            },
+            {
+              "in": "complete_contract",
+              "kind": "err",
+              "line": 3055
             },
             {
               "in": "lease_warehouse",
               "kind": "err",
-              "line": 3119
+              "line": 3216
             },
             {
               "in": "lease_warehouse",
               "kind": "err",
-              "line": 3133
+              "line": 3230
             },
             {
               "in": "open_broker",
               "kind": "err",
-              "line": 3151
+              "line": 3248
             },
             {
               "in": "purchase_license",
               "kind": "err",
-              "line": 3169
+              "line": 3266
             },
             {
               "in": "dry_dock",
               "kind": "err",
-              "line": 3198
+              "line": 3295
             },
             {
               "in": "dry_dock_fleet_ship",
               "kind": "err",
-              "line": 3232
+              "line": 3329
             },
             {
               "in": "dry_dock_fleet_ship",
               "kind": "err",
-              "line": 3244
+              "line": 3341
             },
             {
               "in": "dry_dock_fleet_ship",
               "kind": "err",
-              "line": 3248
+              "line": 3345
             },
             {
               "in": "dry_dock_fleet_ship",
               "kind": "err",
-              "line": 3253
+              "line": 3350
             },
             {
               "in": "buy_ship",
               "kind": "err",
-              "line": 3325
+              "line": 3422
             },
             {
               "in": "buy_ship",
               "kind": "err",
-              "line": 3339
+              "line": 3436
             },
             {
               "in": "buy_ship",
               "kind": "err",
-              "line": 3342
+              "line": 3439
             },
             {
               "in": "install_upgrade",
               "kind": "err",
-              "line": 3385
+              "line": 3482
             },
             {
               "in": "install_upgrade",
               "kind": "err",
-              "line": 3393
+              "line": 3490
             },
             {
               "in": "install_upgrade",
               "kind": "err",
-              "line": 3399
+              "line": 3496
             },
             {
               "in": "remove_upgrade",
               "kind": "err",
-              "line": 3434
+              "line": 3531
             },
             {
               "in": "remove_upgrade",
               "kind": "err",
-              "line": 3445
+              "line": 3542
             },
             {
               "in": "buy_gear",
               "kind": "err",
-              "line": 3487
+              "line": 3584
             },
             {
               "in": "buy_gear",
               "kind": "err",
-              "line": 3497
+              "line": 3594
             },
             {
               "in": "buy_gear",
               "kind": "err",
-              "line": 3510
+              "line": 3607
             },
             {
               "in": "buy_gear",
               "kind": "err",
-              "line": 3519
+              "line": 3616
             },
             {
               "in": "maintain_weapon",
               "kind": "err",
-              "line": 3535
+              "line": 3632
             },
             {
               "in": "maintain_weapon",
               "kind": "err",
-              "line": 3541
+              "line": 3638
             },
             {
               "in": "upgrade_weapon",
               "kind": "err",
-              "line": 3562
+              "line": 3659
             },
             {
               "in": "upgrade_weapon",
               "kind": "err",
-              "line": 3567
+              "line": 3664
             },
             {
               "in": "upgrade_weapon",
               "kind": "err",
-              "line": 3571
+              "line": 3668
             },
             {
               "in": "upgrade_weapon",
               "kind": "err",
-              "line": 3579
+              "line": 3676
             },
             {
               "in": "field_repair_weapon",
               "kind": "err",
-              "line": 3599
+              "line": 3696
             },
             {
               "in": "train_crew",
               "kind": "err",
-              "line": 3723
+              "line": 3820
             },
             {
               "in": "equip_style",
               "kind": "err",
-              "line": 3745
+              "line": 3842
             },
             {
               "in": "equip_style",
               "kind": "err",
-              "line": 3749
+              "line": 3846
             },
             {
               "in": "recruit_companion",
               "kind": "err",
-              "line": 3766
+              "line": 3863
             },
             {
               "in": "dismiss_companion",
               "kind": "err",
-              "line": 3783
+              "line": 3881
             },
             {
               "in": "spend_skill_point",
               "kind": "err",
-              "line": 3805
+              "line": 3904
             },
             {
               "in": "remember_captain",
               "kind": "err",
-              "line": 3892
+              "line": 3991
             }
           ],
-          "hash": "8a3b518e66196e2cd30bc9a67fa18ce50540dc95f87f850896eae4ec0b8dfc69",
+          "hash": "b510476e8cfe1cf989dd69bf46eefba3d4edaf0082704dcc980f0fda617ea8e4",
           "importOrder": [
             "crates/portlight-sim/src/campaign.rs",
             "crates/portlight-sim/src/combat.rs",
@@ -7197,9 +7326,10 @@
           "testsInside": true
         },
         {
-          "hash": "e859b0f7c4fd0c6a3d9444f320d7d1406c9f32f0618c763d9ff9d71940834d13",
+          "hash": "52e52e7c21903f536d6d9d375db65bdcf84b8fd17b4abf06ca9fd7ff396ba55b",
           "importsFiles": [
             "crates/portlight-sim/src/content.rs",
+            "crates/portlight-sim/src/economy.rs",
             "crates/portlight-sim/src/model.rs",
             "crates/portlight-sim/src/session.rs",
             "crates/portlight-sim/src/voyage.rs"
@@ -7253,7 +7383,7 @@
           "testsInside": true
         },
         {
-          "hash": "0437023cf25e67eec55eee8371e411060ad15c9209c208a671e16a7868fad6ab",
+          "hash": "4c34a88f585c245af9ef63aaac2ffcd8919394a072b84d320a97e8493e6a0b29",
           "importOrder": [
             "crates/portlight-sim/src/campaign.rs",
             "crates/portlight-sim/src/model.rs",
@@ -7275,6 +7405,31 @@
           "testsInside": true
         },
         {
+          "hash": "85893d69adae1b450d7047f2731ff39782f42ae85579ca6b1ce3e6077594637d",
+          "importsFiles": [
+            "crates/portlight-sim/src/content.rs",
+            "crates/portlight-sim/src/custom_captain.rs",
+            "crates/portlight-sim/src/lib.rs"
+          ],
+          "library": "crates/portlight-sim/src/lib.rs",
+          "path": "crates/portlight-sim/tests/save_recovery.rs",
+          "testsInside": true
+        },
+        {
+          "hash": "5e26189a3d2e26ce8558d4d7393e4f089681a257ff8a5b0b1e5679f1b2dc5896",
+          "importOrder": [
+            "crates/portlight-sim/src/script.rs",
+            "crates/portlight-sim/src/lib.rs"
+          ],
+          "importsFiles": [
+            "crates/portlight-sim/src/lib.rs",
+            "crates/portlight-sim/src/script.rs"
+          ],
+          "library": "crates/portlight-sim/src/lib.rs",
+          "path": "crates/portlight-sim/tests/shipped_rules.rs",
+          "testsInside": true
+        },
+        {
           "hash": "0923c00bc8a80ebbe65bc8778f3f6a217ecc96a19ed6f550d77a2b3db7b387e9",
           "importsFiles": [
             "crates/portlight-sim/src/content.rs",
@@ -7293,20 +7448,20 @@
       "origin": "mixed",
       "outsidePlaces": [
         {
-          "reads": 3,
+          "reads": 4,
           "where": [
             "caller"
           ],
-          "writes": 5
+          "writes": 4
         }
       ],
-      "outsideReads": 3,
-      "outsideWrites": 5,
+      "outsideReads": 4,
+      "outsideWrites": 4,
       "role": "code",
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 38,
+      "testedBy": 40,
       "unresolvedNamed": [
         {
           "path": "crates/portlight-sim/src/memory.rs",
@@ -7317,9 +7472,14 @@
           "path": "crates/portlight-sim/src/memory.rs",
           "specifier": "md5::Md5",
           "why": "other"
+        },
+        {
+          "path": "crates/portlight-sim/src/session.rs",
+          "specifier": "mod order_pricing_tests",
+          "why": "other"
         }
       ],
-      "unresolvedSites": 2
+      "unresolvedSites": 3
     },
     {
       "dynamicReads": 0,
@@ -7334,7 +7494,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "edb28b983864b743575dae7af9fc3be42633a65ae5469bf45dd7786a86de1b01",
+          "hash": "add93cbdcdefb3e87a2593510a154f9790126fc59ecd325bc6dadea6117ec17d",
           "path": "CHANGELOG.md"
         },
         {
@@ -7374,7 +7534,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "6c7e87f362ba52c6a2fddf0e2caf284376e4e50ebeae52eaa5628f90717316fd",
+          "hash": "155a055174722b556f46861c36cc3919630e0295e3175173ef46cb9c7282919e",
           "path": "README.md"
         },
         {
@@ -7390,7 +7550,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "3fc9757f4a70702e3677561d109c819752481a62041cab32daa1d1870554abce",
+          "hash": "5ee2a519b4daf92bd0c4f331ab079e3df5421bec04f8aff56b06bc370539f2d9",
           "path": "SECURITY.md"
         },
         {
@@ -7398,7 +7558,7 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "aa2e3d4d43de4257d97c126990a85cba93c37fb50f56dbcf24f0548c8ac6ab1b",
+          "hash": "c7028c7c56a53c62d9899d5abebf28ce2b4611b9b1d4acdf9600812b567b707d",
           "path": "codecov.yml"
         },
         {
@@ -7481,7 +7641,7 @@
           "path": "site/src/content/docs/handbook/art.md"
         },
         {
-          "hash": "3ad0d1d5788992e89fea582b47e26628638e3b4cec5939bca23f73e1d67cedde",
+          "hash": "28556109747b0492319ef10d19d5224785acdcf99f64e0bad7a7d0f586641126",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -9760,6 +9920,14 @@
           "programs": [
             "cargo"
           ],
+          "step": "Shipped-rules goldens"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "cargo"
+          ],
           "step": "Test (python-base, tuned overlay off)"
         },
         {
@@ -10088,7 +10256,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 0,
-          "files": 49
+          "files": 51
         },
         {
           "boundary": "tools",
@@ -10981,13 +11149,19 @@
       "stages": [],
       "tests": [
         {
-          "files": 46,
+          "files": 48,
           "job": "test",
           "runner": "cargo test",
           "step": "Test"
         },
         {
-          "files": 46,
+          "files": 1,
+          "job": "test",
+          "runner": "cargo test",
+          "step": "Shipped-rules goldens"
+        },
+        {
+          "files": 48,
           "job": "test",
           "runner": "cargo test",
           "step": "Test (python-base, tuned overlay off)"
@@ -11012,7 +11186,7 @@
         },
         {
           "coverage": true,
-          "files": 46,
+          "files": 48,
           "job": "coverage",
           "runner": "cargo test",
           "step": "Test with coverage"
@@ -11390,8 +11564,8 @@
   ],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "0b72cb94f97939c76af8c7f2ab4dadbc9cd0d313",
-    "tracked": 863
+    "commit": "708118edc07ec1f75a91ae12d83fc7d3c72511ae",
+    "tracked": 892
   },
   "landings": [
     {
@@ -12859,7 +13033,7 @@
   "overlaps": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 66,
+  "testFiles": 68,
   "testsNotRun": [
     "tools/test_build_hf_art_dataset.py"
   ],
@@ -12873,7 +13047,7 @@
       "path": "hf/portlight-bounty-landing-art/metadata.jsonl"
     },
     {
-      "hash": "21d5fd749b7c12747cc08b93c99dabff98a757498270e401400c4b069ec6f0ec",
+      "hash": "ec5dac833854c01140224c1214a11b0e1a5be9fe2a45427d257bbf508f8cf8bf",
       "path": "playtest/README.md"
     },
     {
