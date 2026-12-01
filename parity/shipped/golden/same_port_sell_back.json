@@ -39,7 +39,7 @@
       },
       "heat": {
         "East Indies": 0,
-        "Mediterranean": 5,
+        "Mediterranean": 0,
         "North Atlantic": 0,
         "South Seas": 0,
         "West Africa": 0
@@ -48,22 +48,11 @@
       "port_standing": [
         {
           "port_id": "porto_novo",
-          "value": 1
+          "value": 2
         }
       ],
       "underworld": {},
-      "incidents": [
-        {
-          "day": 1,
-          "port_id": "porto_novo",
-          "region": "Mediterranean",
-          "incident_type": "trade",
-          "description": "Aggressive pelts sale drew attention (156% margin)",
-          "heat_delta": 5,
-          "standing_delta": 0,
-          "trust_delta": 0
-        }
-      ]
+      "incidents": []
     }
   },
   "voyage": {
@@ -1407,7 +1396,7 @@
     {
       "path_id": "lawful_house",
       "name": "Lawful Trade House",
-      "candidate_strength": 16.7,
+      "candidate_strength": 26.7,
       "completion_day": 0,
       "completion_summary": "",
       "requirements": [
@@ -1438,8 +1427,8 @@
         {
           "description": "Max heat <= 5",
           "status": "met",
-          "detail": "Max heat: 5",
-          "action": "Reduce customs heat from 5 to 5 or below"
+          "detail": "Max heat: 0",
+          "action": "Reduce customs heat from 0 to 5 or below"
         },
         {
           "description": "2000+ silver",
@@ -1452,7 +1441,7 @@
     {
       "path_id": "shadow_network",
       "name": "Shadow Network",
-      "candidate_strength": 16.7,
+      "candidate_strength": 0.0,
       "completion_day": 0,
       "completion_summary": "",
       "requirements": [
@@ -1465,19 +1454,19 @@
         {
           "description": "Operated under meaningful heat (>= 10)",
           "status": "missing",
-          "detail": "Max heat: 5",
-          "action": "Shadow commerce requires operating under customs pressure (heat 5, need 10+)"
+          "detail": "Max heat: 0",
+          "action": "Shadow commerce requires operating under customs pressure (heat 0, need 10+)"
         },
         {
           "description": "Heat manageable (<= 40)",
           "status": "met",
-          "detail": "Max heat: 5",
-          "action": "Reduce heat from 5 — network collapses above 40"
+          "detail": "Max heat: 0",
+          "action": "Reduce heat from 0 — network collapses above 40"
         },
         {
           "description": "Profitable under pressure (profit >= 2000)",
           "status": "missing",
-          "detail": "Profit: -31, heat: 5",
+          "detail": "Profit: -31, heat: 0",
           "action": "Build profitability while maintaining shadow operations"
         },
         {
@@ -1489,7 +1478,7 @@
         {
           "description": "Trade volume under heat (8+ trades)",
           "status": "missing",
-          "detail": "Trades: 4, max heat: 5",
+          "detail": "Trades: 4, max heat: 0",
           "action": "Complete more trades while operating under customs pressure"
         }
       ]

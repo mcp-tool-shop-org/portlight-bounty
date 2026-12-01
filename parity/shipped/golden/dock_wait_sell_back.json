@@ -32,7 +32,7 @@
     "standing": {
       "regional": {
         "East Indies": 0,
-        "Mediterranean": 11,
+        "Mediterranean": 10,
         "North Atlantic": 0,
         "South Seas": 0,
         "West Africa": 0
@@ -44,26 +44,15 @@
         "South Seas": 0,
         "West Africa": 0
       },
-      "commercial_trust": 17,
+      "commercial_trust": 15,
       "port_standing": [
         {
           "port_id": "porto_novo",
-          "value": 2
+          "value": 1
         }
       ],
       "underworld": {},
-      "incidents": [
-        {
-          "day": 5,
-          "port_id": "porto_novo",
-          "region": "Mediterranean",
-          "incident_type": "trade",
-          "description": "Profitable pelts trade (+46% margin)",
-          "heat_delta": 0,
-          "standing_delta": 1,
-          "trust_delta": 2
-        }
-      ]
+      "incidents": []
     }
   },
   "voyage": {

@@ -39,7 +39,7 @@
       },
       "heat": {
         "East Indies": 0,
-        "Mediterranean": 3,
+        "Mediterranean": 4,
         "North Atlantic": 0,
         "South Seas": 0,
         "West Africa": 0
@@ -60,8 +60,8 @@
           "port_id": "al_manar",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (35% margin)",
-          "heat_delta": 3,
+          "description": "Aggressive grain sale drew attention (61% margin)",
+          "heat_delta": 4,
           "standing_delta": 0,
           "trust_delta": 0
         }
@@ -1425,7 +1425,7 @@
     {
       "path_id": "lawful_house",
       "name": "Lawful Trade House",
-      "candidate_strength": 26.7,
+      "candidate_strength": 16.7,
       "completion_day": 0,
       "completion_summary": "",
       "requirements": [
@@ -1456,8 +1456,8 @@
         {
           "description": "Max heat <= 5",
           "status": "met",
-          "detail": "Max heat: 3",
-          "action": "Reduce customs heat from 3 to 5 or below"
+          "detail": "Max heat: 4",
+          "action": "Reduce customs heat from 4 to 5 or below"
         },
         {
           "description": "2000+ silver",
@@ -1483,19 +1483,19 @@
         {
           "description": "Operated under meaningful heat (>= 10)",
           "status": "missing",
-          "detail": "Max heat: 3",
-          "action": "Shadow commerce requires operating under customs pressure (heat 3, need 10+)"
+          "detail": "Max heat: 4",
+          "action": "Shadow commerce requires operating under customs pressure (heat 4, need 10+)"
         },
         {
           "description": "Heat manageable (<= 40)",
           "status": "met",
-          "detail": "Max heat: 3",
-          "action": "Reduce heat from 3 — network collapses above 40"
+          "detail": "Max heat: 4",
+          "action": "Reduce heat from 4 — network collapses above 40"
         },
         {
           "description": "Profitable under pressure (profit >= 2000)",
           "status": "missing",
-          "detail": "Profit: 124, heat: 3",
+          "detail": "Profit: 124, heat: 4",
           "action": "Build profitability while maintaining shadow operations"
         },
         {
@@ -1507,7 +1507,7 @@
         {
           "description": "Trade volume under heat (8+ trades)",
           "status": "missing",
-          "detail": "Trades: 2, max heat: 3",
+          "detail": "Trades: 2, max heat: 4",
           "action": "Complete more trades while operating under customs pressure"
         }
       ]

@@ -58,7 +58,7 @@
           "port_id": "porto_novo",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (-47% margin)",
+          "description": "Aggressive grain sale drew attention (-26% margin)",
           "heat_delta": 3,
           "standing_delta": 0,
           "trust_delta": 0
@@ -68,7 +68,7 @@
           "port_id": "porto_novo",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (-43% margin)",
+          "description": "Aggressive grain sale drew attention (-21% margin)",
           "heat_delta": 3,
           "standing_delta": 0,
           "trust_delta": 0
@@ -78,7 +78,7 @@
           "port_id": "porto_novo",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (-39% margin)",
+          "description": "Aggressive grain sale drew attention (-16% margin)",
           "heat_delta": 3,
           "standing_delta": 0,
           "trust_delta": 0

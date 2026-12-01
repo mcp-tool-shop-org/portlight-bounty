@@ -770,8 +770,17 @@ impl Session {
         };
         self.at_opening_prices = false;
         record_receipt(self, &receipt);
-        let cost_basis =
-            economy::estimate_cost_basis(&self.world.captain, good_id, receipt.quantity);
+        // What the units sold cost. Python estimates it from the hold as it
+        // stands after the sale, which falls back to the good's base price
+        // once the hold is empty, so a sale at a loss could be recorded as a
+        // profit. The shipped rules read the cost the sale itself gave up.
+        let cost_basis = if self.oracle_compat {
+            economy::estimate_cost_basis(&self.world.captain, good_id, receipt.quantity)
+        } else {
+            slices.iter().fold(0i64, |sum, slice| {
+                sum.saturating_add(slice.cost_basis.max(0))
+            })
+        };
         let margin_pct = if cost_basis > 0 {
             (receipt.total_price - cost_basis) as f64 / cost_basis.max(1) as f64 * 100.0
         } else {
@@ -7500,6 +7509,41 @@ mod bank_tests {
         python.take_credit("merchant_line", 100).unwrap();
         make_a_sale(&mut python);
         assert!(wealth_beat(&python));
+    }
+
+    /// Reputation judges a sale by its margin. The margin is over what the
+    /// cargo sold actually cost, so a sale that loses silver is never a
+    /// profitable trade, and earns no trust.
+    ///
+    /// Python reads the margin from an estimate taken after the sale, which
+    /// falls back to the good's base price once the hold is empty. The
+    /// Python-compatible rules keep that, and the parity scripts pin it.
+    #[test]
+    fn a_sale_that_loses_silver_is_not_a_profitable_trade() {
+        let mut session = Session::new("Ada", "merchant", 42, None).unwrap();
+        let trust = session.world().captain.standing.commercial_trust;
+        let cost = session.buy("pelts", 8).unwrap().total_price;
+        for _ in 0..4 {
+            session.advance().unwrap();
+        }
+        let proceeds = session.sell("pelts", 8).unwrap().receipt.total_price;
+        assert!(proceeds < cost, "{cost} then {proceeds}");
+
+        let standing = &session.world().captain.standing;
+        let lines: Vec<&str> = standing
+            .incidents
+            .iter()
+            .map(|incident| incident.description.as_str())
+            .collect();
+        assert!(
+            lines.iter().all(|line| !line.starts_with("Profitable")),
+            "a sale of {proceeds} on a cost of {cost} was recorded as {lines:?}"
+        );
+        assert!(
+            standing.commercial_trust <= trust,
+            "a losing sale raised trust from {trust} to {}",
+            standing.commercial_trust
+        );
     }
 
     #[test]
