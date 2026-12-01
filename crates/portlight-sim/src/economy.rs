@@ -39,7 +39,9 @@ pub const SHIPPED_SCARCITY_CAP: f64 = 3.5;
 ///
 /// Python lifts the cap after three days. By then a bought-out shelf has only
 /// partly restocked, so the goods sold straight back for more than they cost.
-/// A fortnight outlasts the restock of every shelf in the game.
+/// Most shelves are back at their usual level within a week. The six with a
+/// restock rate of 0.3 do not restock at all without a market event, and on
+/// those a sale back can still pay once the fortnight is over.
 pub const SHIPPED_SELL_BACK_DAYS: i64 = 14;
 
 pub fn slot_buy_price(
