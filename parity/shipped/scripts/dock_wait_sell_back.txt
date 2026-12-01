@@ -1,0 +1,9 @@
+# v0.3.2
+# Buy a port's whole stock of pelts, wait four days at the dock, sell them back.
+new merchant Ada 42
+buy pelts 8
+advance
+advance
+advance
+advance
+sell pelts 8

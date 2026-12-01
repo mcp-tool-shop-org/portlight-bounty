@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Hugging Face landing art dataset (`mcp-tool-shop/portlight-bounty-landing-art`):** added the dataset card ([`hf/portlight-bounty-landing-art/README.md`](hf/portlight-bounty-landing-art/README.md)), derived `ImageFolder` metadata for all 78 landing plates ([`hf/portlight-bounty-landing-art/metadata.jsonl`](hf/portlight-bounty-landing-art/metadata.jsonl)), the stdlib generator and `--stage` verifier (`tools/build_hf_art_dataset.py`), and tests (`tools/test_build_hf_art_dataset.py`).
 
+### Tests
+
+- **Shipped-rules goldens (`parity/shipped`):** 13 scripts that run the rules the game ships with, each checked against a snapshot written by this port and labelled `rust-shipped-rules`. The Python parity scripts run in Python-compatible mode and could not see these rules. `cargo test -p portlight-sim --test shipped_rules` runs them, and CI names the step. A script now opts in with the marker `# v0.3.2` on a line of its own; the same text inside a name or a longer comment no longer switches the rules.
+
 ### Changed
 
 - **Licence:** the pictures (every .png, .jpg, .jpeg, .svg, .webp and .gif file) are now licensed CC BY 4.0, credit "mcp-tool-shop"; everything else stays MIT. Pictures in v0.3.2 and earlier, and identical copies of them later, also remain available under MIT. README (8 languages), the handbook art page, the landing card and the footer say so.

@@ -1,0 +1,14 @@
+# v0.3.2
+# The same pirate, paid off. The cargo is then sold at Al-Manar as two orders.
+new merchant Ada 42
+buy grain 20
+depart al_manar
+advance
+pay_off_duel
+advance
+advance
+advance
+advance
+advance
+sell grain 10
+sell grain 10

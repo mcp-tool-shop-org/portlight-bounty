@@ -1,0 +1,8 @@
+# v0.3.2
+# One order, a split order, the last unit on the shelf, and an empty shelf.
+# Pelts start at stock 8. Grain shows a larger order.
+new merchant Ada 42
+buy pelts 4
+buy pelts 3
+buy pelts 1
+buy grain 12

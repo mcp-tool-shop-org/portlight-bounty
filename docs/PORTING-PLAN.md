@@ -87,6 +87,8 @@ Save and load are not locked by the golden files. Saves store computed prices; L
 
 Text the scripts never reach is not compared and so is not listed. The vendored Python first-contract beat in `engine/narrative.py` reads "Deliver on time, and doors open. Fail, and they close."; Rust (`narrative.rs`) reads "Arrive on time, and doors open. Fail, and they close." No golden or live check contains either line, so no golden value changes.
 
+**Shipped rules.** Everything above compares the port with Python, and every script in `parity/scripts` runs in Python-compatible mode. The game runs with that mode off. `parity/shipped` holds scripts that carry the marker line `# v0.3.2` and goldens written by this port, labelled `rust-shipped-rules`; `crates/portlight-sim/tests/shipped_rules.rs` checks them and is compiled out of a `python-base` build. Those goldens do not come from Python. They record what the shipped rules do so that a change shows as a diff. `parity/shipped/README.md` lists what each one pins, including three behaviours that are known to be wrong.
+
 ## Public session
 
 `portlight_sim::Session` is the API a gdext front end drives. It is stable for that consumer:

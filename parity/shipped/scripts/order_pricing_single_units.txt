@@ -1,0 +1,11 @@
+# v0.3.2
+# The same eight pelts as order_pricing.txt, bought one at a time.
+new merchant Ada 42
+buy pelts 1
+buy pelts 1
+buy pelts 1
+buy pelts 1
+buy pelts 1
+buy pelts 1
+buy pelts 1
+buy pelts 1
