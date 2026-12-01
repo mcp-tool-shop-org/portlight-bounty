@@ -932,6 +932,10 @@ mod tests {
     const KNOWN_TITLE_DIVERGENCES: [(&str, &str, &str); 1] =
         [("privateer", "Licensed Hunter", "Letter of Marque")];
 
+    /// (captain id, Python starting silver, tuned starting silver). The tuned
+    /// overlay raises the dockhand's purse; a `python-base` build does not.
+    const KNOWN_SILVER_DIVERGENCES: [(&str, i64, i64); 1] = [("dockhand", 300, 450)];
+
     /// `parity/golden/roster_options.json` is Python `CAPTAIN_ORDER` plus the
     /// catalogs `validate_spec` accepts, written by `tools/parity/roster_options.py`.
     /// Captains, regions, ports, blocs, factions, and mentors match in that order.
@@ -980,6 +984,20 @@ mod tests {
                 .unwrap_or_else(|| panic!("golden has no {id}"));
             assert_eq!(row["title"], *python_title, "golden title for {id}");
             row["title"] = serde_json::json!(port_title);
+        }
+        // The same for the one purse the tuned overlay raises.
+        for (id, python_silver, tuned_silver) in KNOWN_SILVER_DIVERGENCES {
+            let row = want_captains
+                .iter_mut()
+                .find(|row| row["id"] == *id)
+                .unwrap_or_else(|| panic!("golden has no {id}"));
+            assert_eq!(
+                row["starting_silver"], python_silver,
+                "golden silver for {id}"
+            );
+            if crate::content::overlay_active() {
+                row["starting_silver"] = serde_json::json!(tuned_silver);
+            }
         }
         assert_eq!(&got_captains, &want_captains);
         assert_eq!(serde_json::json!(options.regions), golden["regions"]);

@@ -59,7 +59,7 @@ use crate::content::{self, PricingDef};
 use crate::contracts;
 use crate::custom_captain::{self, CustomCaptainSpec};
 use crate::duel::{self, DuelOutcome};
-use crate::economy::{self, recalculate_prices, TradeReceipt};
+use crate::economy::{self, TradeReceipt};
 use crate::encounter::{self, BoardingOutcome, EncounterState};
 use crate::error::SimError;
 use crate::fleet;
@@ -362,6 +362,9 @@ pub struct Session {
     oracle_compat: bool,
     /// [`Session::load`] found the slot damaged and read its backup.
     loaded_from_backup: bool,
+    /// A new game that has not traded, taken on or lost a companion, or ended
+    /// a day: its shelves still carry the prices it opened with.
+    at_opening_prices: bool,
 }
 
 impl Session {
@@ -424,13 +427,45 @@ impl Session {
             narrative: NarrativeState::default(),
             oracle_compat: false,
             loaded_from_backup: false,
+            at_opening_prices: true,
         };
         session.refresh_new_game_board();
+        session.open_shelves();
         session
     }
 
+    /// Choose the rules this game runs under: the shipped rules (`false`, the
+    /// default) or the Python-compatible ones the parity scripts check.
+    ///
+    /// On a new game that has not yet traded or ended a day, this also sets
+    /// the opening prices the way those rules have them. See
+    /// [`Session::open_shelves`].
     pub fn set_oracle_compat(&mut self, oracle_compat: bool) {
         self.oracle_compat = oracle_compat;
+        if self.at_opening_prices {
+            self.open_shelves();
+        }
+        // The books count credit debt against wealth under one set of rules
+        // and not under the other.
+        self.project_books();
+    }
+
+    /// Price a new game's shelves for the rules it runs under.
+    ///
+    /// Python opens every market without the captain's price terms and
+    /// applies them port by port at the first trade, or everywhere at the
+    /// first day's end. Until then its shelves show prices the captain is not
+    /// charged. The shipped rules show the captain's own prices, under the
+    /// scarcity ceiling, from the first day, so the price on a shelf is always
+    /// what one unit costs.
+    fn open_shelves(&mut self) {
+        if self.oracle_compat {
+            for port in &mut self.world.ports {
+                economy::recalculate_prices(port, None);
+            }
+        } else {
+            reprice_all(&mut self.world, true);
+        }
     }
 
     pub fn is_oracle_compat(&self) -> bool {
@@ -542,8 +577,9 @@ impl Session {
             narrative: loaded.narrative,
             oracle_compat: false,
             loaded_from_backup: loaded.loaded_from_backup,
+            at_opening_prices: false,
         };
-        reprice_all(&mut session.world);
+        reprice_all(&mut session.world, true);
         session.project_books();
         Ok(session)
     }
@@ -557,16 +593,20 @@ impl Session {
         self.loaded_from_backup
     }
 
-    /// Drop a restored custom template and reprice as Python does.
+    /// Make a game that was just loaded answer as Python's `GameSession.load`
+    /// does.
     ///
-    /// Python keeps no template in a save, so a custom captain it loads trades
-    /// at merchant prices. The parity loader ([`crate::script::load_snapshot`]
-    /// and an unmarked script's `load`) calls this so its snapshot still
-    /// compares equal to Python's. The game itself never does.
-    pub(crate) fn forget_custom_template(&mut self) {
-        if self.world.custom_captain.take().is_some() {
-            reprice_all(&mut self.world);
-        }
+    /// Python keeps no custom template in a save, so a custom captain it loads
+    /// trades at merchant prices. It has no scarcity ceiling, so its prices
+    /// for a nearly empty shelf are higher than the shipped ones. And it
+    /// counts silver drawn on a credit line as the captain's own. The parity
+    /// loader ([`crate::script::load_snapshot`] and an unmarked script's
+    /// `load`) calls this so its snapshot still compares equal to Python's.
+    /// The game itself never does.
+    pub(crate) fn load_as_python_does(&mut self) {
+        self.world.custom_captain = None;
+        reprice_all(&mut self.world, false);
+        self.books.credit_owed = 0;
     }
 
     pub fn world(&self) -> &World {
@@ -674,6 +714,7 @@ impl Session {
                 .ok_or(SimError::NotDocked)?;
             economy::execute_buy_order(&mut world.captain, port, good_id, qty, seq, curve)?
         };
+        self.at_opening_prices = false;
         record_receipt(self, &receipt);
         if content::content()
             .good(good_id)
@@ -727,6 +768,7 @@ impl Session {
                 .ok_or(SimError::NotDocked)?;
             economy::execute_sell_order(&mut world.captain, port, good_id, qty, seq, curve)?
         };
+        self.at_opening_prices = false;
         record_receipt(self, &receipt);
         let cost_basis =
             economy::estimate_cost_basis(&self.world.captain, good_id, receipt.quantity);
@@ -2753,7 +2795,11 @@ impl Session {
         let sailed = self.world.voyage.status == VoyageStatus::AtSea;
         let mut day_sink: Option<SinkOutcome> = None;
         let mut turn = if !sailed {
-            let shocks = economy::tick_markets(&mut self.world.ports, 1, &mut self.rng, 0);
+            // The shipped rules restock a slow shelf by the calendar, so they
+            // are told the day. Python's are not.
+            let shipped_day = (!self.oracle_compat).then_some(self.world.day);
+            let shocks =
+                economy::tick_markets_ext(&mut self.world.ports, 1, &mut self.rng, 0, shipped_day);
             self.world.day = self.world.day.saturating_add(1);
             self.world.captain.day = self.world.captain.day.saturating_add(1);
             if self.world.captain.provisions > 0 {
@@ -2905,7 +2951,8 @@ impl Session {
         turn.contracts = contracts;
         turn.sink = day_sink;
         self.project_books();
-        reprice_all(&mut self.world);
+        self.at_opening_prices = false;
+        reprice_all(&mut self.world, !self.oracle_compat);
         let milestones = campaign::evaluate_milestones(&self.world, &self.books);
         self.books.completed_milestones.extend(milestones);
         let newly = campaign::evaluate_victory_closure(&self.world, &self.books);
@@ -3103,6 +3150,13 @@ impl Session {
 
     fn project_books(&mut self) {
         self.books.banked = self.infra.banked_total();
+        self.books.credit_owed = match self.infra.credit.as_ref() {
+            Some(credit) if !self.oracle_compat => credit
+                .outstanding
+                .saturating_add(credit.interest_accrued)
+                .max(0),
+            _ => 0,
+        };
         self.books.warehouses = self
             .infra
             .warehouses
@@ -3819,7 +3873,8 @@ impl Session {
         self.world.captain.silver -= cost;
         companion::recruit(&mut self.world.captain, companion_id, self.world.day);
         if companion::party_combat_bonus(&self.world.captain).trade_bonus > 0.0 {
-            reprice_all(&mut self.world);
+            self.at_opening_prices = false;
+            reprice_all(&mut self.world, !self.oracle_compat);
         }
         Ok(())
     }
@@ -3829,7 +3884,8 @@ impl Session {
         if let Some(error) = companion::dismiss(&mut self.world.captain, companion_id) {
             return Err(SimError::Rejected(error));
         }
-        reprice_all(&mut self.world);
+        self.at_opening_prices = false;
+        reprice_all(&mut self.world, !self.oracle_compat);
         Ok(())
     }
 
@@ -4310,10 +4366,14 @@ fn settle_event_insurance(
     notes
 }
 
-fn reprice_all(world: &mut World) {
+/// Set every port's shelf prices from its stock and the captain's modifiers.
+///
+/// `cap_scarcity` is on under the shipped rules, so a price set here is the
+/// price the next order is charged. Python has no ceiling.
+fn reprice_all(world: &mut World, cap_scarcity: bool) {
     let mods = pricing(world);
     for port in &mut world.ports {
-        recalculate_prices(port, Some(&mods));
+        economy::recalculate_prices_ext(port, Some(&mods), cap_scarcity);
     }
 }
 
@@ -4404,6 +4464,7 @@ fn officer_trait(rng: &mut PyRandom) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::economy::recalculate_prices;
 
     /// What a claim pays each captain type, from the same table reward.
     fn claim_paid(captain_type: &str, target: &str) -> i64 {
@@ -7340,6 +7401,107 @@ mod bank_tests {
         assert!(fire(0, 2000).contains(&"wealth_milestone".to_string()));
     }
 
+    /// Every victory path asks for silver. What is owed on a credit line is
+    /// not the captain's, so drawing it must not move a path forward.
+    #[test]
+    fn silver_drawn_on_a_credit_line_is_not_victory_wealth() {
+        fn silver_lines(session: &Session) -> Vec<String> {
+            session
+                .victory()
+                .iter()
+                .flat_map(|path| path.requirements.iter())
+                .filter(|requirement| requirement.detail.starts_with("Silver: "))
+                .map(|requirement| format!("{} / {}", requirement.detail, requirement.action))
+                .collect()
+        }
+
+        let mut session = Session::new("Ada", "merchant", 11, Some("porto_novo")).unwrap();
+        let carried = session.world().captain.silver;
+        let before = silver_lines(&session);
+        assert_eq!(before.len(), 4, "one silver requirement on each path");
+        assert!(before
+            .iter()
+            .all(|line| line.starts_with(&format!("Silver: {carried} /"))));
+
+        assert_eq!(session.take_credit("merchant_line", 100).unwrap(), 100);
+        assert_eq!(session.world().captain.silver, carried + 100);
+        assert_eq!(
+            silver_lines(&session),
+            before,
+            "100 silver drawn on credit counted as the captain's own"
+        );
+
+        // Interest that has accrued is owed too.
+        session
+            .infra
+            .credit
+            .as_mut()
+            .expect("a credit line")
+            .interest_accrued = 7;
+        session.project_books();
+        let net = carried - 7;
+        assert!(silver_lines(&session)
+            .iter()
+            .all(|line| line.starts_with(&format!("Silver: {net} /"))));
+
+        // Paid off, the captain's silver is all the captain's again.
+        session.repay_credit(107).unwrap();
+        assert_eq!(session.world().captain.silver, net);
+        assert!(silver_lines(&session)
+            .iter()
+            .all(|line| line.starts_with(&format!("Silver: {net} /"))));
+
+        // Python counts borrowed silver, and the Python-compatible rules still do.
+        let mut python = Session::new("Ada", "merchant", 11, Some("porto_novo")).unwrap();
+        python.set_oracle_compat(true);
+        let carried = python.world().captain.silver;
+        python.take_credit("merchant_line", 100).unwrap();
+        assert!(silver_lines(&python)
+            .iter()
+            .all(|line| line.starts_with(&format!("Silver: {} /", carried + 100))));
+    }
+
+    /// The journal's wealth beat marks silver the captain has made. Silver
+    /// drawn on a credit line does not bring it on.
+    #[test]
+    fn silver_drawn_on_a_credit_line_does_not_bring_on_the_wealth_beat() {
+        fn wealth_beat(session: &Session) -> bool {
+            session
+                .narrative()
+                .fired
+                .iter()
+                .any(|beat| beat == "wealth_milestone")
+        }
+        // The journal looks when a sale is made.
+        fn make_a_sale(session: &mut Session) {
+            session.buy("grain", 1).unwrap();
+            session.sell("grain", 1).unwrap();
+        }
+
+        let mut session = Session::new("Ada", "merchant", 11, Some("porto_novo")).unwrap();
+        session.world.captain.silver = 1_990;
+        session.take_credit("merchant_line", 100).unwrap();
+        make_a_sale(&mut session);
+        assert!(session.world().captain.silver >= 2_000);
+        assert!(
+            !wealth_beat(&session),
+            "100 silver drawn on credit brought on the wealth beat"
+        );
+
+        // Two hundred more of the captain's own does.
+        session.world.captain.silver += 200;
+        make_a_sale(&mut session);
+        assert!(wealth_beat(&session));
+
+        // Python counts borrowed silver, and the Python-compatible rules still do.
+        let mut python = Session::new("Ada", "merchant", 11, Some("porto_novo")).unwrap();
+        python.set_oracle_compat(true);
+        python.world.captain.silver = 1_990;
+        python.take_credit("merchant_line", 100).unwrap();
+        make_a_sale(&mut python);
+        assert!(wealth_beat(&python));
+    }
+
     #[test]
     fn bank_messages_ascii_no_zero_terms() {
         let lines = [
@@ -7498,7 +7660,7 @@ mod bank_tests {
 
         // 1. Quartermaster trade_bonus reprices port markets on recruit and dismiss.
         let mut session = Session::new("Ada", "merchant", 1, Some("palm_cove")).unwrap();
-        reprice_all(&mut session.world);
+        reprice_all(&mut session.world, true);
         let before_buy = session.world.port("palm_cove").unwrap().market[0].buy_price;
         session.recruit_companion("dockhand_pete").unwrap();
         assert_eq!(session.world.captain.party.companions.len(), 1);
@@ -7834,3 +7996,7 @@ mod bank_tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
+
+#[cfg(test)]
+#[path = "session_order_pricing_tests.rs"]
+mod order_pricing_tests;

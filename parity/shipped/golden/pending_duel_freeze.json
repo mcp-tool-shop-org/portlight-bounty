@@ -6,7 +6,7 @@
   "captain": {
     "name": "Ada",
     "captain_type": "merchant",
-    "silver": 937,
+    "silver": 710,
     "provisions": 20,
     "day": 7,
     "wanted_level": 0,
@@ -39,7 +39,7 @@
       },
       "heat": {
         "East Indies": 0,
-        "Mediterranean": 5,
+        "Mediterranean": 3,
         "North Atlantic": 0,
         "South Seas": 0,
         "West Africa": 0
@@ -60,8 +60,8 @@
           "port_id": "al_manar",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (112% margin)",
-          "heat_delta": 5,
+          "description": "Aggressive grain sale drew attention (35% margin)",
+          "heat_delta": 3,
           "standing_delta": 0,
           "trust_delta": 0
         }
@@ -178,7 +178,7 @@
           "stock": 32,
           "buy_price": 11,
           "sell_price": 9,
-          "flood_penalty": 0.39999999999999997
+          "flood_penalty": 0.4000000000000001
         },
         {
           "good_id": "porcelain",
@@ -353,9 +353,9 @@
         },
         {
           "good_id": "opium",
-          "stock": 6,
-          "buy_price": 80,
-          "sell_price": 79,
+          "stock": 7,
+          "buy_price": 69,
+          "sell_price": 67,
           "flood_penalty": 0.0
         }
       ]
@@ -523,8 +523,8 @@
         {
           "good_id": "medicines",
           "stock": 2,
-          "buy_price": 308,
-          "sell_price": 302,
+          "buy_price": 269,
+          "sell_price": 264,
           "flood_penalty": 0.0
         },
         {
@@ -543,9 +543,9 @@
         },
         {
           "good_id": "porcelain",
-          "stock": 2,
-          "buy_price": 237,
-          "sell_price": 233,
+          "stock": 3,
+          "buy_price": 158,
+          "sell_price": 155,
           "flood_penalty": 0.0
         }
       ]
@@ -1209,9 +1209,9 @@
         },
         {
           "good_id": "black_powder",
-          "stock": 3,
-          "buy_price": 143,
-          "sell_price": 140,
+          "stock": 4,
+          "buy_price": 107,
+          "sell_price": 105,
           "flood_penalty": 0.0
         }
       ]
@@ -1378,16 +1378,16 @@
         },
         {
           "good_id": "weapons",
-          "stock": 2,
-          "buy_price": 223,
-          "sell_price": 219,
+          "stock": 3,
+          "buy_price": 148,
+          "sell_price": 146,
           "flood_penalty": 0.0
         },
         {
           "good_id": "silk",
-          "stock": 2,
-          "buy_price": 346,
-          "sell_price": 340,
+          "stock": 3,
+          "buy_price": 231,
+          "sell_price": 227,
           "flood_penalty": 0.0
         },
         {
@@ -1413,9 +1413,9 @@
         },
         {
           "good_id": "porcelain",
-          "stock": 2,
-          "buy_price": 264,
-          "sell_price": 259,
+          "stock": 3,
+          "buy_price": 176,
+          "sell_price": 173,
           "flood_penalty": 0.0
         }
       ]
@@ -1425,7 +1425,7 @@
     {
       "path_id": "lawful_house",
       "name": "Lawful Trade House",
-      "candidate_strength": 16.7,
+      "candidate_strength": 26.7,
       "completion_day": 0,
       "completion_summary": "",
       "requirements": [
@@ -1456,14 +1456,14 @@
         {
           "description": "Max heat <= 5",
           "status": "met",
-          "detail": "Max heat: 5",
-          "action": "Reduce customs heat from 5 to 5 or below"
+          "detail": "Max heat: 3",
+          "action": "Reduce customs heat from 3 to 5 or below"
         },
         {
           "description": "2000+ silver",
           "status": "missing",
-          "detail": "Silver: 937",
-          "action": "Earn 1063 more silver"
+          "detail": "Silver: 710",
+          "action": "Earn 1290 more silver"
         }
       ]
     },
@@ -1483,31 +1483,31 @@
         {
           "description": "Operated under meaningful heat (>= 10)",
           "status": "missing",
-          "detail": "Max heat: 5",
-          "action": "Shadow commerce requires operating under customs pressure (heat 5, need 10+)"
+          "detail": "Max heat: 3",
+          "action": "Shadow commerce requires operating under customs pressure (heat 3, need 10+)"
         },
         {
           "description": "Heat manageable (<= 40)",
           "status": "met",
-          "detail": "Max heat: 5",
-          "action": "Reduce heat from 5 — network collapses above 40"
+          "detail": "Max heat: 3",
+          "action": "Reduce heat from 3 — network collapses above 40"
         },
         {
           "description": "Profitable under pressure (profit >= 2000)",
           "status": "missing",
-          "detail": "Profit: 351, heat: 5",
+          "detail": "Profit: 124, heat: 3",
           "action": "Build profitability while maintaining shadow operations"
         },
         {
           "description": "1500+ silver on hand",
           "status": "missing",
-          "detail": "Silver: 937",
-          "action": "Accumulate 563 more silver"
+          "detail": "Silver: 710",
+          "action": "Accumulate 790 more silver"
         },
         {
           "description": "Trade volume under heat (8+ trades)",
           "status": "missing",
-          "detail": "Trades: 2, max heat: 5",
+          "detail": "Trades: 2, max heat: 3",
           "action": "Complete more trades while operating under customs pressure"
         }
       ]
@@ -1552,8 +1552,8 @@
         {
           "description": "2000+ silver",
           "status": "missing",
-          "detail": "Silver: 937",
-          "action": "Earn 1063 more silver"
+          "detail": "Silver: 710",
+          "action": "Earn 1290 more silver"
         }
       ]
     },
@@ -1591,8 +1591,8 @@
         {
           "description": "3000+ silver",
           "status": "missing",
-          "detail": "Silver: 937",
-          "action": "Earn 2063 more silver"
+          "detail": "Silver: 710",
+          "action": "Earn 2290 more silver"
         },
         {
           "description": "3+ active licenses",
@@ -1695,8 +1695,8 @@
         "action": "buy",
         "good_id": "grain",
         "quantity": 20,
-        "unit_price": 8,
-        "total_price": 160,
+        "unit_price": 10,
+        "total_price": 201,
         "stock_before": 40,
         "stock_after": 20,
         "day": 1
@@ -1933,8 +1933,8 @@
         "action": "sell",
         "good_id": "grain",
         "quantity": 20,
-        "unit_price": 26,
-        "total_price": 511,
+        "unit_price": 16,
+        "total_price": 325,
         "stock_before": 12,
         "stock_after": 32,
         "day": 7

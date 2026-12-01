@@ -2,7 +2,7 @@
   "_source": "rust-shipped-rules",
   "seed": 7,
   "day": 3,
-  "trade_seq": 2,
+  "trade_seq": 3,
   "captain": {
     "name": "Ada",
     "captain_type": "merchant",
@@ -13,16 +13,24 @@
     "cargo": [
       {
         "good_id": "porcelain",
+        "quantity": 2,
+        "cost_basis": 378,
+        "acquired_port": "porto_novo",
+        "acquired_region": "Mediterranean",
+        "acquired_day": 1
+      },
+      {
+        "good_id": "dyes",
         "quantity": 3,
-        "cost_basis": 528,
+        "cost_basis": 157,
         "acquired_port": "porto_novo",
         "acquired_region": "Mediterranean",
         "acquired_day": 1
       },
       {
         "good_id": "grain",
-        "quantity": 2,
-        "cost_basis": 14,
+        "quantity": 1,
+        "cost_basis": 7,
         "acquired_port": "porto_novo",
         "acquired_region": "Mediterranean",
         "acquired_day": 1
@@ -90,9 +98,9 @@
       "market": [
         {
           "good_id": "grain",
-          "stock": 38,
+          "stock": 39,
           "buy_price": 8,
-          "sell_price": 8,
+          "sell_price": 7,
           "flood_penalty": 0.0
         },
         {
@@ -125,9 +133,9 @@
         },
         {
           "good_id": "dyes",
-          "stock": 8,
-          "buy_price": 45,
-          "sell_price": 45,
+          "stock": 5,
+          "buy_price": 73,
+          "sell_price": 71,
           "flood_penalty": 0.0
         },
         {
@@ -139,9 +147,9 @@
         },
         {
           "good_id": "porcelain",
-          "stock": 1,
-          "buy_price": 647,
-          "sell_price": 636,
+          "stock": 2,
+          "buy_price": 324,
+          "sell_price": 318,
           "flood_penalty": 0.0
         }
       ]
@@ -1497,7 +1505,7 @@
         {
           "description": "Trade volume under heat (8+ trades)",
           "status": "missing",
-          "detail": "Trades: 2, max heat: 0",
+          "detail": "Trades: 3, max heat: 0",
           "action": "Complete more trades while operating under customs pressure"
         }
       ]
@@ -1629,34 +1637,51 @@
       "shocks": []
     },
     {
-      "command": "buy porcelain 3",
+      "command": "buy porcelain 2",
       "error": null,
       "receipt": {
         "receipt_id": "f38ce20eed02736a",
         "action": "buy",
         "good_id": "porcelain",
-        "quantity": 3,
-        "unit_price": 176,
-        "total_price": 528,
+        "quantity": 2,
+        "unit_price": 189,
+        "total_price": 378,
         "stock_before": 4,
-        "stock_after": 1,
+        "stock_after": 2,
         "day": 1
       },
       "events": [],
       "shocks": []
     },
     {
-      "command": "buy grain 2",
+      "command": "buy dyes 3",
       "error": null,
       "receipt": {
-        "receipt_id": "cc2a58e116af0b42",
+        "receipt_id": "b24da69babd20aaa",
+        "action": "buy",
+        "good_id": "dyes",
+        "quantity": 3,
+        "unit_price": 52,
+        "total_price": 157,
+        "stock_before": 8,
+        "stock_after": 5,
+        "day": 1
+      },
+      "events": [],
+      "shocks": []
+    },
+    {
+      "command": "buy grain 1",
+      "error": null,
+      "receipt": {
+        "receipt_id": "90d403b6a1662f8d",
         "action": "buy",
         "good_id": "grain",
-        "quantity": 2,
+        "quantity": 1,
         "unit_price": 7,
-        "total_price": 14,
+        "total_price": 7,
         "stock_before": 40,
-        "stock_after": 38,
+        "stock_after": 39,
         "day": 1
       },
       "events": [],

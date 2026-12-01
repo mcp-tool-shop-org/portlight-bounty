@@ -109,6 +109,14 @@ pub fn new_game_with_def(
 mod tests {
     use super::*;
 
+    /// The dockhand's purse is the one the Rust tuning raises. A
+    /// `python-base` build keeps Python's 300.
+    const DOCKHAND_SILVER: i64 = if cfg!(feature = "python-base") {
+        300
+    } else {
+        450
+    };
+
     #[test]
     fn every_captain_starts_at_home_with_template_silver() {
         let cases = [
@@ -119,7 +127,7 @@ mod tests {
             ("corsair", 500, "corsairs_rest", 30),
             ("scholar", 400, "monsoon_reach", 35),
             ("merchant_prince", 700, "al_manar", 30),
-            ("dockhand", 300, "crosswind_isle", 30),
+            ("dockhand", DOCKHAND_SILVER, "crosswind_isle", 30),
             ("bounty_hunter", 425, "crosswind_isle", 30),
         ];
         for (kind, silver, port, provisions) in cases {

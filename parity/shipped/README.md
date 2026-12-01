@@ -18,14 +18,19 @@ Every golden is labelled `"_source": "rust-shipped-rules"`. It was written by th
 not by Python. So it does not show that a rule is right. It shows when a rule changes, in a diff a
 reviewer can read.
 
-Some goldens pin behaviour that is known to be wrong today, so that the fix shows up as a diff:
+Three goldens first pinned behaviour that was wrong, so that the fix would show up as a diff. It
+did, and they now pin the fixed rules:
 
-- `order_pricing.txt` and `order_pricing_single_units.txt` buy the same eight pelts. One order of
-  four, three and one costs 226 silver. Eight orders of one cost 269.
+- `order_pricing.txt` and `order_pricing_single_units.txt` buy the same eight pelts, as orders of
+  four, three and one, and as eight orders of one. Both cost 190 silver. They cost 226 and 269.
 - `same_day_round_trips.txt` buys twelve grain and sells it straight back, six times in one day.
-  Four of the six round trips end five silver up.
-- `dock_wait_sell_back.txt` buys a port's whole stock of pelts for 107, waits four days at the
-  dock, and sells them back for 143.
+  Every round trip loses silver, more each time as the port's flood penalty builds: 550 silver
+  ends at 458. Four of the six used to end five silver up.
+- `dock_wait_sell_back.txt` buys a port's whole stock of pelts for 190, waits four days at the
+  dock, and sells them back for 94. They cost 107 and sold back for 143.
+
+A golden shows one case. The rule behind it is tested for every port, good and captain type in
+`crates/portlight-sim/src/session_order_pricing_tests.rs`.
 
 ## Running and updating
 

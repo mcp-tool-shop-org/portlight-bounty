@@ -50,13 +50,14 @@ pub fn run_and_save(script: &str, base: &Path, slot: &str) -> Result<Snapshot, S
 ///
 /// This is the parity loader: `tools/parity/check.py` compares its snapshot
 /// with Python's for the same file. So a custom captain comes back without the
-/// template a Rust save keeps, and reprices as the merchant, as in Python.
+/// template a Rust save keeps, and reprices as the merchant with no scarcity
+/// ceiling, as in Python.
 /// [`Session::load`] is what the game calls, and it restores the template.
 pub fn load_snapshot(base: &Path, slot: &str) -> Result<Option<Snapshot>, SimError> {
     let Some(mut session) = Session::load(base, slot)? else {
         return Ok(None);
     };
-    session.forget_custom_template();
+    session.load_as_python_does();
     Ok(Some(finish(Some(&session), Vec::new())))
 }
 
@@ -309,9 +310,10 @@ fn dispatch(
             };
             loaded.set_oracle_compat(oracle_compat);
             if oracle_compat {
-                // Python has no template to restore. Only a script marked
-                // for the shipped rules keeps a custom captain's own prices.
-                loaded.forget_custom_template();
+                // Python has no template to restore and no scarcity ceiling.
+                // Only a script marked for the shipped rules keeps a custom
+                // captain's own prices and the capped shelf.
+                loaded.load_as_python_does();
             }
             *session = Some(loaded);
             Ok(())

@@ -67,24 +67,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "changed": 1,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs crates/portlight-sim/src/session_order_pricing_tests.rs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "crates/portlight-sim/src/session_order_pricing_tests.rs"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-05; 1 file changed content.",
+        "sentence": "1 file added and 1 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "a4efd53e3e77bb2ebdf4051e9c3752c7774cce68",
-      "generatedAt": "2026-11-05T22:19:34.524Z"
+      "commit": "708118edc07ec1f75a91ae12d83fc7d3c72511ae",
+      "generatedAt": "2026-12-01T15:27:40.703Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -148,9 +156,9 @@
       "shared": 34
     },
     {
-      "a": "crates/portlight-sim/src/content.rs",
-      "b": "crates/portlight-sim/tests/parity.rs",
-      "either": 11,
+      "a": "crates/portlight-sim/src/save.rs",
+      "b": "crates/portlight-sim/tests/save_parity.rs",
+      "either": 15,
       "partLabels": [
         "portlight-sim",
         "portlight-sim"
@@ -160,18 +168,18 @@
         "portlight-sim"
       ],
       "relation": "inside",
-      "shared": 6
+      "shared": 8
     }
   ],
   "changesTogetherNote": [
     "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 14 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 15 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "0b72cb94f97939c76af8c7f2ab4dadbc9cd0d313",
+  "commit": "32dfa64b5616d129aa8a76ce5f422c34f5b366eb",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly Rust (83 files), Python (15), CSS (2), JavaScript (2), TypeScript (2), Astro (1), GDScript (1), PowerShell (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. gen_placeholders is a command built from crates/portlight-chart (nothing ships it).",
+  "derived": "12 parts, mostly Rust (86 files), Python (15), CSS (2), JavaScript (2), TypeScript (2), Astro (1), GDScript (1), PowerShell (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. gen_placeholders is a command built from crates/portlight-chart (nothing ships it).",
   "doors": [
     {
       "checks": [
@@ -214,7 +222,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 0,
-          "files": 49
+          "files": 52
         },
         {
           "boundary": "tools",
@@ -282,6 +290,7 @@
         "crates/portlight-sim/src/script.rs",
         "crates/portlight-sim/src/sea_culture.rs",
         "crates/portlight-sim/src/session.rs",
+        "crates/portlight-sim/src/session_order_pricing_tests.rs",
         "crates/portlight-sim/src/skills.rs",
         "crates/portlight-sim/src/training.rs",
         "crates/portlight-sim/src/util.rs",
@@ -291,8 +300,8 @@
         "crates/portlight-sim/src/world.rs",
         "crates/portlight-sim/tests/"
       ],
-      "runsCount": 67,
-      "runsMore": 69,
+      "runsCount": 68,
+      "runsMore": 72,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -355,7 +364,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 3,
-          "files": 43
+          "files": 44
         }
       ],
       "runs": [
@@ -387,7 +396,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 1,
-          "files": 43
+          "files": 44
         }
       ],
       "runs": [
@@ -478,12 +487,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-11T22:28:35.193Z",
+  "generatedAt": "2026-12-01T15:34:54.045Z",
   "limits": [
     "2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.",
-    "6 writes and 19 reads use paths built at run time and are not named here.",
+    "7 writes and 18 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "12 writes and 19 reads go to a path their caller passes, not to this repository.",
+    "11 writes and 20 reads go to a path their caller passes, not to this repository.",
     "1 write and 1 read go to a temporary directory, not to this repository.",
     "5 files belong to no part: hf/portlight-bounty-landing-art/README.md, hf/portlight-bounty-landing-art/metadata.jsonl, playtest/README.md and 2 more.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -550,13 +559,13 @@
   "startReason": "This path follows gen_placeholders (a command built from crates/portlight-chart, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 66,
+  "testFiles": 69,
   "testedBy": {
     "godot": 0,
     "portlight-chart": 7,
     "portlight-cli": 1,
     "portlight-godot": 16,
-    "portlight-sim": 38,
+    "portlight-sim": 41,
     "site": 0,
     "tools": 3
   },
@@ -566,7 +575,7 @@
     "portlight-cli",
     "portlight-godot"
   ],
-  "unnamedWrites": 6,
+  "unnamedWrites": 7,
   "unread": [],
   "unreadCode": [
     "scripts"

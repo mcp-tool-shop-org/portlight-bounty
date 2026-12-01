@@ -19,6 +19,7 @@ use std::fmt::Write as _;
 use std::path::PathBuf;
 
 use portlight_sim::content;
+use portlight_sim::economy;
 use portlight_sim::model::VoyageStatus;
 use portlight_sim::session::Session;
 use portlight_sim::voyage::LaneSuitability;
@@ -189,25 +190,117 @@ fn open_lanes(session: &Session) -> Vec<portlight_sim::voyage::SailLane> {
     lanes
 }
 
-/// Best trade from `here`: (margin, good, destination), ties to the lowest ids.
-fn best_trade(session: &Session, here: &str) -> Option<(i64, String, String)> {
-    let port = session.world().port(here)?;
-    let mut goods: Vec<_> = port
+/// What the next unit of `good` costs here after `taken` units of the same
+/// order: the difference between two order quotes.
+fn next_unit_cost(session: &Session, good: &str, taken: i64) -> Option<i64> {
+    let upto = session.quote_buy(good, taken + 1)?.0;
+    let before = if taken > 0 {
+        session.quote_buy(good, taken)?.0
+    } else {
+        0
+    };
+    Some(upto - before)
+}
+
+/// What the port at `to` should pay for one more unit of `good` once `sold`
+/// units of this cargo are on its shelf.
+///
+/// The game quotes a sale only at the dock, so this is the trader's estimate
+/// from what the far shelf shows today: the price curve the port uses, scaled
+/// to the price it posts. Each unit sold adds one to the stock and
+/// 0.3 / target to the flood penalty. The shelf will have moved by the time
+/// the ship arrives, so it is an estimate and nothing more.
+fn far_unit_fetch(session: &Session, to: &str, good: &str, sold: i64) -> Option<i64> {
+    let there = slot(session, to, good)?;
+    let def = content::content().good(good)?;
+    let target = there.stock_target.max(1) as f64;
+    let on_curve = |units: i64| {
+        let flood = (there.flood_penalty + units as f64 / target * 0.3).min(1.0);
+        economy::slot_sell_price(
+            there,
+            def.base_price,
+            &def.category,
+            None,
+            there.stock_current + units,
+            flood,
+            true,
+        )
+    };
+    let shown = on_curve(0).max(1);
+    Some(there.sell_price.saturating_mul(on_curve(sold)) / shown)
+}
+
+/// The cargo worth carrying from `here` to `to`: what it should clear, and
+/// the orders that make it up.
+///
+/// An order is priced unit by unit at both ends, so the plan is built the
+/// same way. It adds one unit at a time, always the unit with the widest gap
+/// between what it costs here and what it should fetch there, until no unit
+/// pays or the budget (60% of the purse) or the hold runs out. Ties go to the
+/// lowest good id.
+fn plan_cargo(session: &Session, here: &str, to: &str) -> (i64, Vec<(String, i64)>) {
+    let Some(port) = session.world().port(here) else {
+        return (0, Vec::new());
+    };
+    // A good an active contract wants is bought for that contract, not on
+    // spec: the trader would not sell it again.
+    let keep = reserved(session);
+    let mut goods: Vec<(String, i64)> = port
         .market
         .iter()
         .filter(|s| s.buy_price > 0 && s.stock_current > 0)
+        .filter(|s| !keep.contains(&s.good_id))
+        .filter(|s| slot(session, to, &s.good_id).is_some())
+        .map(|s| (s.good_id.clone(), s.stock_current))
         .collect();
-    goods.sort_by(|a, b| a.good_id.cmp(&b.good_id));
-    let mut best: Option<(i64, String, String)> = None;
-    for lane in open_lanes(session) {
-        for good in &goods {
-            let Some(there) = slot(session, &lane.destination_id, &good.good_id) else {
+    goods.sort();
+    let mut taken = vec![0i64; goods.len()];
+    let mut budget = session.world().captain.silver * 6 / 10;
+    let mut space = (capacity(session) - held(session)).max(0);
+    let mut profit = 0;
+    while space > 0 {
+        // (margin, index into goods, cost) of the best unit still on offer.
+        let mut best: Option<(i64, usize, i64)> = None;
+        for (index, (good, stock)) in goods.iter().enumerate() {
+            if taken[index] >= *stock {
+                continue;
+            }
+            let (Some(cost), Some(fetch)) = (
+                next_unit_cost(session, good, taken[index]),
+                far_unit_fetch(session, to, good, taken[index]),
+            ) else {
                 continue;
             };
-            let margin = there.sell_price - good.buy_price;
-            if best.as_ref().is_none_or(|(m, _, _)| margin > *m) {
-                best = Some((margin, good.good_id.clone(), lane.destination_id.clone()));
+            let margin = fetch - cost;
+            if margin > 0 && cost <= budget && best.is_none_or(|(m, _, _)| margin > m) {
+                best = Some((margin, index, cost));
             }
+        }
+        let Some((margin, index, cost)) = best else {
+            break;
+        };
+        taken[index] += 1;
+        budget -= cost;
+        space -= 1;
+        profit += margin;
+    }
+    let orders = goods
+        .into_iter()
+        .zip(taken)
+        .filter(|(_, units)| *units > 0)
+        .map(|((good, _), units)| (good, units))
+        .collect();
+    (profit, orders)
+}
+
+/// Best trade from `here`: (expected profit, destination), the open lane
+/// whose planned cargo should clear the most. Ties go to the lowest id.
+fn best_trade(session: &Session, here: &str) -> Option<(i64, String)> {
+    let mut best: Option<(i64, String)> = None;
+    for lane in open_lanes(session) {
+        let (profit, _) = plan_cargo(session, here, &lane.destination_id);
+        if best.as_ref().is_none_or(|(p, _)| profit > *p) {
+            best = Some((profit, lane.destination_id.clone()));
         }
     }
     best
@@ -252,23 +345,40 @@ fn reserved(session: &Session) -> Vec<String> {
         .collect()
 }
 
-/// Sell every lot whose sale beats its cost basis.
+/// Sell each good while the next unit fetches more than a unit of it cost.
+///
+/// A sale is priced unit by unit, and each unit sold lowers the price of the
+/// next. The dock's own quote says what the next unit fetches. Units that
+/// would go for less than their average cost stay in the hold for another
+/// port.
 fn sell_winners(session: &mut Session, here: &str, stats: &mut Stats) {
     let keep = reserved(session);
-    let mut lots: Vec<(String, i64, i64)> = session
-        .world()
-        .captain
-        .cargo
-        .iter()
-        .map(|c| (c.good_id.clone(), c.quantity, c.cost_basis))
-        .collect();
-    lots.sort();
-    for (good, qty, basis) in lots {
-        let Some(price) = slot(session, here, &good).map(|s| s.sell_price) else {
+    // good -> (units held, what they cost), over every lot of that good.
+    let mut lots: std::collections::BTreeMap<String, (i64, i64)> = Default::default();
+    for lot in &session.world().captain.cargo {
+        let entry = lots.entry(lot.good_id.clone()).or_default();
+        entry.0 += lot.quantity;
+        entry.1 += lot.cost_basis;
+    }
+    for (good, (qty, basis)) in lots {
+        if qty <= 0 || keep.contains(&good) || slot(session, here, &good).is_none() {
             continue;
-        };
-        if qty > 0 && price * qty > basis && !keep.contains(&good) {
-            if let Ok(sale) = session.sell(&good, qty) {
+        }
+        let mut units = 0;
+        let mut so_far = 0;
+        while units < qty {
+            let Some((upto, _)) = session.quote_sell(&good, units + 1) else {
+                break;
+            };
+            // The next unit against the average cost of a unit, in whole silver.
+            if (upto - so_far).saturating_mul(qty) <= basis {
+                break;
+            }
+            so_far = upto;
+            units += 1;
+        }
+        if units > 0 {
+            if let Ok(sale) = session.sell(&good, units) {
                 stats.contracts += count_completed(&sale.contracts);
             }
         }
@@ -282,31 +392,10 @@ fn count_completed(outcomes: &[portlight_sim::model::ContractOutcome]) -> i64 {
         .count() as i64
 }
 
-fn buy_for(session: &mut Session, here: &str, to: &str, good: &str, cap_qty: i64) {
-    let Some(s) = slot(session, here, good) else {
-        return;
-    };
-    let target_sell = slot(session, to, good)
-        .map(|s| s.sell_price)
-        .unwrap_or(i64::MAX);
-    let price = s.buy_price.max(1);
-    let stock = s.stock_current;
-    let budget = session.world().captain.silver * 6 / 10;
-    let space = (capacity(session) - held(session)).max(0);
-    let mut qty = (budget / price).min(space).min(stock).min(cap_qty);
-    while qty > 0
-        && session
-            .quote_buy(good, qty)
-            .is_none_or(|(total, _)| total > budget || total >= target_sell.saturating_mul(qty))
-    {
-        qty -= 1;
-    }
-    if qty > 0 {
-        let _ = session.buy(good, qty);
-    }
-}
-
-fn prepare_and_sail(session: &mut Session, dest: &str) -> bool {
+/// Stores for the leg to `dest`, bought here if the ship is short. False when
+/// the purse cannot cover them: a ship that sails short of stores loses crew
+/// on the way.
+fn stocked_for(session: &mut Session, dest: &str) -> bool {
     let need = session
         .sail_lanes()
         .into_iter()
@@ -314,10 +403,56 @@ fn prepare_and_sail(session: &mut Session, dest: &str) -> bool {
         .map(|l| l.provisions_needed)
         .unwrap_or(5);
     let have = session.world().captain.provisions;
-    if have < need {
-        let _ = session.provision(need - have);
+    have >= need || session.provision(need - have).is_ok()
+}
+
+/// Hire up to the crew the ship needs to sail, when the purse allows. A ship
+/// under its minimum crew cannot leave port.
+fn ensure_crew(session: &mut Session) {
+    let Some(ship) = session.world().captain.ship.as_ref() else {
+        return;
+    };
+    let need = content::content()
+        .ship(&ship.template_id)
+        .map(|def| def.crew_min)
+        .unwrap_or(0);
+    let short = need - ship.crew;
+    if short > 0 {
+        let _ = session.hire_crew(short, "");
     }
-    session.depart(dest).is_ok()
+}
+
+fn prepare_and_sail(session: &mut Session, dest: &str) -> bool {
+    ensure_crew(session);
+    stocked_for(session, dest) && session.depart(dest).is_ok()
+}
+
+/// Sell whatever the hold can spare for what the dock offers. For a captain
+/// who cannot pay to leave: cargo held back for a better price is worth less
+/// than a ship that can sail.
+fn sell_spare_cargo(session: &mut Session, here: &str, stats: &mut Stats) -> bool {
+    let keep = reserved(session);
+    let mut lots: std::collections::BTreeMap<String, i64> = Default::default();
+    for lot in &session.world().captain.cargo {
+        *lots.entry(lot.good_id.clone()).or_default() += lot.quantity;
+    }
+    let mut sold = false;
+    for (good, qty) in lots {
+        if qty <= 0 || keep.contains(&good) || slot(session, here, &good).is_none() {
+            continue;
+        }
+        if session
+            .quote_sell(&good, qty)
+            .is_none_or(|(total, _)| total <= 0)
+        {
+            continue;
+        }
+        if let Ok(sale) = session.sell(&good, qty) {
+            stats.contracts += count_completed(&sale.contracts);
+            sold = true;
+        }
+    }
+    sold
 }
 
 fn maybe_repair(session: &mut Session) {
@@ -390,7 +525,139 @@ fn next_hop(session: &Session, here: &str, target: &str) -> Option<(String, i64)
         .then_some((hop, dist[src]))
 }
 
-/// S2: take the best-paying feasible offer (reward per travel day).
+/// Silver to keep back when a contract's cargo is bought: the port fee, and
+/// the provisions the first leg still needs, at this port's listed prices. A
+/// captain who spends the last coin on cargo cannot leave the dock.
+fn leaving_reserve(session: &Session, here: &str, hop: &str) -> i64 {
+    let Some(port) = session.world().port(here) else {
+        return 0;
+    };
+    let need = session
+        .sail_lanes()
+        .into_iter()
+        .find(|lane| lane.destination_id == hop)
+        .map(|lane| lane.provisions_needed)
+        .unwrap_or(5);
+    let short = (need - session.world().captain.provisions).max(0);
+    port.port_fee
+        .saturating_add(short.saturating_mul(port.provision_cost.max(1)))
+}
+
+/// What a contract's lot should fetch when it is sold at the destination, by
+/// the same estimate the cargo plan uses. The sale is the delivery.
+fn lot_fetch(session: &Session, to: &str, good: &str, qty: i64) -> i64 {
+    (0..qty)
+        .map(|sold| far_unit_fetch(session, to, good, sold).unwrap_or(0))
+        .sum()
+}
+
+/// Units in the hold that count toward a contract for `destination`: its
+/// good, bought anywhere but the destination itself.
+fn carried_for(session: &Session, good: &str, destination: &str) -> i64 {
+    session
+        .world()
+        .captain
+        .cargo
+        .iter()
+        .filter(|lot| lot.good_id == good && lot.acquired_port != destination)
+        .map(|lot| lot.quantity)
+        .sum()
+}
+
+/// Spare units bought with a contract's lot. One rough day at sea spoils up
+/// to three units, and a lot that arrives short does not settle.
+const SPARE_UNITS: i64 = 3;
+
+/// S2: buy what an active contract is still short of, when this port sells
+/// it, the purse can still pay to leave, and the reward covers the cost.
+fn top_up_contracts(session: &mut Session, here: &str) {
+    let mut active = session.board().active.clone();
+    active.sort_by(|a, b| a.offer_id.cmp(&b.offer_id));
+    for contract in active {
+        if contract.destination_port_id == here {
+            continue;
+        }
+        let remaining = contract.required_quantity - contract.delivered_quantity;
+        let short =
+            remaining - carried_for(session, &contract.good_id, &contract.destination_port_id);
+        let space = (capacity(session) - held(session)).max(0);
+        if short <= 0 || short > space {
+            continue;
+        }
+        let Some(stock) = slot(session, here, &contract.good_id).map(|s| s.stock_current) else {
+            continue;
+        };
+        let Some((hop, _)) = next_hop(session, here, &contract.destination_port_id) else {
+            continue;
+        };
+        let Some((cost, _)) = session.quote_buy(&contract.good_id, short) else {
+            continue;
+        };
+        let reserve = leaving_reserve(session, here, &hop);
+        if stock < short
+            || cost.saturating_add(reserve) > session.world().captain.silver
+            || cost >= contract.reward_silver + contract.bonus_reward
+        {
+            continue;
+        }
+        let _ = session.buy(&contract.good_id, short);
+    }
+}
+
+/// S2: where to sail for a contract.
+///
+/// The destination of the first active contract whose whole remaining lot is
+/// in the hold. Failing that, a lot that is short is made up: the nearest
+/// port, other than the contract's destination and this one, whose shelf has
+/// the units missing. Ties go to the lowest id.
+fn contract_target(session: &Session, here: &str) -> Option<String> {
+    let mut active = session.board().active.clone();
+    active.sort_by(|a, b| a.offer_id.cmp(&b.offer_id));
+    let short_of = |contract: &portlight_sim::model::ActiveContract| {
+        contract.required_quantity
+            - contract.delivered_quantity
+            - carried_for(session, &contract.good_id, &contract.destination_port_id)
+    };
+    if let Some(whole) = active.iter().find(|contract| short_of(contract) <= 0) {
+        return Some(whole.destination_port_id.clone());
+    }
+    let mut ports: Vec<&str> = session
+        .world()
+        .ports
+        .iter()
+        .map(|port| port.id.as_str())
+        .collect();
+    ports.sort_unstable();
+    for contract in &active {
+        let short = short_of(contract);
+        let mut nearest: Option<(i64, &str)> = None;
+        for port in &ports {
+            if *port == here || *port == contract.destination_port_id {
+                continue;
+            }
+            let stocked =
+                slot(session, port, &contract.good_id).is_some_and(|s| s.stock_current >= short);
+            if !stocked {
+                continue;
+            }
+            let Some((_, distance)) = next_hop(session, here, port) else {
+                continue;
+            };
+            if nearest.is_none_or(|(best, _)| distance < best) {
+                nearest = Some((distance, port));
+            }
+        }
+        if let Some((_, port)) = nearest {
+            return Some(port.to_string());
+        }
+    }
+    None
+}
+
+/// S2: take the offer that pays best per travel day, counting the whole lot:
+/// the reward and what the cargo should fetch, less what the cargo costs
+/// here. An offer whose lot costs more than it brings back is left on the
+/// board, and so is one that would leave too little silver to sail.
 fn take_contract(session: &mut Session, here: &str) {
     if session.board().active.len() >= 2 {
         return;
@@ -411,7 +678,7 @@ fn take_contract(session: &mut Session, here: &str) {
     let mut sorted = offers.clone();
     sorted.sort_by(|a, b| a.id.cmp(&b.id));
     for offer in &sorted {
-        let Some((_, total)) = next_hop(session, here, &offer.destination_port_id) else {
+        let Some((hop, total)) = next_hop(session, here, &offer.destination_port_id) else {
             continue;
         };
         let days = ((total as f64) / speed).ceil().max(1.0) as i64;
@@ -424,10 +691,21 @@ fn take_contract(session: &mut Session, here: &str) {
         let Some((order_cost, _)) = session.quote_buy(&offer.good_id, offer.quantity) else {
             continue;
         };
-        if s.stock_current < offer.quantity || order_cost > silver {
+        let reserve = leaving_reserve(session, here, &hop);
+        if s.stock_current < offer.quantity || order_cost.saturating_add(reserve) > silver {
             continue;
         }
-        let per_day = (offer.reward_silver + offer.bonus_reward) / days;
+        let fetch = lot_fetch(
+            session,
+            &offer.destination_port_id,
+            &offer.good_id,
+            offer.quantity,
+        );
+        let gain = offer.reward_silver + offer.bonus_reward + fetch - order_cost;
+        if gain <= 0 {
+            continue;
+        }
+        let per_day = gain / days;
         if best.as_ref().is_none_or(|(b, _)| per_day > *b) {
             best = Some((per_day, offer.id.clone()));
         }
@@ -446,7 +724,25 @@ fn take_contract(session: &mut Session, here: &str) {
                 .map(|c| c.quantity)
                 .sum();
             if qty > have {
-                let _ = session.buy(&active.good_id, qty - have);
+                // The lot, and spares if the shelf and the purse stretch to them.
+                let short = qty - have;
+                let stock = slot(session, here, &active.good_id)
+                    .map(|s| s.stock_current)
+                    .unwrap_or(0);
+                let space = (capacity(session) - held(session)).max(0);
+                let reserve = next_hop(session, here, &active.destination_port_id)
+                    .map(|(hop, _)| leaving_reserve(session, here, &hop))
+                    .unwrap_or(0);
+                let purse = session.world().captain.silver;
+                let mut units = (short + SPARE_UNITS).min(stock).min(space);
+                while units > short
+                    && session
+                        .quote_buy(&active.good_id, units)
+                        .is_none_or(|(cost, _)| cost.saturating_add(reserve) > purse)
+                {
+                    units -= 1;
+                }
+                let _ = session.buy(&active.good_id, units.max(short));
             }
         }
     }
@@ -649,30 +945,23 @@ fn play(captain_type: &str, strategy: Strategy, seed: i128) -> Run {
             }
             let mut dest = None;
             if strategy == Strategy::Contracts {
+                top_up_contracts(&mut session, &here);
                 take_contract(&mut session, &here);
-                let target = session
-                    .board()
-                    .active
-                    .first()
-                    .map(|a| a.destination_port_id.clone());
-                if let Some(target) = target {
+                if let Some(target) = contract_target(&session, &here) {
                     dest = next_hop(&session, &here, &target).map(|(hop, _)| hop);
                 }
             }
             if dest.is_none() {
                 match best_trade(&session, &here) {
-                    Some((margin, good, to)) if margin > 0 => {
-                        let need = session
-                            .sail_lanes()
-                            .into_iter()
-                            .find(|l| l.destination_id == to)
-                            .map(|l| l.provisions_needed)
-                            .unwrap_or(5);
-                        let have = session.world().captain.provisions;
-                        if have < need {
-                            let _ = session.provision(need - have);
+                    Some((profit, to)) if profit > 0 => {
+                        // Stores come out of the purse first, so the cargo is
+                        // planned again before it is bought. A ship that
+                        // cannot stock for the leg buys no cargo for it.
+                        if stocked_for(&mut session, &to) {
+                            for (good, units) in plan_cargo(&session, &here, &to).1 {
+                                let _ = session.buy(&good, units);
+                            }
                         }
-                        buy_for(&mut session, &here, &to, &good, i64::MAX);
                         dest = Some(to);
                     }
                     _ => {
@@ -691,10 +980,22 @@ fn play(captain_type: &str, strategy: Strategy, seed: i128) -> Run {
                 if prepare_and_sail(&mut session, &dest) {
                     continue;
                 }
+                // Short of silver for crew, stores or the port fee: sell
+                // what the hold can spare and try once more.
+                if sell_spare_cargo(&mut session, &here, &mut stats)
+                    && prepare_and_sail(&mut session, &dest)
+                {
+                    continue;
+                }
             }
-            // Could not sail: wait a day in port.
+            // Could not sail: earn a day's pay on the docks. If the port has
+            // no work either, wait the day out.
             let before = session.world().day;
-            if session.advance().is_err() || session.world().day == before {
+            if session.work().is_err() && session.advance().is_err() {
+                game_over = session.world().captain.ship.is_none();
+                break;
+            }
+            if session.world().day == before {
                 game_over = session.world().captain.ship.is_none();
                 break;
             }
