@@ -6,6 +6,16 @@
 //! MT19937 state is not stored; [`crate::session::Session::load`] reseeds with
 //! `seed + day`. Breach rows live on the board in memory and are written as
 //! `captain.breach_records`, which is where Python stores them.
+//!
+//! Two things here are not in the Python game:
+//!
+//! - **The backup.** A save keeps the slot it replaces as `<slot>.json.bak`,
+//!   but only when that slot still reads as a save. [`read_save`] falls back
+//!   to the backup when the slot itself is damaged, and says so. A damaged
+//!   slot with no readable backup is [`SimError::SaveCorrupt`], not "no save".
+//! - **The custom captain.** A custom captain's built template is written
+//!   under the top-level key `custom_captain`. Python ignores the key. A save
+//!   without it (every Python save) loads with no template, as before.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -17,7 +27,7 @@ use crate::campaign::{
     VictoryRecord, WarehouseSite,
 };
 use crate::combat::CombatantState;
-use crate::content::{self, REGIONS};
+use crate::content::{self, CaptainDef, REGIONS};
 use crate::economy::TradeReceipt;
 use crate::encounter::{self, EncounterState};
 use crate::error::SimError;
@@ -92,6 +102,8 @@ pub(crate) struct LoadedGame {
     pub opponent_combat: Option<CombatantState>,
     pub pending_victory: bool,
     pub narrative: NarrativeState,
+    /// The slot was damaged and this game came from `<slot>.json.bak`.
+    pub loaded_from_backup: bool,
 }
 
 /// Filename for a slot. Characters outside letters, digits, `-`, and `_` are
@@ -160,16 +172,11 @@ pub fn list_save_slots(base: &Path) -> Vec<SaveSlotSummary> {
         if !seen.insert(stem.clone()) {
             continue;
         }
-        let Ok(text) = fs::read_to_string(&path) else {
-            continue;
-        };
-        let Ok(data) = serde_json::from_str::<Value>(&text) else {
-            continue;
-        };
-        let Some(map) = data.as_object() else {
-            continue;
-        };
-        let Some((captain, day)) = peek_slot(map) else {
+        // A damaged slot is listed through its backup, because that is what
+        // loading it gives. With no readable backup the file is skipped.
+        let Some((captain, day)) =
+            peek_slot_file(&path).or_else(|| peek_slot_file(&backup_path(&path)))
+        else {
             continue;
         };
         rows.push(SaveSlotSummary {
@@ -179,6 +186,14 @@ pub fn list_save_slots(base: &Path) -> Vec<SaveSlotSummary> {
         });
     }
     rows
+}
+
+/// Captain name and day from one file. `None` means the file is unreadable,
+/// is not a JSON object, or has a day [`peek_slot`] refuses.
+fn peek_slot_file(path: &Path) -> Option<(String, i64)> {
+    let text = fs::read_to_string(path).ok()?;
+    let data = serde_json::from_str::<Value>(&text).ok()?;
+    peek_slot(data.as_object()?)
 }
 
 /// Captain name and day from a raw save object. `None` means the day field
@@ -270,7 +285,7 @@ pub(crate) fn write_save(
     let filename = save_filename(slot);
     let path = dir.join(&filename);
     let tmp_path = dir.join(format!(".{filename}.tmp"));
-    let bak_path = dir.join(format!("{filename}.bak"));
+    let bak_path = backup_path(&path);
     let value = encode(
         world, receipts, run_id, books, board, live, infra, narrative,
     );
@@ -287,7 +302,9 @@ pub(crate) fn write_save(
         let _ = fs::remove_file(&tmp_path);
         return Err(io_err(err));
     }
-    if path.exists() {
+    // Keep the slot being replaced as the backup, unless it is damaged. A
+    // damaged slot copied over the backup would destroy the last good copy.
+    if path.exists() && !matches!(read_slot_file(&path), Err(SlotFault::Damaged)) {
         let _ = fs::copy(&path, &bak_path);
     }
     if let Err(err) = fs::rename(&tmp_path, &path) {
@@ -297,6 +314,44 @@ pub(crate) fn write_save(
     Ok(path)
 }
 
+/// Why a slot file did not turn into a game.
+enum SlotFault {
+    /// The file could not be read at all.
+    Io(SimError),
+    /// A newer version, or a migration chain that cannot reach this one.
+    Version(SimError),
+    /// The bytes are not a save: not JSON, not an object the migrations
+    /// accept, or an object that does not decode.
+    Damaged,
+}
+
+/// Read, migrate, and decode one slot file.
+fn read_slot_file(path: &Path) -> Result<LoadedGame, SlotFault> {
+    // Bytes, not text: a file that is not UTF-8 is damaged, not an I/O error.
+    let bytes = fs::read(path).map_err(|err| SlotFault::Io(io_err(err)))?;
+    let mut data: Value = serde_json::from_slice(&bytes).map_err(|_| SlotFault::Damaged)?;
+    match migrate_inner(&mut data) {
+        Ok(()) => {}
+        Err(MigrateError::Version(err)) => return Err(SlotFault::Version(err)),
+        Err(MigrateError::Bad) => return Err(SlotFault::Damaged),
+    }
+    decode(&data).ok_or(SlotFault::Damaged)
+}
+
+/// Where [`write_save`] keeps the slot it replaced.
+fn backup_path(path: &Path) -> PathBuf {
+    let mut name = path.as_os_str().to_os_string();
+    name.push(".bak");
+    PathBuf::from(name)
+}
+
+/// Load a slot. `Ok(None)` means there is no such slot.
+///
+/// A damaged slot falls back to its backup, and the game says so through
+/// `loaded_from_backup`. With no readable backup the result is
+/// [`SimError::SaveCorrupt`]. A slot from a newer version is still the
+/// version error: the backup is older, and loading it would quietly roll the
+/// player back.
 pub(crate) fn read_save(base: &Path, slot: &str) -> Result<Option<LoadedGame>, SimError> {
     let dir = base.join(SAVE_DIR);
     let path = dir.join(save_filename(slot));
@@ -309,20 +364,17 @@ pub(crate) fn read_save(base: &Path, slot: &str) -> Result<Option<LoadedGame>, S
     if !path.exists() {
         return Ok(None);
     }
-    let text = match fs::read_to_string(&path) {
-        Ok(text) => text,
-        Err(err) => return Err(io_err(err)),
-    };
-    let mut data: Value = match serde_json::from_str(&text) {
-        Ok(data) => data,
-        Err(_) => return Ok(None),
-    };
-    match migrate_inner(&mut data) {
-        Ok(()) => {}
-        Err(MigrateError::Version(err)) => return Err(err),
-        Err(MigrateError::Bad) => return Ok(None),
+    match read_slot_file(&path) {
+        Ok(game) => Ok(Some(game)),
+        Err(SlotFault::Io(err)) | Err(SlotFault::Version(err)) => Err(err),
+        Err(SlotFault::Damaged) => match read_slot_file(&backup_path(&path)) {
+            Ok(mut game) => {
+                game.loaded_from_backup = true;
+                Ok(Some(game))
+            }
+            Err(_) => Err(SimError::SaveCorrupt),
+        },
     }
-    Ok(decode(&data))
 }
 
 fn io_err(err: std::io::Error) -> SimError {
@@ -694,7 +746,7 @@ fn encode(
     for port in &world.ports {
         ports.insert(port.id.clone(), port_value(port));
     }
-    json_obj(&[
+    let mut save = json_obj(&[
         (
             "version",
             Value::from(if infra.bank.is_empty() {
@@ -728,7 +780,13 @@ fn encode(
         ("infrastructure", infra_value(infra)),
         ("campaign", campaign_value(books)),
         ("narrative", narrative_value(narrative)),
-    ])
+    ]);
+    // Last, and only for a custom captain, so every other save keeps the bytes
+    // it had and the Python game still reads the file.
+    if let (Some(template), Value::Object(map)) = (custom_captain_value(world), &mut save) {
+        map.insert("custom_captain".to_string(), template);
+    }
+    save
 }
 
 fn decode(data: &Value) -> Option<LoadedGame> {
@@ -815,6 +873,7 @@ fn decode(data: &Value) -> Option<LoadedGame> {
         books.completed_paths = paths_from(campaign)?;
         books.completed_milestones = milestones_from(campaign)?;
     }
+    let custom_captain = custom_captain_from(data.get("custom_captain"), &captain)?;
     Some(LoadedGame {
         world: World {
             captain,
@@ -828,7 +887,7 @@ fn decode(data: &Value) -> Option<LoadedGame> {
             culture: culture_from(data.get("cultural_state")),
             sea_culture: crate::model::SeaCultureState::default(),
             nemesis_id: pirate.nemesis_id,
-            custom_captain: None,
+            custom_captain,
         },
         receipts: ledger.receipts,
         run_id: ledger.run_id,
@@ -840,7 +899,39 @@ fn decode(data: &Value) -> Option<LoadedGame> {
         opponent_combat: pirate.opponent,
         pending_victory: pirate.pending_victory,
         narrative: narrative_from(data.get("narrative")),
+        loaded_from_backup: false,
     })
+}
+
+/// The custom captain's built template, written under `custom_captain`.
+///
+/// `None` when there is nothing to write: the captain is a catalog type, or a
+/// custom captain was loaded from a save that never had the template.
+fn custom_captain_value(world: &World) -> Option<Value> {
+    if world.captain.captain_type != "custom" {
+        return None;
+    }
+    let template = world.custom_captain.as_ref()?;
+    serde_json::to_value(template).ok()
+}
+
+/// Read the template [`custom_captain_value`] wrote.
+///
+/// `Some(None)` is the ordinary case of no template: the key is missing (every
+/// Python save, and a Rust save from before the key existed), it is null, or
+/// the captain is not a custom one. `None` means the key is there for a custom
+/// captain and is not a template, so the slot is damaged. Loading it with
+/// merchant numbers instead would change the player's prices without a word.
+fn custom_captain_from(value: Option<&Value>, captain: &Captain) -> Option<Option<CaptainDef>> {
+    let Some(value) = value else {
+        return Some(None);
+    };
+    if value.is_null() || captain.captain_type != "custom" {
+        return Some(None);
+    }
+    serde_json::from_value::<CaptainDef>(value.clone())
+        .ok()
+        .map(Some)
 }
 
 fn captain_value(captain: &Captain, breaches: &[BreachRecord]) -> Value {
