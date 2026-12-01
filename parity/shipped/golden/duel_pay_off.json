@@ -58,7 +58,7 @@
           "port_id": "al_manar",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (-29% margin)",
+          "description": "Aggressive grain sale drew attention (-15% margin)",
           "heat_delta": 3,
           "standing_delta": 0,
           "trust_delta": 0
@@ -68,7 +68,7 @@
           "port_id": "al_manar",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Profitable grain trade (+32% margin)",
+          "description": "Profitable grain trade (+34% margin)",
           "heat_delta": 0,
           "standing_delta": 1,
           "trust_delta": 2

@@ -2,33 +2,33 @@
 
 Seeds 1001..1030 (30 seeds), captain "Balance", 9 types x 3 strategies. Score = median over seeds of the best of the 3 strategies. Gate: within +/-15% of the field median.
 
-Field median: **5770**
+Field median: **5796**
 
 | Type | Score | vs field | Gate | Winning strategy | Spread |
 |---|---:|---:|---|---|---:|
-| merchant | 5770 | +0.0% | PASS | s2_contracts | 78% |
-| smuggler | 7620 | +32.0% | FLAG | s2_contracts | 83% |
-| navigator | 5153 | -10.6% | PASS | s2_contracts | 76% |
-| privateer | 4722 | -18.1% | FLAG | s2_contracts | 58% |
-| corsair | 7382 | +27.9% | FLAG | s2_contracts | 116% |
-| scholar | 5701 | -1.1% | PASS | s2_contracts | 91% |
-| merchant_prince | 6477 | +12.2% | PASS | s2_contracts | 73% |
-| dockhand | 4319 | -25.1% | FLAG | s2_contracts | 68% |
-| bounty_hunter | 7634 | +32.3% | FLAG | s2_contracts | 119% |
+| merchant | 5271 | -9.0% | PASS | s2_contracts | 69% |
+| smuggler | 7381 | +27.3% | FLAG | s2_contracts | 79% |
+| navigator | 4784 | -17.4% | FLAG | s2_contracts | 69% |
+| privateer | 5067 | -12.5% | PASS | s2_contracts | 64% |
+| corsair | 6903 | +19.0% | FLAG | s2_contracts | 107% |
+| scholar | 5796 | +0.0% | PASS | s2_contracts | 90% |
+| merchant_prince | 6377 | +10.0% | PASS | s2_contracts | 70% |
+| dockhand | 4280 | -26.1% | FLAG | s2_contracts | 66% |
+| bounty_hunter | 8081 | +39.4% | FLAG | s2_contracts | 126% |
 
 ## Per-strategy medians
 
 | Type | s1_cautious | s2_contracts | s3_opportunist |
 |---|---:|---:|---:|
-| merchant | 1446 | 5770 | 1268 |
-| smuggler | 2837 | 7620 | 2805 |
-| navigator | 813 | 5153 | 763 |
-| privateer | 1319 | 4722 | 2549 |
-| corsair | 851 | 7382 | 680 |
-| scholar | 445 | 5701 | 445 |
-| merchant_prince | 2261 | 6477 | 2291 |
-| dockhand | 394 | 4319 | 372 |
-| bounty_hunter | 737 | 7634 | 847 |
+| merchant | 1405 | 5271 | 1240 |
+| smuggler | 2778 | 7381 | 2817 |
+| navigator | 812 | 4784 | 744 |
+| privateer | 1325 | 5067 | 2551 |
+| corsair | 797 | 6903 | 700 |
+| scholar | 522 | 5796 | 522 |
+| merchant_prince | 2337 | 6377 | 2275 |
+| dockhand | 441 | 4280 | 441 |
+| bounty_hunter | 776 | 8081 | 904 |
 
 ## Completion rates
 
@@ -53,6 +53,6 @@ Field median: **5770**
 
 | Strategy | Game over | Busts (net worth < 200) | Runs | Broken bot (>20%) |
 |---|---:|---:|---:|---|
-| s1_cautious | 0 | 11 | 270 | no |
+| s1_cautious | 0 | 0 | 270 | no |
 | s2_contracts | 0 | 0 | 270 | no |
-| s3_opportunist | 0 | 16 | 270 | no |
+| s3_opportunist | 0 | 2 | 270 | no |

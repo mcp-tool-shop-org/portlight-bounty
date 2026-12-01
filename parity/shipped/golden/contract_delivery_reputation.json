@@ -58,7 +58,7 @@
           "port_id": "corsairs_rest",
           "region": "Mediterranean",
           "incident_type": "trade",
-          "description": "Aggressive grain sale drew attention (-26% margin)",
+          "description": "Aggressive grain sale drew attention (-24% margin)",
           "heat_delta": 3,
           "standing_delta": 0,
           "trust_delta": 0
