@@ -1,0 +1,8 @@
+# v0.3.2
+# A second advance with the duel still pending passes no time, and the ship
+# is still at sea: this script ends on the refusal to set a new course.
+new merchant Ada 42
+depart al_manar
+advance
+advance
+depart silva_bay

@@ -1,0 +1,4 @@
+# v0.3.2
+# Upkeep on a weapon the captain does not own is refused.
+new merchant Ada 42
+maintain rapier

@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Save recovery:** a damaged save slot now loads from its backup (`<slot>.json.bak`), and `Session::loaded_from_backup()` says so. With no readable backup the load fails with "Save file is corrupt" where it used to read as an empty slot. Saving over a damaged slot no longer copies the damage over the last good backup, and the slot list shows a damaged slot through its backup.
 - **Custom captain saves:** a save now keeps a custom captain's template under a top-level `custom_captain` key, so the captain's prices and modifiers survive a load. A save without the key, which is every Python save, loads as before, and the Python game ignores the key. The parity loader (`portlight load`, and `load` in a script not marked `# v0.3.2`) still answers as Python does.
 
+### Tests
+
+- **Shipped-rules goldens (`parity/shipped`):** 13 scripts that run the rules the game ships with, each checked against a snapshot written by this port and labelled `rust-shipped-rules`. The Python parity scripts run in Python-compatible mode and could not see these rules. `cargo test -p portlight-sim --test shipped_rules` runs them, and CI names the step. A script now opts in with the marker `# v0.3.2` on a line of its own; the same text inside a name or a longer comment no longer switches the rules.
+
 ### Changed
 
 - **Licence:** the pictures (every .png, .jpg, .jpeg, .svg, .webp and .gif file) are now licensed CC BY 4.0, credit "mcp-tool-shop"; everything else stays MIT. Pictures in v0.3.2 and earlier, and identical copies of them later, also remain available under MIT. README (8 languages), the handbook art page, the landing card and the footer say so.

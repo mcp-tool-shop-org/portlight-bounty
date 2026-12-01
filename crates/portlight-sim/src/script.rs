@@ -13,6 +13,20 @@ use crate::error::SimError;
 use crate::session::Session;
 use crate::snapshot::{self, LogEntry, Snapshot};
 
+/// The comment line that makes a script run the rules the game ships with.
+///
+/// Without it a script runs the Python-compatible rules, which is what the
+/// parity goldens and the Python oracle compare. The line has to stand alone:
+/// the same text inside a quoted name or a longer comment does not count.
+pub const SHIPPED_RULES_MARKER: &str = "# v0.3.2";
+
+/// Whether `script` asks for the shipped rules with a [`SHIPPED_RULES_MARKER`] line.
+pub fn runs_shipped_rules(script: &str) -> bool {
+    script
+        .lines()
+        .any(|line| line.trim() == SHIPPED_RULES_MARKER)
+}
+
 pub fn run_script(script: &str) -> Snapshot {
     let (session, log) = execute(script);
     finish(session.as_ref(), log)
@@ -50,7 +64,7 @@ fn execute(script: &str) -> (Option<Session>, Vec<LogEntry>) {
     // The `save` verb's default directory is removed when this run ends.
     // `PORTLIGHT_SAVE_ROOT` belongs to the caller and is left in place.
     let _save_dir = SaveScope::begin();
-    let oracle_compat = !script.contains("# v0.3.2");
+    let oracle_compat = !runs_shipped_rules(script);
     let mut session: Option<Session> = None;
     let mut log = Vec::new();
     for line in script.lines() {
@@ -855,6 +869,68 @@ fn tokenize(line: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_shipped_rules_marker_must_stand_on_its_own_line() {
+        assert!(runs_shipped_rules(
+            "# v0.3.2
+new merchant Ada 1
+"
+        ));
+        assert!(runs_shipped_rules(
+            "new merchant Ada 1
+   # v0.3.2  
+"
+        ));
+        assert!(!runs_shipped_rules(
+            "new merchant Ada 1
+"
+        ));
+        assert!(!runs_shipped_rules(
+            "# notes on v0.3.2
+new merchant Ada 1
+"
+        ));
+        assert!(!runs_shipped_rules(
+            "# v0.3.2 and more
+new merchant Ada 1
+"
+        ));
+        assert!(!runs_shipped_rules(
+            "new merchant \"# v0.3.2\" 1
+"
+        ));
+    }
+
+    /// Upkeep on a weapon the captain does not own is refused under the shipped
+    /// rules and accepted under the Python-compatible ones. The marker's text
+    /// inside a captain's name leaves the script Python-compatible.
+    #[test]
+    fn the_marker_switches_the_rules_and_its_text_in_a_name_does_not() {
+        let shipped = run_script(
+            "# v0.3.2
+new merchant Ada 42
+maintain rapier
+",
+        );
+        assert_eq!(
+            shipped.log.last().unwrap().error.as_deref(),
+            Some("You do not own 'rapier'.")
+        );
+        let plain = run_script(
+            "new merchant Ada 42
+maintain rapier
+",
+        );
+        assert_eq!(plain.log.last().unwrap().error, None);
+        let named = run_script(
+            "new merchant \"# v0.3.2\" 42
+maintain rapier
+",
+        );
+        assert_eq!(named.captain.name, "# v0.3.2");
+        assert_eq!(named.log.last().unwrap().error, None);
+    }
 
     #[test]
     fn unknown_command_stops_the_script() {

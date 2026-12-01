@@ -1,0 +1,9 @@
+# v0.3.2
+# Almost no silver at sea. Wages go unpaid, and a crew already at the ship's
+# minimum does not desert.
+new merchant Ada 7
+buy porcelain 3
+buy grain 2
+depart al_manar
+advance
+advance
