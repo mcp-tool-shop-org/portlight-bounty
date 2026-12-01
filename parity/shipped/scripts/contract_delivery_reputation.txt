@@ -1,0 +1,12 @@
+# v0.3.2
+# Famine relief: 23 grain to Corsair's Rest. Three units spoil on the way, so
+# 26 are bought. The sale is the delivery, and it moves trust and standing.
+new merchant Ada 1
+accept_contract 71773aae754b
+buy grain 26
+depart corsairs_rest
+advance
+advance
+advance
+advance
+sell grain 23

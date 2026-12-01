@@ -52,6 +52,11 @@ jobs:
         run: cargo clippy --locked --workspace --exclude portlight-godot --all-targets --all-features -- -D warnings
       - name: Test
         run: cargo test --locked --workspace --exclude portlight-godot
+      - name: Shipped-rules goldens
+        # The step above already ran this test. It has its own line so a change
+        # to the rules the game ships with is named in the job, apart from the
+        # Python parity checks. See parity/shipped/README.md.
+        run: cargo test --locked -p portlight-sim --test shipped_rules
       - name: Test (python-base, tuned overlay off)
         # The same suite with the overlay compiled out. The Rust-tuned pins are
         # dropped in this build, so every golden matches the Python snapshot.

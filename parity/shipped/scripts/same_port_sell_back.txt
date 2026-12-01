@@ -1,0 +1,7 @@
+# v0.3.2
+# Buying and selling at one port on one day: the sell-back cap.
+new merchant Ada 42
+buy pelts 8
+buy grain 12
+sell grain 12
+sell pelts 8

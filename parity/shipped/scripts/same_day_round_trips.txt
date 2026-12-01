@@ -1,0 +1,17 @@
+# v0.3.2
+# Buy twelve grain and sell it straight back, six times, on one day at one port.
+# This script pins what the rules do today: the second to fifth round trips
+# each end five silver up. See parity/shipped/README.md.
+new merchant Ada 42
+buy grain 12
+sell grain 12
+buy grain 12
+sell grain 12
+buy grain 12
+sell grain 12
+buy grain 12
+sell grain 12
+buy grain 12
+sell grain 12
+buy grain 12
+sell grain 12

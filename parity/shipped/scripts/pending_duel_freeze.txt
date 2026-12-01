@@ -1,0 +1,17 @@
+# v0.3.2
+# A pirate demands a duel on the first sea day. Two more advances pass no time.
+# The duel is then fought and won, which moves underworld standing, and the
+# voyage runs on to Al-Manar, where the cargo is sold in one order.
+new merchant Ada 42
+buy grain 20
+depart al_manar
+advance
+advance
+advance
+duel parry,parry,parry,parry,parry
+advance
+advance
+advance
+advance
+advance
+sell grain 20
