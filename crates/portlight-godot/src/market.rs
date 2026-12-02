@@ -86,6 +86,39 @@ pub(crate) fn wire_qty(clamped: i64) -> i64 {
     }
 }
 
+/// Format one market row using the simulation's real quoted totals.
+///
+/// At `Qty 1`, keeps the compact `buy N  sell M` form so the Market panel fits
+/// cleanly while reflecting `quote_buy` / `quote_sell` (including same-port
+/// sell-back caps). At `Qty 5` / `Qty 10`, shows the quoted order total and
+/// the actual unit count that pressing Buy or Sell will move.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn market_row_label(
+    name: &str,
+    trade_qty: i64,
+    buy_qty: i64,
+    buy_total: i64,
+    sell_qty: i64,
+    sell_total: i64,
+    stock: i64,
+    held: i64,
+) -> String {
+    if trade_qty <= 1 {
+        return format!("{name}  buy {buy_total}  sell {sell_total}  stock {stock}  held {held}");
+    }
+    let buy_part = if buy_qty > 1 {
+        format!("buy {buy_total} ({buy_qty}x)")
+    } else {
+        format!("buy {buy_total}")
+    };
+    let sell_part = if sell_qty > 1 {
+        format!("sell {sell_total} ({sell_qty}x)")
+    } else {
+        format!("sell {sell_total}")
+    };
+    format!("{name}  {buy_part}  {sell_part}  stock {stock}  held {held}")
+}
+
 /// The GOLD Market notice for the contracts one sale settled: one line, the
 /// latest contract, the rest counted as ` (+N more)`. Empty when the sale
 /// settled nothing. AV.1: one line keeps two goods rows in view at 720.
@@ -424,5 +457,34 @@ mod tests {
             paid_notice_lines(&[flat]),
             vec!["Contract paid: Silver +552 - 23 Grain to Corsair's Rest"]
         );
+    }
+
+    #[test]
+    fn market_row_label_shows_single_unit_or_quoted_multi_unit_totals() {
+        assert_eq!(
+            super::market_row_label("Grain", 1, 1, 8, 1, 6, 40, 0),
+            "Grain  buy 8  sell 6  stock 40  held 0"
+        );
+        assert_eq!(
+            super::market_row_label("Grain", 5, 5, 43, 1, 6, 40, 0),
+            "Grain  buy 43 (5x)  sell 6  stock 40  held 0"
+        );
+        assert_eq!(
+            super::market_row_label("Grain", 5, 5, 43, 3, 17, 40, 3),
+            "Grain  buy 43 (5x)  sell 17 (3x)  stock 40  held 3"
+        );
+    }
+
+    #[test]
+    fn quoted_market_totals_match_real_session_execution() {
+        let mut session = portlight_sim::session::Session::new("Ada", "merchant", 1, None).unwrap();
+        let (buy_total, _) = session.quote_buy("grain", 5).expect("grain buy quote");
+        let receipt = session.buy("grain", 5).expect("buy 5 grain");
+        assert_eq!(receipt.total_price, buy_total);
+        // Selling back at the same port honors the cost-basis cap in quote_sell.
+        let (sell_total, _) = session.quote_sell("grain", 5).expect("grain sell quote");
+        assert!(sell_total <= buy_total, "sell_total={sell_total} > buy_total={buy_total}");
+        let sale = session.sell("grain", 5).expect("sell 5 grain");
+        assert_eq!(sale.receipt.total_price, sell_total);
     }
 }
