@@ -79,27 +79,28 @@ use crate::harbour_screen::{self, HarbourIntent, HarbourModel, HarbourNodes};
 use crate::hunt_screen::{self, HuntAction, HuntConfirm, HuntDesk};
 use crate::journal_screen::{self, JournalNodes};
 use crate::logic::{
-    action_caption, action_list_from_error, at_sea, backup_recovery_log_line, board_confirm_line,
-    buy_confirm_line, buy_result_line, captain_button_label, capture_frame_rejected,
-    chart_host_width, crew_desk, cycle_index, day_log_lines, departed_line, dimmed_frame_rejected,
-    dismiss_confirm_line, dismiss_notice_line, display_or_humanized, dock_confirm_line,
-    duel_button_enabled, empty_lane_note, encounter_frame_rejected, equip_style_notice_line,
-    facts_for_catalog_captain, facts_from_agency, facts_from_step, frame_mostly_flat,
-    frame_samples, gear_confirm_line, gear_notice_line, hire_confirm_line, hire_needs_confirm,
-    humanize_id, install_confirm_line, layout_fits_window, maintain_gear_confirm_line,
-    maintain_gear_notice_line, newgame_confirm_line, newgame_copy, newgame_frame_rejected,
-    parse_seed_input, player_ship, present, random_voyage_seed, recruit_confirm_line,
-    recruit_notice_line, resolve_save_base, save_confirm_title, save_slot_button_label,
-    save_slot_label, sell_confirm_line, services_line, session_text, shipyard_frame_rejected,
-    shipyard_model, skill_confirm_line, skill_notice_line, stance_duel_visible, status_header,
-    template_player_ship, train_confirm_line, train_notice_line, ui_sentence,
-    upgrade_gear_confirm_line, upgrade_gear_notice_line, victory_receipt_lines, CrewDesk,
-    CustomDraft, EncounterFacts, NewgameConfirm, NewgamePage, PointPool, ScreenAction, ScreenPhase,
-    ShipyardModel, StepInput, AT_SEA_LANE_NOTE, AUTOSAVE_SLOT, CREW_STORES_PLUS_FIVE,
-    CREW_STORES_PLUS_ONE, CREW_STORES_SUBHEAD, MANUAL_SAVE_SLOTS, NEWGAME_SHOT_H, NEWGAME_SHOT_W,
-    NO_COMPANIONS_FOR_HIRE, NO_FIGHTING_MASTER, NO_FLEET_HERE, NO_GEAR_MERCHANT, NO_SHIPYARD_BODY,
-    PANEL_MIN_W, ROW_SEPARATION, SCRIPTED_CAPTAIN, SCRIPTED_CAPTAIN_TYPE, SCRIPTED_DEPART,
-    SCRIPTED_FIGHT, SCRIPTED_NAME, SCRIPTED_NAVAL, SCRIPTED_SEED, WINDOW_H, WINDOW_W,
+    action_caption, action_list_from_error, allow_dev_flags, at_sea, backup_recovery_log_line,
+    board_confirm_line, buy_confirm_line, buy_result_line, captain_button_label,
+    capture_frame_rejected, chart_host_width, crew_desk, cycle_index, day_log_lines, departed_line,
+    dimmed_frame_rejected, dismiss_confirm_line, dismiss_notice_line, display_or_humanized,
+    dock_confirm_line, duel_button_enabled, empty_lane_note, encounter_frame_rejected,
+    equip_style_notice_line, facts_for_catalog_captain, facts_from_agency, facts_from_step,
+    frame_mostly_flat, frame_samples, gear_confirm_line, gear_notice_line, hire_confirm_line,
+    hire_needs_confirm, humanize_id, install_confirm_line, layout_fits_window,
+    maintain_gear_confirm_line, maintain_gear_notice_line, newgame_confirm_line, newgame_copy,
+    newgame_frame_rejected, parse_seed_input, player_ship, present, random_voyage_seed,
+    recruit_confirm_line, recruit_notice_line, resolve_save_base, save_confirm_title,
+    save_slot_button_label, save_slot_label, sell_confirm_line, services_line, session_text,
+    shipyard_frame_rejected, shipyard_model, skill_confirm_line, skill_notice_line,
+    stance_duel_visible, status_header, template_player_ship, train_confirm_line,
+    train_notice_line, ui_sentence, upgrade_gear_confirm_line, upgrade_gear_notice_line,
+    victory_receipt_lines, CrewDesk, CustomDraft, EncounterFacts, NewgameConfirm, NewgamePage,
+    PointPool, ScreenAction, ScreenPhase, ShipyardModel, StepInput, AT_SEA_LANE_NOTE,
+    AUTOSAVE_SLOT, CREW_STORES_PLUS_FIVE, CREW_STORES_PLUS_ONE, CREW_STORES_SUBHEAD,
+    MANUAL_SAVE_SLOTS, NEWGAME_SHOT_H, NEWGAME_SHOT_W, NO_COMPANIONS_FOR_HIRE, NO_FIGHTING_MASTER,
+    NO_FLEET_HERE, NO_GEAR_MERCHANT, NO_SHIPYARD_BODY, PANEL_MIN_W, ROW_SEPARATION,
+    SCRIPTED_CAPTAIN, SCRIPTED_CAPTAIN_TYPE, SCRIPTED_DEPART, SCRIPTED_FIGHT, SCRIPTED_NAME,
+    SCRIPTED_NAVAL, SCRIPTED_SEED, WINDOW_H, WINDOW_W,
 };
 use crate::market::{self, BuyRoom};
 use crate::newgame_screen::{self, NewgameNodes};
@@ -1038,15 +1039,23 @@ impl IControl for PortlightGame {
     }
 
     fn ready(&mut self) {
-        self.smoke = flag_set("PORTLIGHT_SMOKE") || user_arg("--smoke");
+        let dev_flags = allow_dev_flags(
+            Os::singleton().has_feature("template"),
+            Os::singleton().has_feature("editor"),
+        );
+        self.smoke = dev_flags && (flag_set("PORTLIGHT_SMOKE") || user_arg("--smoke"));
         // A shot is opt-in. Headless `--smoke` checks the session and does not
         // read the viewport: the dummy renderer has no texture, and asking for
         // one logs `Parameter "t" is null` while still exiting 0.
-        self.shot_path = std::env::var("PORTLIGHT_SHOT")
-            .ok()
-            .filter(|path| !path.is_empty())
-            .map(|path| resolve_repo_path(&path));
-        self.playtest_mode = user_arg_prefix("--playtest-port");
+        self.shot_path = if dev_flags {
+            std::env::var("PORTLIGHT_SHOT")
+                .ok()
+                .filter(|path| !path.is_empty())
+                .map(|path| resolve_repo_path(&path))
+        } else {
+            None
+        };
+        self.playtest_mode = dev_flags && user_arg_prefix("--playtest-port");
         let env_save = std::env::var("PORTLIGHT_SAVE_ROOT").ok();
         let user_data = Os::singleton().get_user_data_dir().to_string();
         let fallback_dir = resolve_repo_path(".");
@@ -1062,6 +1071,10 @@ impl IControl for PortlightGame {
         self.build_ui();
         self.check_layer_order();
         self.check_scrim_above_chrome();
+        if !dev_flags {
+            self.open_newgame(NewgamePage::Title);
+            return;
+        }
         if user_arg("--newgame-screen") {
             self.smoke = true;
             let capture = newgame_frames_requested(self.shot_path.is_some());

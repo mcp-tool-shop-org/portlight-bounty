@@ -1079,3 +1079,62 @@ jobs:
       - uses: rustsec/audit-check@69366f33c96575abad1ee0dba8212993eecbe998 # v2.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+
+  export-windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@01e2821fc38dbca62c2557c927b33938a2e005fd # 1.98.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install Godot 4.7.2 and Windows export templates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $godotUrl = "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip"
+          $tplUrl = "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz"
+          Invoke-WebRequest -Uri $godotUrl -OutFile "$env:RUNNER_TEMP\godot.zip"
+          Expand-Archive -Path "$env:RUNNER_TEMP\godot.zip" -DestinationPath "$env:RUNNER_TEMP\godot-bin" -Force
+          $consoleExe = Get-ChildItem "$env:RUNNER_TEMP\godot-bin" -Filter "*console.exe" | Select-Object -First 1
+          if (-not $consoleExe) { throw "Missing Godot console executable" }
+          "GODOT_CONSOLE=$($consoleExe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          & $consoleExe.FullName --version
+          Invoke-WebRequest -Uri $tplUrl -OutFile "$env:RUNNER_TEMP\templates.zip"
+          $tplStage = "$env:RUNNER_TEMP\tpl-stage"
+          Expand-Archive -Path "$env:RUNNER_TEMP\templates.zip" -DestinationPath $tplStage -Force
+          $tplDst = Join-Path $env:APPDATA "Godot\export_templates\4.7.2.stable"
+          New-Item -ItemType Directory -Force -Path $tplDst | Out-Null
+          Copy-Item -Path "$tplStage\templates\*" -Destination $tplDst -Recurse -Force
+      - name: Build and export standalone Windows bundle
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          .\tools\export_windows.ps1 -GodotExe $env:GODOT_CONSOLE -OutDir dist
+      - name: Verify exported executable loads GDExtension and ignores dev flags
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $logPath = Join-Path (Resolve-Path dist) "verify-headless.log"
+          $proc = Start-Process -FilePath (Resolve-Path "dist\PortlightBounty.exe") `
+            -ArgumentList @("--headless", "--log-file", $logPath, "--quit-after", "3", "--", "--smoke", "--playtest-port=7799") `
+            -WorkingDirectory (Resolve-Path dist) -Wait -PassThru -NoNewWindow
+          if ($proc.ExitCode -ne 0) {
+            throw "Exported PortlightBounty.exe exited $($proc.ExitCode)"
+          }
+          if (-not (Test-Path $logPath)) { throw "Missing verification log $logPath" }
+          $log = Get-Content $logPath -Raw
+          Write-Host $log
+          if ($log -match "Can't open dynamic library|gdext_rust_init|SCRIPT ERROR|Parameter `"t`" is null") {
+            throw "Exported executable logged a GDExtension or runtime error"
+          }
+          if ($log -match "portlight smoke ok|PLAYTEST_BRIDGE_PORT=") {
+            throw "C1-lite failed: exported build honored dev smoke or playtest-port flag"
+          }
+          Remove-Item -Force $logPath
+          Compress-Archive -Path "dist\*" -DestinationPath "PortlightBounty-windows-x86_64.zip" -Force
+          Get-Item "PortlightBounty-windows-x86_64.zip" | Select-Object Name, Length
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: portlight-bounty-windows-x86_64
+          path: PortlightBounty-windows-x86_64.zip
+          retention-days: 14
