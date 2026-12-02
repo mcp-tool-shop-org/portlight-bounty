@@ -1,0 +1,8 @@
+id,file,family,channels,sample_rate_hz,loudness_target,locked,note
+sfx_ui_newgame_start,audio/sfx/sfx_ui_newgame_start.ogg,sfx_ui,1,44100,-20_LUFS-M,true,P0 cue1; ear-passed 2026-12-01 (1A-S1); stable_audio_3_small_sfx seed 20261201; 1.80s -20.1 LUFS-M -8.5 dBTP
+sfx_ui_port_open,audio/sfx/sfx_ui_port_open.ogg,sfx_ui,1,44100,-20_LUFS-M,true,P0 cue2; ear-passed 2026-12-01 (2B-S1); stable_audio_3_small_sfx seed 20261201; 0.80s -20.1 LUFS-M -1.5 dBTP
+sfx_ui_contracts_open,audio/sfx/sfx_ui_contracts_open.ogg,sfx_ui,1,44100,-20_LUFS-M,true,P0 cue3; ear-passed 2026-12-01 (3A-S1); stable_audio_3_small_sfx seed 20261204; 0.80s -20.5 LUFS-M -1.0 dBTP
+sfx_ui_contract_accept,audio/sfx/sfx_ui_contract_accept.ogg,sfx_ui,1,44100,-20_LUFS-M,true,P0 cue4; ear-passed 2026-12-01 (4A-M1); stable_audio_3_medium seed 20261201; 0.66s -20.5 LUFS-M -2.1 dBTP
+sfx_ui_trade_coin,audio/sfx/sfx_ui_trade_coin.ogg,sfx_ui,1,44100,-20_LUFS-M,true,P0 cue5; ear-passed 2026-12-01 (5B-S1); stable_audio_3_small_sfx seed 20261204; 0.80s -20.1 LUFS-M -1.9 dBTP
+sfx_chart_sail_depart,audio/sfx/sfx_chart_sail_depart.ogg,sfx_chart,1,44100,-18_LUFS-M,true,P0 cue6; ear-passed 2026-12-01 (6A-S1); stable_audio_3_small_sfx seed 20261202; 1.80s -18.4 LUFS-M -1.5 dBTP
+sfx_chart_next_day,audio/sfx/sfx_chart_next_day.ogg,sfx_chart,1,44100,-18_LUFS-M,true,P0 cue7; ear-passed 2026-12-01 (7A-S1); stable_audio_3_small_sfx seed 20261202; 1.80s -18.0 LUFS-M -4.8 dBTP
