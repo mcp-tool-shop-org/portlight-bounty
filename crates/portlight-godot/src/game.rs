@@ -2086,11 +2086,8 @@ impl PortlightGame {
                 .find(|row| row.slot == *slot),
             _ => None,
         };
-        let active_ref = active
-            .as_ref()
-            .map(|(name, day)| (name.as_str(), *day));
-        self.newgame_notice =
-            newgame_confirm_line(&confirm, active_ref, target_summary.as_ref());
+        let active_ref = active.as_ref().map(|(name, day)| (name.as_str(), *day));
+        self.newgame_notice = newgame_confirm_line(&confirm, active_ref, target_summary.as_ref());
         self.newgame_confirm = Some(confirm);
         self.newgame_built = None;
         self.refresh();
@@ -2289,7 +2286,9 @@ impl PortlightGame {
         self.session = Some(session);
         self.newgame_notice.clear();
         self.newgame_confirm = None;
-        self.push_log(format!("A new voyage begins (seed {seed}). Docked at {place}."));
+        self.push_log(format!(
+            "A new voyage begins (seed {seed}). Docked at {place}."
+        ));
         self.play_sfx("sfx_ui_newgame_start");
         self.newgame_page = NewgamePage::Hidden;
         self.newgame_built = None;
@@ -3185,11 +3184,7 @@ impl PortlightGame {
                 game_id,
                 Action::ConfirmNewgame,
             ));
-            confirm_row.add_child(&encounter_button(
-                "Cancel",
-                game_id,
-                Action::CancelNewgame,
-            ));
+            confirm_row.add_child(&encounter_button("Cancel", game_id, Action::CancelNewgame));
             actions.add_child(&confirm_row);
         }
         match self.newgame_page {

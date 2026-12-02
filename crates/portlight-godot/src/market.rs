@@ -107,16 +107,16 @@ pub(crate) fn market_row_label(
         return format!("{name}  buy {buy_total}  sell {sell_total}  stock {stock}  held {held}");
     }
     let buy_part = if buy_qty > 1 {
-        format!("buy {buy_total} ({buy_qty}x)")
+        format!("buy {buy_total}({buy_qty})")
     } else {
         format!("buy {buy_total}")
     };
     let sell_part = if sell_qty > 1 {
-        format!("sell {sell_total} ({sell_qty}x)")
+        format!("sell {sell_total}({sell_qty})")
     } else {
         format!("sell {sell_total}")
     };
-    format!("{name}  {buy_part}  {sell_part}  stock {stock}  held {held}")
+    format!("{name} {buy_part} {sell_part} stock {stock} held {held}")
 }
 
 /// The GOLD Market notice for the contracts one sale settled: one line, the
@@ -467,11 +467,11 @@ mod tests {
         );
         assert_eq!(
             super::market_row_label("Grain", 5, 5, 43, 1, 6, 40, 0),
-            "Grain  buy 43 (5x)  sell 6  stock 40  held 0"
+            "Grain buy 43(5) sell 6 stock 40 held 0"
         );
         assert_eq!(
             super::market_row_label("Grain", 5, 5, 43, 3, 17, 40, 3),
-            "Grain  buy 43 (5x)  sell 17 (3x)  stock 40  held 3"
+            "Grain buy 43(5) sell 17(3) stock 40 held 3"
         );
     }
 
@@ -483,7 +483,10 @@ mod tests {
         assert_eq!(receipt.total_price, buy_total);
         // Selling back at the same port honors the cost-basis cap in quote_sell.
         let (sell_total, _) = session.quote_sell("grain", 5).expect("grain sell quote");
-        assert!(sell_total <= buy_total, "sell_total={sell_total} > buy_total={buy_total}");
+        assert!(
+            sell_total <= buy_total,
+            "sell_total={sell_total} > buy_total={buy_total}"
+        );
         let sale = session.sell("grain", 5).expect("sell 5 grain");
         assert_eq!(sale.receipt.total_price, sell_total);
     }
