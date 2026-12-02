@@ -1219,7 +1219,7 @@ fn dominant_color_fraction(samples: &[[u8; 3]]) -> f32 {
     best as f32 / samples.len() as f32
 }
 
-/// Title, captain roster, custom builder, load list, or the in-game save note.
+/// Title, captain roster, custom builder, load list, save-slot picker, or the in-game save note.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum NewgamePage {
     Hidden,
@@ -1227,7 +1227,23 @@ pub(crate) enum NewgamePage {
     Captains,
     Custom,
     Load,
+    Save,
     Saved,
+}
+
+/// Three manual save slots offered in the Save picker. Autosave writes to [`AUTOSAVE_SLOT`].
+pub(crate) const MANUAL_SAVE_SLOTS: [&str; 3] = ["slot_1", "slot_2", "slot_3"];
+
+/// Automatic save slot updated whenever a voyage docks at a port.
+pub(crate) const AUTOSAVE_SLOT: &str = "autosave";
+
+/// Pending destructive choice in the New Game / Load / Save overlay.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum NewgameConfirm {
+    StartCaptain(String),
+    BeginCustom,
+    LoadSlot(String),
+    OverwriteSave(String),
 }
 
 /// Which of the four custom point pools a button changes.
@@ -1244,6 +1260,7 @@ pub(crate) enum PointPool {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct CustomDraft {
     pub name: String,
+    pub seed_input: String,
     pub title: String,
     pub home_port_id: String,
     pub home_region: String,
@@ -1261,6 +1278,7 @@ impl Default for CustomDraft {
     fn default() -> Self {
         Self {
             name: "Ada".to_string(),
+            seed_input: String::new(),
             title: "Freelance Captain".to_string(),
             home_port_id: "porto_novo".to_string(),
             home_region: "Mediterranean".to_string(),
@@ -1338,7 +1356,7 @@ pub(crate) fn newgame_copy(page: NewgamePage) -> (&'static str, &'static str) {
         NewgamePage::Title => ("Portlight", "New game, or load a saved voyage."),
         NewgamePage::Captains => (
             "Choose a captain",
-            "Seed 1. The name is the captain you play.",
+            "Set a name and seed, or leave seed blank for a new world.",
         ),
         NewgamePage::Custom => (
             "Custom captain",
@@ -1346,10 +1364,138 @@ pub(crate) fn newgame_copy(page: NewgamePage) -> (&'static str, &'static str) {
         ),
         NewgamePage::Load => (
             "Load game",
-            "Each slot shows the captain and the day saved. Custom captains keep their name, silver and day, but their trade bonuses aren't saved yet, so they trade at merchant rates after loading.",
+            "Each slot shows the captain and the day saved. Custom captains keep their bonuses.",
+        ),
+        NewgamePage::Save => (
+            "Save game",
+            "Choose a slot for this voyage. Docking at a port also updates Autosave.",
         ),
         NewgamePage::Saved | NewgamePage::Hidden => ("", ""),
     }
+}
+
+/// Resolve the base directory holding `saves/`.
+///
+/// Priority: explicit `PORTLIGHT_SAVE_ROOT` override, then Godot's OS user data
+/// directory, falling back to `fallback` only when neither is present.
+pub(crate) fn resolve_save_base(
+    env_override: Option<&str>,
+    user_data_dir: Option<&str>,
+    fallback: &str,
+) -> std::path::PathBuf {
+    if let Some(path) = env_override.map(str::trim).filter(|s| !s.is_empty()) {
+        return std::path::PathBuf::from(path);
+    }
+    if let Some(path) = user_data_dir.map(str::trim).filter(|s| !s.is_empty()) {
+        return std::path::PathBuf::from(path);
+    }
+    std::path::PathBuf::from(fallback)
+}
+
+/// Generate a fresh positive seed (`1..=999_999_999`) using OS-seeded SipHash
+/// entropy mixed with the system clock and an atomic counter.
+pub(crate) fn random_voyage_seed() -> i128 {
+    use std::collections::hash_map::RandomState;
+    use std::hash::{BuildHasher, Hasher};
+    use std::sync::atomic::{AtomicU64, Ordering};
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    static COUNTER: AtomicU64 = AtomicU64::new(1);
+    let seq = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos() as u64)
+        .unwrap_or(0);
+    let mut hasher = RandomState::new().build_hasher();
+    hasher.write_u64(nanos);
+    hasher.write_u64(seq);
+    let raw = hasher.finish();
+    i128::from((raw % 999_999_999) + 1)
+}
+
+/// Parse the player's seed field. Blank means "roll a fresh seed".
+pub(crate) fn parse_seed_input(raw: &str) -> Result<Option<i128>, &'static str> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return Ok(None);
+    }
+    match trimmed.parse::<i128>() {
+        Ok(value) if value > 0 => Ok(Some(value)),
+        _ => Err("Seed must be a positive whole number, or blank for random."),
+    }
+}
+
+pub(crate) fn save_slot_display(slot: &str) -> String {
+    match slot {
+        "slot_1" => "Slot 1".to_string(),
+        "slot_2" => "Slot 2".to_string(),
+        "slot_3" => "Slot 3".to_string(),
+        "autosave" => "Autosave".to_string(),
+        other => other.to_string(),
+    }
+}
+
+/// Button label in the Save picker (`Slot 1  Empty` or `Slot 1  Ada  day 4`).
+pub(crate) fn save_slot_button_label(
+    slot: &str,
+    existing: Option<&portlight_sim::save::SaveSlotSummary>,
+) -> String {
+    let name = save_slot_display(slot);
+    match existing {
+        Some(row) => {
+            let captain = if row.captain.is_empty() {
+                "Unknown"
+            } else {
+                row.captain.as_str()
+            };
+            format!("{name}  {captain}  day {}", row.day)
+        }
+        None => format!("{name}  Empty"),
+    }
+}
+
+/// ASCII-only warning shown before replacing a live voyage or overwriting a slot.
+pub(crate) fn newgame_confirm_line(
+    confirm: &NewgameConfirm,
+    active_voyage: Option<(&str, i64)>,
+    existing_target: Option<&portlight_sim::save::SaveSlotSummary>,
+) -> String {
+    let live = match active_voyage {
+        Some((captain, day)) => {
+            let clean = ascii_label(captain, "Captain");
+            format!("current voyage ({clean}, day {day})")
+        }
+        None => "current voyage".to_string(),
+    };
+    match confirm {
+        NewgameConfirm::StartCaptain(_) | NewgameConfirm::BeginCustom => {
+            format!("Start a new voyage? Your {live} will be replaced.")
+        }
+        NewgameConfirm::LoadSlot(slot) => {
+            let label = save_slot_display(slot);
+            format!("Load {label}? Your {live} will be replaced.")
+        }
+        NewgameConfirm::OverwriteSave(slot) => {
+            let label = save_slot_display(slot);
+            match existing_target {
+                Some(row) => {
+                    let cap = if row.captain.is_empty() {
+                        "Unknown"
+                    } else {
+                        ascii_label(&row.captain, "Captain")
+                    };
+                    format!("Overwrite {label} ({cap}, day {})?", row.day)
+                }
+                None => format!("Overwrite {label}?"),
+            }
+        }
+    }
+}
+
+/// ASCII-only chart log line when `Session::load` had to fall back to `.bak`.
+pub(crate) fn backup_recovery_log_line(slot: &str) -> String {
+    let label = save_slot_display(slot);
+    format!("{label} was damaged; restored from backup (previous save).")
 }
 
 pub(crate) fn save_confirm_title(ok: bool) -> &'static str {
@@ -4229,13 +4375,14 @@ mod tests {
             NewgamePage::Captains,
             NewgamePage::Custom,
             NewgamePage::Load,
+            NewgamePage::Save,
         ] {
             let (title, card) = newgame_copy(page);
             assert!(title.is_ascii() && card.is_ascii(), "{title} / {card}");
         }
         assert_eq!(
             newgame_copy(NewgamePage::Load).1,
-            "Each slot shows the captain and the day saved. Custom captains keep their name, silver and day, but their trade bonuses aren't saved yet, so they trade at merchant rates after loading."
+            "Each slot shows the captain and the day saved. Custom captains keep their bonuses."
         );
         assert_eq!(save_confirm_title(true), "Game saved.");
         assert!(save_confirm_title(false).is_ascii());
@@ -4245,6 +4392,18 @@ mod tests {
             day: 3,
         };
         assert_eq!(save_slot_label(&row), "default  Unknown  day 3");
+        assert_eq!(save_slot_button_label("slot_1", None), "Slot 1  Empty");
+        assert_eq!(
+            save_slot_button_label(
+                "slot_2",
+                Some(&portlight_sim::save::SaveSlotSummary {
+                    slot: "slot_2".to_string(),
+                    captain: "Ada".to_string(),
+                    day: 9,
+                })
+            ),
+            "Slot 2  Ada  day 9"
+        );
         let merchant = Session::starting_captains()
             .into_iter()
             .find(|captain| captain.id == "merchant")
@@ -4257,6 +4416,71 @@ mod tests {
         assert!(label.contains("550 silver"));
         assert_eq!(ascii_label("Tomas", "id"), "Tomas");
         assert_eq!(ascii_label("Tom\u{00e1}s", "pn_tomas"), "pn_tomas");
+    }
+
+    #[test]
+    fn save_base_prefers_env_then_user_data_then_fallback() {
+        assert_eq!(
+            resolve_save_base(Some("C:/env-saves"), Some("C:/user-data"), "C:/repo"),
+            std::path::PathBuf::from("C:/env-saves")
+        );
+        assert_eq!(
+            resolve_save_base(Some("   "), Some("C:/user-data"), "C:/repo"),
+            std::path::PathBuf::from("C:/user-data")
+        );
+        assert_eq!(
+            resolve_save_base(None, Some("C:/user-data"), "C:/repo"),
+            std::path::PathBuf::from("C:/user-data")
+        );
+        assert_eq!(
+            resolve_save_base(None, Some(""), "C:/repo"),
+            std::path::PathBuf::from("C:/repo")
+        );
+    }
+
+    #[test]
+    fn seed_parsing_and_random_generation_are_sound() {
+        assert_eq!(parse_seed_input(""), Ok(None));
+        assert_eq!(parse_seed_input("   "), Ok(None));
+        assert_eq!(parse_seed_input("42"), Ok(Some(42)));
+        assert_eq!(parse_seed_input(" 999999999 "), Ok(Some(999_999_999)));
+        assert!(parse_seed_input("0").is_err());
+        assert!(parse_seed_input("-7").is_err());
+        assert!(parse_seed_input("abc").is_err());
+        let a = random_voyage_seed();
+        let b = random_voyage_seed();
+        assert!((1..=999_999_999).contains(&a), "a={a}");
+        assert!((1..=999_999_999).contains(&b), "b={b}");
+        assert_ne!(a, b);
+    }
+
+    #[test]
+    fn newgame_confirms_and_backup_notice_stay_ascii_and_clear() {
+        let new_line = newgame_confirm_line(
+            &NewgameConfirm::StartCaptain("merchant".into()),
+            Some(("Ada", 12)),
+            None,
+        );
+        assert!(new_line.is_ascii() && new_line.contains("Ada") && new_line.contains("day 12"));
+        let load_line = newgame_confirm_line(
+            &NewgameConfirm::LoadSlot("autosave".into()),
+            Some(("Ada", 12)),
+            None,
+        );
+        assert!(load_line.is_ascii() && load_line.contains("Autosave"));
+        let existing = portlight_sim::save::SaveSlotSummary {
+            slot: "slot_1".into(),
+            captain: "Mara".into(),
+            day: 5,
+        };
+        let save_line = newgame_confirm_line(
+            &NewgameConfirm::OverwriteSave("slot_1".into()),
+            Some(("Ada", 12)),
+            Some(&existing),
+        );
+        assert!(save_line.is_ascii() && save_line.contains("Slot 1") && save_line.contains("Mara"));
+        let backup = backup_recovery_log_line("slot_1");
+        assert!(backup.is_ascii() && backup.contains("Slot 1") && backup.contains("backup"));
     }
 
     #[test]

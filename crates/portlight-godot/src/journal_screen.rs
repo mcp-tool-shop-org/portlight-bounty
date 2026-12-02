@@ -670,14 +670,15 @@ fn journal_title(session: &Session) -> String {
 fn journal_notice(session: &Session) -> String {
     let world = session.world();
     let day = world.day;
+    let seed = world.seed;
     match world.voyage.status {
-        VoyageStatus::AtSea => format!("Day {day}. At sea."),
+        VoyageStatus::AtSea => format!("Day {day}. At sea. Seed {seed}."),
         VoyageStatus::Arrived => format!(
-            "Day {day}. Arrived at {}.",
+            "Day {day}. Arrived at {}. Seed {seed}.",
             port_label(world, &world.voyage.destination_id)
         ),
         VoyageStatus::InPort => format!(
-            "Day {day}. Docked at {}.",
+            "Day {day}. Docked at {}. Seed {seed}.",
             port_label(world, &world.voyage.destination_id)
         ),
     }
@@ -1096,6 +1097,7 @@ mod tests {
             .notice
             .starts_with(&format!("Day {}.", session.world().day)));
         assert!(doc.notice.contains("Docked at"));
+        assert!(doc.notice.contains("Seed 1."));
         let text = document_lines(&doc).join("\n");
         assert!(text.is_ascii(), "{text}");
         assert!(text.contains("No chronicle entries yet."));
