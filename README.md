@@ -63,8 +63,10 @@ A playable chart across 20 ports and 43 sea lanes: market, contracts, crew with 
 
 ## Pictures
 
-The pictures (every image file in the repository) are made by mcp-tool-shop and licensed under CC BY 4.0: anyone may use and adapt them, including commercially, with credit to "mcp-tool-shop". Everything else is MIT. See [LICENSE](LICENSE).
+The pictures (every image file in the repository) are made by mcp-tool-shop and licensed under CC BY 4.0: anyone may use and adapt them, including commercially, with credit to "mcp-tool-shop". Everything else is MIT. See [LICENSE](LICENSE). Pictures published in v0.3.2 and earlier were released under MIT, and those pictures, including identical copies in later versions, stay available under MIT too.
 The 78 landing bundle pictures and their per-file provenance are also packaged for Hugging Face as `mcp-tool-shop/portlight-bounty-landing-art`; see the dataset card source at [`hf/portlight-bounty-landing-art/README.md`](hf/portlight-bounty-landing-art/README.md).
+
+The 36 ship pictures are Blender renders of four hull meshes. The meshes were built with Nano Banana 2 plates and Tripo v3.1 image-to-3D conversion on our Comfy plan. The companion dataset `mcp-tool-shop/portlight-ships-anatomy` documents that pipeline.
 
 The barrel, bollard, cart, crate, and torch are built by `build_prop()` in [ai-rpg-stage](https://github.com/mcp-tool-shop-org/ai-rpg-stage) (`assets/dimetric/camera/dimetric_60_45.py`) from Blender primitives. That function landed in `55ac9b2`. The manifest called the copy a vendor drop. That meant copied from our own repository, not remade.
 
