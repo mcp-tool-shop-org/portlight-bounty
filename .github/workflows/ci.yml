@@ -4,12 +4,14 @@ name: CI
 # with no concurrency used 1,500 Actions minutes in one day: every PR commit
 # ran the full suite twice (once per event), and 12 pushes to one branch in
 # two minutes each ran to the end. The org's included private quota is
-# 2,000 minutes a month. The triggers below are the guard; keep them.
+# 2,000 minutes a month. The push filter and the concurrency block below are
+# the guard; keep them.
 #
-# - push runs only on main. A feature branch is covered by its PR.
-# - Docs-only changes do not run CI. Nothing here reads docs/ or *.md.
-#   No check is required on main today. If one is made required, drop
-#   paths-ignore from pull_request, or a docs-only PR can never merge.
+# - push runs only on main, and not for a docs-only push. A feature branch is
+#   covered by its PR.
+# - pull_request has no paths filter. The six jobs here are required checks on
+#   main, and a required check that never reports strands the pull request: a
+#   docs-only one could never merge. The repo is public, so those runs are free.
 on:
   push:
     branches: [main]
@@ -17,9 +19,6 @@ on:
       - 'docs/**'
       - '**/*.md'
   pull_request:
-    paths-ignore:
-      - 'docs/**'
-      - '**/*.md'
   workflow_dispatch:
 
 # A newer commit on the same PR or on main cancels the run it supersedes.
