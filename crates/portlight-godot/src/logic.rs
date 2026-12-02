@@ -30,6 +30,13 @@ pub(crate) fn layout_fits_window() -> bool {
         && WINDOW_H == 720.0
 }
 
+/// C1-lite: exported player builds (`template` without `editor`) ignore dev
+/// smoke, screenshot-capture, and scripted-launch flags so a shipped build
+/// always opens straight to the title screen.
+pub(crate) fn allow_dev_flags(has_template_feature: bool, has_editor_feature: bool) -> bool {
+    !has_template_feature || has_editor_feature
+}
+
 /// Lines for one `Session::advance`, in the order the chart log already used,
 /// with [`portlight_sim::Turn::notes`] included.
 ///
@@ -5608,5 +5615,13 @@ mod tests {
             combat_actions: &[],
         });
         assert_eq!(facts.player_hull, 19);
+    }
+
+    #[test]
+    fn exported_release_builds_ignore_dev_flags() {
+        assert!(allow_dev_flags(false, true));
+        assert!(allow_dev_flags(false, false));
+        assert!(allow_dev_flags(true, true));
+        assert!(!allow_dev_flags(true, false));
     }
 }

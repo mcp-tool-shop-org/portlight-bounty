@@ -16,3 +16,5 @@ __pycache__/
 godot/.godot/*
 !godot/.godot/extension_list.cfg
 godot/**/*.uid
+/godot/bin/
+/dist/

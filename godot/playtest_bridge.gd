@@ -13,6 +13,10 @@ var _port := 0
 var _listening := false
 
 func _ready() -> void:
+	# C1-lite: exported player builds never open a listening playtest socket.
+	if OS.has_feature("template") and not OS.has_feature("editor"):
+		set_process(false)
+		return
 	# An autoload inherits PAUSABLE. ALWAYS keeps the bridge listening if a
 	# later pause protocol stops the tree.
 	process_mode = Node.PROCESS_MODE_ALWAYS
