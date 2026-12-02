@@ -12,6 +12,9 @@
 //!   `captains[id=<id>].voyage.provision_burn`, on the captains in
 //!   [`TUNED_CAPTAINS`]. The luxury bonus, holds, ships and inspection are
 //!   not reachable.
+//! - The same three pricing fields, and nothing else, on the captains in
+//!   [`PRICE_ONLY_CAPTAINS`]: today the corsair alone. Its burn and its purse
+//!   stay the extract's.
 //! - `captains[id=<id>].starting_silver`, on the captains in
 //!   [`SILVER_CAPTAINS`]: today the dockhand alone. `tuned` must be a whole
 //!   number above the extract's and at most [`SILVER_MAX_RATIO`] times it. No
@@ -44,6 +47,12 @@ pub const TUNED_CAPTAINS: [&str; 5] = [
     "scholar",
     "smuggler",
 ];
+
+/// Captains whose pricing the overlay may change, and nothing else of theirs.
+/// The corsair joined once an order was priced unit by unit: it then scored
+/// 44% above the navigator in the day-60 sweep, and neither could be moved, so
+/// no setting of the other rows could bring every type inside one 15% band.
+pub const PRICE_ONLY_CAPTAINS: [&str; 1] = ["corsair"];
 
 /// Captains the overlay may append to a contract template's `captain_bias`.
 pub const BIAS_CAPTAINS: [&str; 3] = ["dockhand", "merchant_prince", "privateer"];
@@ -113,8 +122,9 @@ fn parse_path(path: &str) -> Target<'_> {
         [head, section, field] => {
             let id = bracket_id(head, "captains")
                 .unwrap_or_else(|| panic!("tuned overlay: path not allowed: {path}"));
+            let price_only = PRICE_ONLY_CAPTAINS.contains(&id);
             assert!(
-                TUNED_CAPTAINS.contains(&id),
+                price_only || TUNED_CAPTAINS.contains(&id),
                 "tuned overlay: captain not allowed: {path}"
             );
             let section = match *section {
@@ -126,6 +136,10 @@ fn parse_path(path: &str) -> Target<'_> {
                     "pricing"
                 }
                 "voyage" => {
+                    assert!(
+                        !price_only,
+                        "tuned overlay: only this captain's pricing is allowed: {path}"
+                    );
                     assert!(
                         VOYAGE_FIELDS.contains(field),
                         "tuned overlay: voyage field not allowed: {path}"

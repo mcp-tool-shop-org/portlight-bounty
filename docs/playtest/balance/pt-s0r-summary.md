@@ -2,33 +2,33 @@
 
 Seeds 1001..1030 (30 seeds), captain "Balance", 9 types x 3 strategies. Score = median over seeds of the best of the 3 strategies. Gate: within +/-15% of the field median.
 
-Field median: **5796**
+Field median: **5563**
 
 | Type | Score | vs field | Gate | Winning strategy | Spread |
 |---|---:|---:|---|---|---:|
-| merchant | 5271 | -9.0% | PASS | s2_contracts | 69% |
-| smuggler | 7381 | +27.3% | FLAG | s2_contracts | 79% |
-| navigator | 4784 | -17.4% | FLAG | s2_contracts | 69% |
-| privateer | 5067 | -12.5% | PASS | s2_contracts | 64% |
-| corsair | 6903 | +19.0% | FLAG | s2_contracts | 107% |
-| scholar | 5796 | +0.0% | PASS | s2_contracts | 90% |
-| merchant_prince | 6377 | +10.0% | PASS | s2_contracts | 70% |
-| dockhand | 4280 | -26.1% | FLAG | s2_contracts | 66% |
-| bounty_hunter | 8081 | +39.4% | FLAG | s2_contracts | 126% |
+| merchant | 5271 | -5.2% | PASS | s2_contracts | 72% |
+| smuggler | 6244 | +12.2% | PASS | s2_contracts | 100% |
+| navigator | 4784 | -14.0% | PASS | s2_contracts | 72% |
+| privateer | 6093 | +9.5% | PASS | s2_contracts | 67% |
+| corsair | 6329 | +13.7% | PASS | s2_contracts | 102% |
+| scholar | 5563 | +0.0% | PASS | s2_contracts | 91% |
+| merchant_prince | 6377 | +14.6% | PASS | s2_contracts | 73% |
+| dockhand | 4986 | -10.3% | PASS | s2_contracts | 78% |
+| bounty_hunter | 5468 | -1.7% | PASS | s2_contracts | 92% |
 
 ## Per-strategy medians
 
 | Type | s1_cautious | s2_contracts | s3_opportunist |
 |---|---:|---:|---:|
 | merchant | 1405 | 5271 | 1240 |
-| smuggler | 2778 | 7381 | 2817 |
+| smuggler | 677 | 6244 | 705 |
 | navigator | 812 | 4784 | 744 |
-| privateer | 1325 | 5067 | 2551 |
-| corsair | 797 | 6903 | 700 |
-| scholar | 522 | 5796 | 522 |
+| privateer | 2311 | 6093 | 3225 |
+| corsair | 694 | 6329 | 632 |
+| scholar | 487 | 5563 | 487 |
 | merchant_prince | 2337 | 6377 | 2275 |
-| dockhand | 441 | 4280 | 441 |
-| bounty_hunter | 776 | 8081 | 904 |
+| dockhand | 616 | 4986 | 614 |
+| bounty_hunter | 302 | 5468 | 617 |
 
 ## Completion rates
 
@@ -53,6 +53,6 @@ Field median: **5796**
 
 | Strategy | Game over | Busts (net worth < 200) | Runs | Broken bot (>20%) |
 |---|---:|---:|---:|---|
-| s1_cautious | 0 | 0 | 270 | no |
-| s2_contracts | 0 | 0 | 270 | no |
-| s3_opportunist | 0 | 2 | 270 | no |
+| s1_cautious | 0 | 13 | 270 | no |
+| s2_contracts | 0 | 2 | 270 | no |
+| s3_opportunist | 0 | 16 | 270 | no |

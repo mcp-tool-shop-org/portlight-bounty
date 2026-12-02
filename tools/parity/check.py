@@ -858,7 +858,7 @@ def main() -> int:
                                 existing_text = fh.read()
                         rendered = golden_text(oracle, existing_text)
                         if rendered != existing_text:
-                            with open(golden_path, "w", encoding="utf-8") as fh:
+                            with open(golden_path, "w", encoding="utf-8", newline="\n") as fh:
                                 fh.write(rendered)
                         print(f"  wrote {golden_path}")
         if os.path.exists(golden_path):

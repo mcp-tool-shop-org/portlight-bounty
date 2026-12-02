@@ -124,8 +124,11 @@ def levers_for(script: str, overlay_rows: list[dict]) -> str:
     """The overlay rows that can reach this script, named with base and tuned value."""
     with open(os.path.join(check.SCRIPTS, script), encoding="utf-8") as fh:
         text = fh.read()
-    match = re.search(r"^new (\w+) ", text, re.M)
-    captain = match.group(1) if match else None
+    # The captain of the script's last game. A script can start a second game as
+    # another captain (encounter_negotiate.txt does), and the snapshot it ends
+    # on, and its saves, are that captain's.
+    starts = re.findall(r"^new (\w+) ", text, re.M)
+    captain = starts[-1] if starts else None
     parts = []
     bias: dict[str, int] = {}
     for row in overlay_rows:
@@ -245,7 +248,9 @@ def main() -> int:
 
     if args.no_write:
         return 0
-    with open(check.TUNED_PINS, "w", encoding="utf-8") as fh:
+    # newline="\n": the file is written the same on every platform. Without it
+    # a run on Windows commits CRLF line endings.
+    with open(check.TUNED_PINS, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(render(tagged))
 
     if args.label_goldens:
@@ -261,7 +266,7 @@ def main() -> int:
                 print(f"cannot label {path}: unexpected layout")
                 return 1
             label = f'  "_source": "python-oracle",\n  "_note": {json.dumps(GOLDEN_NOTE)},\n'
-            with open(path, "w", encoding="utf-8") as fh:
+            with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write("{\n" + label + text[2:])
             print(f"labelled {os.path.basename(path)}")
     return 0
