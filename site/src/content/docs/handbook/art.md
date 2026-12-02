@@ -11,6 +11,8 @@ The pictures (every .png, .jpg, .jpeg, .svg, .webp and .gif file in the reposito
 
 The landing bundle is manifest 0.3.0 (`godot/assets/landing/MANIFEST.json`). The manifest file is the list.
 
+The 36 ship pictures are Blender renders of four hull meshes. The meshes were built with Nano Banana 2 plates and Tripo v3.1 image-to-3D conversion on our Comfy plan. The companion dataset `mcp-tool-shop/portlight-ships-anatomy` documents that pipeline.
+
 The barrel, bollard, cart, crate, and torch are built by `build_prop()` in ai-rpg-stage, file `assets/dimetric/camera/dimetric_60_45.py`, from Blender primitives. That function landed in commit `55ac9b2`. The plates were copied into this bundle and not remade. The manifest called that copy a vendor drop.
 
 The three quay flags were painted on a local ComfyUI setup. The recorded pipeline is a procedural base, an img2img pass with a Qwen Image weight and the Salt Road LoRA, then a fixed color map applied with no new generation. The manifest does not call that pass Comfy Cloud.
