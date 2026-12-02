@@ -36,6 +36,9 @@ pub(crate) fn action_playtest_id(action: &Action) -> String {
         Action::OpenCustom => "newgame.custom".into(),
         Action::OpenLoad => "newgame.load".into(),
         Action::NewgameBack => "newgame.back".into(),
+        Action::RollSeed => "newgame.roll_seed".into(),
+        Action::ConfirmNewgame => "newgame.confirm".into(),
+        Action::CancelNewgame => "newgame.cancel".into(),
         Action::StartCaptain(id) => format!("newgame.start.{id}"),
         Action::BeginCustom => "newgame.begin_custom".into(),
         Action::AdjustPoints(pool, delta) => {
@@ -47,6 +50,7 @@ pub(crate) fn action_playtest_id(action: &Action) -> String {
         Action::CycleFaction(delta) => format!("newgame.cycle.faction.{delta}"),
         Action::CycleMentor(delta) => format!("newgame.cycle.mentor.{delta}"),
         Action::LoadSlot(slot) => format!("newgame.load.{slot}"),
+        Action::SaveSlot(slot) => format!("newgame.save.{slot}"),
         Action::NextDay => "chart.next_day".into(),
         Action::Work => "chart.work".into(),
         Action::OpenHunt => "pier.hunt.open".into(),
@@ -177,6 +181,9 @@ fn action_from_id(id: &str) -> Option<Action> {
     if let Some(rest) = id.strip_prefix("newgame.load.") {
         return Some(Action::LoadSlot(rest.to_string()));
     }
+    if let Some(rest) = id.strip_prefix("newgame.save.") {
+        return Some(Action::SaveSlot(rest.to_string()));
+    }
     if let Some(rest) = id.strip_prefix("newgame.points.") {
         let (pool, delta) = rest.rsplit_once('.')?;
         return Some(Action::AdjustPoints(pool_from(pool)?, delta.parse().ok()?));
@@ -299,6 +306,9 @@ fn static_action(id: &str) -> Option<Action> {
         "newgame.custom" => Action::OpenCustom,
         "newgame.load" => Action::OpenLoad,
         "newgame.back" => Action::NewgameBack,
+        "newgame.roll_seed" => Action::RollSeed,
+        "newgame.confirm" => Action::ConfirmNewgame,
+        "newgame.cancel" => Action::CancelNewgame,
         "newgame.begin_custom" => Action::BeginCustom,
         "chart.next_day" => Action::NextDay,
         "chart.work" => Action::Work,

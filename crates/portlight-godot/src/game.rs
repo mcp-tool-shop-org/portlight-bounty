@@ -79,22 +79,24 @@ use crate::harbour_screen::{self, HarbourIntent, HarbourModel, HarbourNodes};
 use crate::hunt_screen::{self, HuntAction, HuntConfirm, HuntDesk};
 use crate::journal_screen::{self, JournalNodes};
 use crate::logic::{
-    action_caption, action_list_from_error, at_sea, board_confirm_line, buy_confirm_line,
-    buy_result_line, captain_button_label, capture_frame_rejected, chart_host_width, crew_desk,
-    cycle_index, day_log_lines, departed_line, dimmed_frame_rejected, dismiss_confirm_line,
-    dismiss_notice_line, display_or_humanized, dock_confirm_line, duel_button_enabled,
-    empty_lane_note, encounter_frame_rejected, equip_style_notice_line, facts_for_catalog_captain,
-    facts_from_agency, facts_from_step, frame_mostly_flat, frame_samples, gear_confirm_line,
-    gear_notice_line, hire_confirm_line, hire_needs_confirm, humanize_id, install_confirm_line,
-    layout_fits_window, maintain_gear_confirm_line, maintain_gear_notice_line, newgame_copy,
-    newgame_frame_rejected, player_ship, present, recruit_confirm_line, recruit_notice_line,
-    save_confirm_title, save_slot_label, sell_confirm_line, services_line, session_text,
-    shipyard_frame_rejected, shipyard_model, skill_confirm_line, skill_notice_line,
-    stance_duel_visible, status_header, template_player_ship, train_confirm_line,
-    train_notice_line, ui_sentence, upgrade_gear_confirm_line, upgrade_gear_notice_line,
-    victory_receipt_lines, CrewDesk, CustomDraft, EncounterFacts, NewgamePage, PointPool,
-    ScreenAction, ScreenPhase, ShipyardModel, StepInput, AT_SEA_LANE_NOTE, CREW_STORES_PLUS_FIVE,
-    CREW_STORES_PLUS_ONE, CREW_STORES_SUBHEAD, NEWGAME_SHOT_H, NEWGAME_SHOT_W,
+    action_caption, action_list_from_error, at_sea, backup_recovery_log_line, board_confirm_line,
+    buy_confirm_line, buy_result_line, captain_button_label, capture_frame_rejected,
+    chart_host_width, crew_desk, cycle_index, day_log_lines, departed_line, dimmed_frame_rejected,
+    dismiss_confirm_line, dismiss_notice_line, display_or_humanized, dock_confirm_line,
+    duel_button_enabled, empty_lane_note, encounter_frame_rejected, equip_style_notice_line,
+    facts_for_catalog_captain, facts_from_agency, facts_from_step, frame_mostly_flat,
+    frame_samples, gear_confirm_line, gear_notice_line, hire_confirm_line, hire_needs_confirm,
+    humanize_id, install_confirm_line, layout_fits_window, maintain_gear_confirm_line,
+    maintain_gear_notice_line, newgame_confirm_line, newgame_copy, newgame_frame_rejected,
+    parse_seed_input, player_ship, present, random_voyage_seed, recruit_confirm_line,
+    recruit_notice_line, resolve_save_base, save_confirm_title, save_slot_button_label,
+    save_slot_label, sell_confirm_line, services_line, session_text, shipyard_frame_rejected,
+    shipyard_model, skill_confirm_line, skill_notice_line, stance_duel_visible, status_header,
+    template_player_ship, train_confirm_line, train_notice_line, ui_sentence,
+    upgrade_gear_confirm_line, upgrade_gear_notice_line, victory_receipt_lines, CrewDesk,
+    CustomDraft, EncounterFacts, NewgameConfirm, NewgamePage, PointPool, ScreenAction, ScreenPhase,
+    ShipyardModel, StepInput, AT_SEA_LANE_NOTE, AUTOSAVE_SLOT, CREW_STORES_PLUS_FIVE,
+    CREW_STORES_PLUS_ONE, CREW_STORES_SUBHEAD, MANUAL_SAVE_SLOTS, NEWGAME_SHOT_H, NEWGAME_SHOT_W,
     NO_COMPANIONS_FOR_HIRE, NO_FIGHTING_MASTER, NO_FLEET_HERE, NO_GEAR_MERCHANT, NO_SHIPYARD_BODY,
     PANEL_MIN_W, ROW_SEPARATION, SCRIPTED_CAPTAIN, SCRIPTED_CAPTAIN_TYPE, SCRIPTED_DEPART,
     SCRIPTED_FIGHT, SCRIPTED_NAME, SCRIPTED_NAVAL, SCRIPTED_SEED, WINDOW_H, WINDOW_W,
@@ -116,8 +118,10 @@ struct MarketRow {
     id: String,
     name: String,
     stock: i64,
-    buy: i64,
-    sell: i64,
+    buy_qty: i64,
+    buy_total: i64,
+    sell_qty: i64,
+    sell_total: i64,
     held: i64,
 }
 
@@ -129,6 +133,9 @@ pub(crate) enum Action {
     OpenCustom,
     OpenLoad,
     NewgameBack,
+    RollSeed,
+    ConfirmNewgame,
+    CancelNewgame,
     StartCaptain(String),
     BeginCustom,
     AdjustPoints(PointPool, i64),
@@ -138,6 +145,7 @@ pub(crate) enum Action {
     CycleFaction(i32),
     CycleMentor(i32),
     LoadSlot(String),
+    SaveSlot(String),
     NextDay,
     Work,
     OpenHunt,
@@ -314,6 +322,7 @@ impl ShotPhase {
 #[derive(Clone, Copy)]
 enum DraftEdit {
     Name,
+    Seed,
     Title,
     Story,
 }
@@ -662,10 +671,13 @@ struct PortlightGame {
     newgame_built: Option<NewgamePage>,
     draft: CustomDraft,
     name_edit: Option<Gd<LineEdit>>,
+    seed_edit: Option<Gd<LineEdit>>,
     title_edit: Option<Gd<LineEdit>>,
     story_edit: Option<Gd<LineEdit>>,
     save_base: std::path::PathBuf,
     newgame_notice: String,
+    newgame_confirm: Option<NewgameConfirm>,
+    playtest_mode: bool,
     save_ok: bool,
     newgame_checked: bool,
     newgame_shot_dir: Option<String>,
@@ -900,10 +912,13 @@ impl IControl for PortlightGame {
             newgame_built: None,
             draft: CustomDraft::default(),
             name_edit: None,
+            seed_edit: None,
             title_edit: None,
             story_edit: None,
             save_base: std::path::PathBuf::new(),
             newgame_notice: String::new(),
+            newgame_confirm: None,
+            playtest_mode: false,
             save_ok: false,
             newgame_checked: false,
             newgame_shot_dir: None,
@@ -1031,11 +1046,19 @@ impl IControl for PortlightGame {
             .ok()
             .filter(|path| !path.is_empty())
             .map(|path| resolve_repo_path(&path));
-        self.save_base = std::env::var("PORTLIGHT_SAVE_ROOT")
-            .ok()
-            .filter(|path| !path.trim().is_empty())
-            .map(std::path::PathBuf::from)
-            .unwrap_or_else(|| std::path::PathBuf::from(resolve_repo_path(".")));
+        self.playtest_mode = user_arg_prefix("--playtest-port");
+        let env_save = std::env::var("PORTLIGHT_SAVE_ROOT").ok();
+        let user_data = Os::singleton().get_user_data_dir().to_string();
+        let fallback_dir = resolve_repo_path(".");
+        self.save_base = if env_save
+            .as_deref()
+            .is_none_or(|path| path.trim().is_empty())
+            && self.playtest_mode
+        {
+            fresh_dir("portlight-playtest-saves")
+        } else {
+            resolve_save_base(env_save.as_deref(), Some(&user_data), &fallback_dir)
+        };
         self.build_ui();
         self.check_layer_order();
         self.check_scrim_above_chrome();
@@ -1987,6 +2010,14 @@ impl PortlightGame {
         self.read_draft_fields();
         if page != self.newgame_page {
             self.newgame_notice.clear();
+            self.newgame_confirm = None;
+        }
+        if page == NewgamePage::Captains && self.draft.seed_input.trim().is_empty() {
+            self.draft.seed_input = if self.smoke || self.playtest_mode {
+                FIRST_PLAYABLE_SEED.to_string()
+            } else {
+                random_voyage_seed().to_string()
+            };
         }
         self.newgame_page = page;
         self.newgame_built = None;
@@ -1994,10 +2025,13 @@ impl PortlightGame {
     }
 
     fn newgame_back(&mut self) {
+        self.newgame_confirm = None;
         match self.newgame_page {
             NewgamePage::Captains | NewgamePage::Load => self.open_newgame(NewgamePage::Title),
             NewgamePage::Custom => self.open_newgame(NewgamePage::Captains),
-            NewgamePage::Title | NewgamePage::Saved if self.session.is_some() => {
+            NewgamePage::Title | NewgamePage::Save | NewgamePage::Saved
+                if self.session.is_some() =>
+            {
                 self.open_newgame(NewgamePage::Hidden);
             }
             _ => {}
@@ -2008,11 +2042,74 @@ impl PortlightGame {
         if let Some(edit) = &self.name_edit {
             self.draft.name = edit.get_text().to_string();
         }
+        if let Some(edit) = &self.seed_edit {
+            self.draft.seed_input = edit.get_text().to_string();
+        }
         if let Some(edit) = &self.title_edit {
             self.draft.title = edit.get_text().to_string();
         }
         if let Some(edit) = &self.story_edit {
             self.draft.backstory = edit.get_text().to_string();
+        }
+    }
+
+    fn roll_seed(&mut self) {
+        self.read_draft_fields();
+        let next = random_voyage_seed().to_string();
+        self.draft.seed_input = next.clone();
+        if let Some(edit) = self.seed_edit.as_mut() {
+            edit.set_text(&next);
+        }
+        self.newgame_notice.clear();
+        self.refresh();
+    }
+
+    fn resolve_newgame_seed(&self) -> Result<i128, &'static str> {
+        match parse_seed_input(&self.draft.seed_input)? {
+            Some(seed) => Ok(seed),
+            None if self.smoke || self.playtest_mode => Ok(FIRST_PLAYABLE_SEED),
+            None => Ok(random_voyage_seed()),
+        }
+    }
+
+    fn active_voyage_stamp(&self) -> Option<(String, i64)> {
+        self.session
+            .as_ref()
+            .map(|session| (session.world().captain.name.clone(), session.world().day))
+    }
+
+    fn arm_newgame_confirm(&mut self, confirm: NewgameConfirm) {
+        let active = self.active_voyage_stamp();
+        let target_summary = match &confirm {
+            NewgameConfirm::OverwriteSave(slot) => Session::list_saves(&self.save_base)
+                .into_iter()
+                .find(|row| row.slot == *slot),
+            _ => None,
+        };
+        let active_ref = active.as_ref().map(|(name, day)| (name.as_str(), *day));
+        self.newgame_notice = newgame_confirm_line(&confirm, active_ref, target_summary.as_ref());
+        self.newgame_confirm = Some(confirm);
+        self.newgame_built = None;
+        self.refresh();
+    }
+
+    fn cancel_newgame_confirm(&mut self) {
+        self.newgame_confirm = None;
+        self.newgame_notice.clear();
+        self.newgame_built = None;
+        self.refresh();
+    }
+
+    fn confirm_newgame(&mut self) {
+        let Some(confirm) = self.newgame_confirm.take() else {
+            return;
+        };
+        self.newgame_notice.clear();
+        match confirm {
+            NewgameConfirm::StartCaptain(id) => self.start_captain_now(&id),
+            NewgameConfirm::BeginCustom => self.begin_custom_now(),
+            NewgameConfirm::LoadSlot(slot) => self.load_slot_now(&slot),
+            NewgameConfirm::OverwriteSave(slot) => self.save_to_slot(&slot),
         }
     }
 
@@ -2117,8 +2214,28 @@ impl PortlightGame {
 
     fn start_captain(&mut self, id: &str) {
         self.read_draft_fields();
+        if let Err(err) = self.resolve_newgame_seed() {
+            self.note_newgame(err.to_string());
+            return;
+        }
+        if self.session.is_some() && !self.smoke {
+            self.arm_newgame_confirm(NewgameConfirm::StartCaptain(id.to_string()));
+            return;
+        }
+        self.start_captain_now(id);
+    }
+
+    fn start_captain_now(&mut self, id: &str) {
+        self.read_draft_fields();
+        let seed = match self.resolve_newgame_seed() {
+            Ok(seed) => seed,
+            Err(err) => {
+                self.note_newgame(err.to_string());
+                return;
+            }
+        };
         let spec_name = self.draft.spec().name;
-        match Session::new(&spec_name, id, FIRST_PLAYABLE_SEED, None) {
+        match Session::new(&spec_name, id, seed, None) {
             Ok(session) => self.begin_session(session),
             Err(err) => self.note_newgame(err.to_string()),
         }
@@ -2126,8 +2243,28 @@ impl PortlightGame {
 
     fn begin_custom(&mut self) {
         self.read_draft_fields();
+        if let Err(err) = self.resolve_newgame_seed() {
+            self.note_newgame(err.to_string());
+            return;
+        }
+        if self.session.is_some() && !self.smoke {
+            self.arm_newgame_confirm(NewgameConfirm::BeginCustom);
+            return;
+        }
+        self.begin_custom_now();
+    }
+
+    fn begin_custom_now(&mut self) {
+        self.read_draft_fields();
+        let seed = match self.resolve_newgame_seed() {
+            Ok(seed) => seed,
+            Err(err) => {
+                self.note_newgame(err.to_string());
+                return;
+            }
+        };
         let spec = self.draft.spec();
-        match Session::new_custom(&spec, FIRST_PLAYABLE_SEED, None) {
+        match Session::new_custom(&spec, seed, None) {
             Ok(session) => self.begin_session(session),
             Err(err) => self.note_newgame(err.to_string()),
         }
@@ -2135,6 +2272,7 @@ impl PortlightGame {
 
     fn begin_session(&mut self, session: Session) {
         let place = docked_name(&session).unwrap_or_else(|| "a port".to_string());
+        let seed = session.world().seed;
         self.drop_encounter_baseline();
         self.log_lines.clear();
         self.market_open = false;
@@ -2147,7 +2285,10 @@ impl PortlightGame {
         self.reset_hint_flags();
         self.session = Some(session);
         self.newgame_notice.clear();
-        self.push_log(format!("A new voyage begins. Docked at {place}."));
+        self.newgame_confirm = None;
+        self.push_log(format!(
+            "A new voyage begins (seed {seed}). Docked at {place}."
+        ));
         self.play_sfx("sfx_ui_newgame_start");
         self.newgame_page = NewgamePage::Hidden;
         self.newgame_built = None;
@@ -2156,6 +2297,7 @@ impl PortlightGame {
 
     fn note_newgame(&mut self, notice: String) {
         self.newgame_notice = notice;
+        self.newgame_confirm = None;
         self.newgame_built = None;
         if self.smoke {
             self.smoke_ok = false;
@@ -2164,9 +2306,18 @@ impl PortlightGame {
     }
 
     fn load_slot(&mut self, slot: &str) {
+        if self.session.is_some() && !self.smoke {
+            self.arm_newgame_confirm(NewgameConfirm::LoadSlot(slot.to_string()));
+            return;
+        }
+        self.load_slot_now(slot);
+    }
+
+    fn load_slot_now(&mut self, slot: &str) {
         match Session::load(&self.save_base, slot) {
             Ok(Some(session)) => {
                 let where_line = load_place_line(&session);
+                let from_backup = session.loaded_from_backup();
                 self.drop_encounter_baseline();
                 self.log_lines.clear();
                 self.market_open = false;
@@ -2179,7 +2330,11 @@ impl PortlightGame {
                 self.seed_hint_flags(&session);
                 self.session = Some(session);
                 self.push_log(format!("Loaded slot {slot}. {where_line}"));
+                if from_backup {
+                    self.push_log(backup_recovery_log_line(slot));
+                }
                 self.play_sfx("sfx_ui_newgame_start");
+                self.newgame_confirm = None;
                 self.newgame_page = NewgamePage::Hidden;
                 self.newgame_built = None;
                 self.refresh();
@@ -2200,7 +2355,30 @@ impl PortlightGame {
         }
     }
 
-    fn save_current_game(&mut self) {
+    fn open_save_slots(&mut self) {
+        if self.session.is_none() {
+            self.save_ok = false;
+            self.newgame_notice = "No game to save.".to_string();
+            self.newgame_page = NewgamePage::Saved;
+            self.newgame_built = None;
+            self.refresh();
+            return;
+        }
+        self.open_newgame(NewgamePage::Save);
+    }
+
+    fn request_save_slot(&mut self, slot: &str) {
+        let occupied = Session::list_saves(&self.save_base)
+            .iter()
+            .any(|row| row.slot == slot);
+        if occupied && !self.smoke {
+            self.arm_newgame_confirm(NewgameConfirm::OverwriteSave(slot.to_string()));
+            return;
+        }
+        self.save_to_slot(slot);
+    }
+
+    fn save_to_slot(&mut self, slot: &str) {
         let saved = {
             let Some(session) = self.session.as_mut() else {
                 self.save_ok = false;
@@ -2210,16 +2388,16 @@ impl PortlightGame {
                 self.refresh();
                 return;
             };
-            session.save(&self.save_base, "default")
+            session.save(&self.save_base, slot)
         };
         match saved {
             Ok(_) => {
                 self.save_ok = true;
                 self.newgame_notice = Session::list_saves(&self.save_base)
                     .into_iter()
-                    .find(|row| row.slot == "default")
+                    .find(|row| row.slot == slot)
                     .map(|row| save_slot_label(&row))
-                    .unwrap_or_else(|| "default  saved".to_string());
+                    .unwrap_or_else(|| format!("{slot}  saved"));
             }
             Err(err) => {
                 self.save_ok = false;
@@ -2229,6 +2407,7 @@ impl PortlightGame {
                 }
             }
         }
+        self.newgame_confirm = None;
         self.newgame_page = NewgamePage::Saved;
         self.newgame_built = None;
         self.refresh();
@@ -2359,7 +2538,7 @@ impl PortlightGame {
             NewgameShot::Title => self.open_newgame(NewgamePage::Captains),
             NewgameShot::Captains => self.open_newgame(NewgamePage::Custom),
             NewgameShot::Custom => self.open_newgame(NewgamePage::Load),
-            NewgameShot::Load => self.save_current_game(),
+            NewgameShot::Load => self.save_to_slot("default"),
             NewgameShot::Save => {
                 self.newgame_shot = None;
                 return false;
@@ -2985,6 +3164,7 @@ impl PortlightGame {
 
     fn fill_newgame_actions(&mut self) {
         self.name_edit = None;
+        self.seed_edit = None;
         self.title_edit = None;
         self.story_edit = None;
         let Some(mut actions) = self
@@ -2996,6 +3176,17 @@ impl PortlightGame {
         };
         clear_children(&mut actions);
         let game_id = self.instance_id();
+        if self.newgame_confirm.is_some() {
+            let mut confirm_row = HBoxContainer::new_alloc();
+            confirm_row.add_theme_constant_override("separation", 8);
+            confirm_row.add_child(&encounter_button(
+                "Confirm",
+                game_id,
+                Action::ConfirmNewgame,
+            ));
+            confirm_row.add_child(&encounter_button("Cancel", game_id, Action::CancelNewgame));
+            actions.add_child(&confirm_row);
+        }
         match self.newgame_page {
             NewgamePage::Title => {
                 actions.add_child(&encounter_button("New game", game_id, Action::OpenCaptains));
@@ -3015,6 +3206,9 @@ impl PortlightGame {
                     &self.draft.name.clone(),
                     DraftEdit::Name,
                 );
+                let seed_val = self.draft.seed_input.clone();
+                self.add_draft_edit(&mut actions, "Seed", &seed_val, DraftEdit::Seed);
+                actions.add_child(&encounter_button("New seed", game_id, Action::RollSeed));
                 for captain in Session::starting_captains() {
                     let label = captain_button_label(&captain);
                     actions.add_child(&encounter_button(
@@ -3042,6 +3236,19 @@ impl PortlightGame {
                         &label,
                         game_id,
                         Action::LoadSlot(slot.slot),
+                    ));
+                }
+                actions.add_child(&encounter_button("Back", game_id, Action::NewgameBack));
+            }
+            NewgamePage::Save => {
+                let existing = Session::list_saves(&self.save_base);
+                for slot in MANUAL_SAVE_SLOTS {
+                    let row = existing.iter().find(|entry| entry.slot == slot);
+                    let label = save_slot_button_label(slot, row);
+                    actions.add_child(&encounter_button(
+                        &label,
+                        game_id,
+                        Action::SaveSlot(slot.to_string()),
                     ));
                 }
                 actions.add_child(&encounter_button("Back", game_id, Action::NewgameBack));
@@ -3173,6 +3380,7 @@ impl PortlightGame {
         actions.add_child(&edit);
         match kind {
             DraftEdit::Name => self.name_edit = Some(edit),
+            DraftEdit::Seed => self.seed_edit = Some(edit),
             DraftEdit::Title => self.title_edit = Some(edit),
             DraftEdit::Story => self.story_edit = Some(edit),
         }
@@ -4319,11 +4527,14 @@ impl PortlightGame {
         }
         match action {
             Action::NewGame => self.open_newgame(NewgamePage::Title),
-            Action::SaveGame => self.save_current_game(),
+            Action::SaveGame => self.open_save_slots(),
             Action::OpenCaptains => self.open_newgame(NewgamePage::Captains),
             Action::OpenCustom => self.open_newgame(NewgamePage::Custom),
             Action::OpenLoad => self.open_newgame(NewgamePage::Load),
             Action::NewgameBack => self.newgame_back(),
+            Action::RollSeed => self.roll_seed(),
+            Action::ConfirmNewgame => self.confirm_newgame(),
+            Action::CancelNewgame => self.cancel_newgame_confirm(),
             Action::StartCaptain(id) => self.start_captain(&id),
             Action::BeginCustom => self.begin_custom(),
             Action::AdjustPoints(pool, delta) => self.adjust_points(pool, delta),
@@ -4333,6 +4544,7 @@ impl PortlightGame {
             Action::CycleFaction(delta) => self.cycle_faction(delta),
             Action::CycleMentor(delta) => self.cycle_mentor(delta),
             Action::LoadSlot(slot) => self.load_slot(&slot),
+            Action::SaveSlot(slot) => self.request_save_slot(&slot),
             Action::NextDay => self.next_day(),
             Action::Work => self.work_docks(),
             Action::OpenHunt => self.open_hunt(),
@@ -4728,6 +4940,14 @@ impl PortlightGame {
                     .session
                     .as_ref()
                     .is_some_and(|session| session.world().voyage.status == VoyageStatus::InPort);
+            if arrival_day && !self.smoke {
+                let save_base = self.save_base.clone();
+                if let Some(session) = self.session.as_mut() {
+                    if let Err(err) = session.save(&save_base, AUTOSAVE_SLOT) {
+                        self.push_log(format!("Autosave failed: {err}"));
+                    }
+                }
+            }
             let wreck = sea_sink.as_ref().map(|sink| sink.message.clone());
             self.show_day_report_after_advance(
                 &failures,
@@ -8711,16 +8931,24 @@ impl PortlightGame {
                 id,
                 name,
                 stock,
-                buy,
-                sell,
+                buy_qty,
+                buy_total,
+                sell_qty,
+                sell_total,
                 held,
             } = row;
             let mut row = HBoxContainer::new_alloc();
-            let mut label = body_label(
-                &format!("{name}  buy {buy}  sell {sell}  stock {stock}  held {held}"),
-                13,
-                CREAM,
+            let text = market::market_row_label(
+                &name,
+                self.trade_qty,
+                buy_qty,
+                buy_total,
+                sell_qty,
+                sell_total,
+                stock,
+                held,
             );
+            let mut label = body_label(&text, 13, CREAM);
             shrink_label(&mut label);
             row.add_child(&label);
             let mut buy = action_button("Buy", game_id, Action::Buy(id.clone()));
@@ -8753,15 +8981,27 @@ impl PortlightGame {
             .collect();
         let rows = slots
             .into_iter()
-            .map(|(id, stock, buy, sell)| {
+            .map(|(id, stock, posted_buy, posted_sell)| {
                 let name = good_name(&id);
                 let held = cargo_held(&world.captain.cargo, &id);
+                let buy_qty = market::wire_qty(self.clamped_trade_qty(true, &id));
+                let buy_total = session
+                    .quote_buy(&id, buy_qty)
+                    .map(|(total, _)| total)
+                    .unwrap_or(posted_buy);
+                let sell_qty = market::wire_qty(self.clamped_trade_qty(false, &id));
+                let sell_total = session
+                    .quote_sell(&id, sell_qty)
+                    .map(|(total, _)| total)
+                    .unwrap_or(posted_sell);
                 MarketRow {
                     id,
                     name,
                     stock,
-                    buy,
-                    sell,
+                    buy_qty,
+                    buy_total,
+                    sell_qty,
+                    sell_total,
                     held,
                 }
             })
@@ -8930,7 +9170,7 @@ impl PortlightGame {
         }
         if let Some((_, rows)) = self.market_rows() {
             for row in rows {
-                let price = format!("buy {}", row.buy);
+                let price = format!("buy {}", row.buy_total);
                 let stock = format!("stock {}", row.stock);
                 let shown = market.iter().any(|label| {
                     let text = label.get_text().to_string();
@@ -15302,6 +15542,13 @@ impl PortlightGame {
     /// thing and never confirms anything. A desk with a pending confirm
     /// cancels the confirm first; the next Escape closes the desk.
     fn dismiss_cancel(&mut self) {
+        if self.newgame_page != NewgamePage::Hidden && self.newgame_confirm.is_some() {
+            self.cancel_newgame_confirm();
+            if let Some(mut viewport) = self.base().get_viewport() {
+                viewport.set_input_as_handled();
+            }
+            return;
+        }
         let step = escape_step(&self.escape_facts());
         match step {
             EscapeStep::Nothing => return,
@@ -15374,9 +15621,11 @@ impl PortlightGame {
     fn playtest_reset_to_title(&mut self) {
         // Drop field handles before refresh frees the widgets they point at.
         self.name_edit = None;
+        self.seed_edit = None;
         self.title_edit = None;
         self.story_edit = None;
         self.rename_edit = None;
+        self.newgame_confirm = None;
         self.session = None;
         self.log_lines.clear();
         self.market_open = false;
@@ -15930,6 +16179,7 @@ impl PortlightGame {
             NewgamePage::Captains => "captains",
             NewgamePage::Custom => "custom",
             NewgamePage::Load => "load",
+            NewgamePage::Save => "save",
             NewgamePage::Saved => "saved",
             NewgamePage::Hidden => "chart",
         }
@@ -16458,6 +16708,14 @@ fn flag_set(name: &str) -> bool {
 fn user_arg(flag: &str) -> bool {
     let args = Os::singleton().get_cmdline_user_args();
     (0..args.len()).any(|index| args.get(index).is_some_and(|value| value == flag))
+}
+
+fn user_arg_prefix(prefix: &str) -> bool {
+    let args = Os::singleton().get_cmdline_user_args();
+    (0..args.len()).any(|index| {
+        args.get(index)
+            .is_some_and(|value| value.to_string().starts_with(prefix))
+    })
 }
 
 /// `--departure-check-screen` (brief section 12.2 plus section 19 step 0).
