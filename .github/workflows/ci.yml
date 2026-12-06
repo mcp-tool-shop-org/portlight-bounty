@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: '22'
       - name: Atlas check
-        run: npx --yes @dogfood-lab/atlas@1.26.0 check
+        run: npx --yes @dogfood-lab/atlas@1.28.0 check
       - uses: dtolnay/rust-toolchain@01e2821fc38dbca62c2557c927b33938a2e005fd # 1.98.1
         with:
           components: rustfmt, clippy

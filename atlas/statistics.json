@@ -49,7 +49,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "godot",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -117,7 +117,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "portlight-godot",
-      "qualifyingSourceCommits": 68,
+      "qualifyingSourceCommits": 70,
       "rebaseline": null
     },
     {
@@ -134,12 +134,12 @@
           "portlight-godot"
         ]
       },
-      "cohesion": 0.731229,
+      "cohesion": 0.641638,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "portlight-sim",
-      "qualifyingSourceCommits": 43,
+      "qualifyingSourceCommits": 45,
       "rebaseline": null
     },
     {
@@ -201,12 +201,12 @@
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0.4,
+      "cohesion": 0.333333,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "tools",
-      "qualifyingSourceCommits": 26,
+      "qualifyingSourceCommits": 28,
       "rebaseline": null
     }
   ],
@@ -214,8 +214,8 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 56,
-        "lines": 1272,
+        "commits": 58,
+        "lines": 1346,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -224,13 +224,13 @@
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 6,
-        "lines": 18,
+        "commits": 7,
+        "lines": 20,
         "path": ".gitignore"
       },
       {
-        "commits": 13,
-        "lines": 167,
+        "commits": 17,
+        "lines": 180,
         "path": "CHANGELOG.md"
       },
       {
@@ -279,8 +279,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 36,
-        "lines": 665,
+        "commits": 39,
+        "lines": 673,
         "path": "README.md"
       },
       {
@@ -310,7 +310,7 @@
       },
       {
         "commits": 16,
-        "lines": 500,
+        "lines": 499,
         "path": "atlas/README.md"
       },
       {
@@ -320,17 +320,17 @@
       },
       {
         "commits": 16,
-        "lines": 2067,
+        "lines": 2080,
         "path": "atlas/page.json"
       },
       {
         "commits": 16,
-        "lines": 14654,
+        "lines": 14686,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 16,
-        "lines": 37525,
+        "lines": 37555,
         "path": "atlas/structure.json"
       },
       {
@@ -444,8 +444,8 @@
         "path": "crates/portlight-godot/src/encounter_screen.rs"
       },
       {
-        "commits": 59,
-        "lines": 19129,
+        "commits": 61,
+        "lines": 19540,
         "path": "crates/portlight-godot/src/game.rs"
       },
       {
@@ -469,8 +469,8 @@
         "path": "crates/portlight-godot/src/hunt_screen.rs"
       },
       {
-        "commits": 7,
-        "lines": 1397,
+        "commits": 8,
+        "lines": 1405,
         "path": "crates/portlight-godot/src/journal_screen.rs"
       },
       {
@@ -479,13 +479,13 @@
         "path": "crates/portlight-godot/src/lib.rs"
       },
       {
-        "commits": 37,
-        "lines": 5816,
+        "commits": 39,
+        "lines": 6063,
         "path": "crates/portlight-godot/src/logic.rs"
       },
       {
-        "commits": 2,
-        "lines": 434,
+        "commits": 3,
+        "lines": 499,
         "path": "crates/portlight-godot/src/market.rs"
       },
       {
@@ -494,8 +494,8 @@
         "path": "crates/portlight-godot/src/newgame_screen.rs"
       },
       {
-        "commits": 25,
-        "lines": 2494,
+        "commits": 26,
+        "lines": 2504,
         "path": "crates/portlight-godot/src/playtest.rs"
       },
       {
@@ -534,8 +534,8 @@
         "path": "crates/portlight-sim/data/content.json"
       },
       {
-        "commits": 2,
-        "lines": 219,
+        "commits": 4,
+        "lines": 277,
         "path": "crates/portlight-sim/data/tuned_overlay.json"
       },
       {
@@ -550,7 +550,7 @@
       },
       {
         "commits": 7,
-        "lines": 1918,
+        "lines": 1919,
         "path": "crates/portlight-sim/src/campaign.rs"
       },
       {
@@ -589,8 +589,8 @@
         "path": "crates/portlight-sim/src/culture.rs"
       },
       {
-        "commits": 5,
-        "lines": 1035,
+        "commits": 6,
+        "lines": 1053,
         "path": "crates/portlight-sim/src/custom_captain.rs"
       },
       {
@@ -600,7 +600,7 @@
       },
       {
         "commits": 5,
-        "lines": 1082,
+        "lines": 1257,
         "path": "crates/portlight-sim/src/economy.rs"
       },
       {
@@ -659,8 +659,8 @@
         "path": "crates/portlight-sim/src/model.rs"
       },
       {
-        "commits": 3,
-        "lines": 804,
+        "commits": 4,
+        "lines": 810,
         "path": "crates/portlight-sim/src/narrative.rs"
       },
       {
@@ -699,13 +699,13 @@
         "path": "crates/portlight-sim/src/sea_culture.rs"
       },
       {
-        "commits": 35,
-        "lines": 8877,
+        "commits": 36,
+        "lines": 8972,
         "path": "crates/portlight-sim/src/session.rs"
       },
       {
         "commits": 1,
-        "lines": 529,
+        "lines": 569,
         "path": "crates/portlight-sim/src/session_order_pricing_tests.rs"
       },
       {
@@ -729,8 +729,8 @@
         "path": "crates/portlight-sim/src/training.rs"
       },
       {
-        "commits": 2,
-        "lines": 362,
+        "commits": 4,
+        "lines": 435,
         "path": "crates/portlight-sim/src/tuned.rs"
       },
       {
@@ -754,13 +754,13 @@
         "path": "crates/portlight-sim/src/weapon_quality.rs"
       },
       {
-        "commits": 7,
-        "lines": 192,
+        "commits": 8,
+        "lines": 202,
         "path": "crates/portlight-sim/src/world.rs"
       },
       {
         "commits": 6,
-        "lines": 1258,
+        "lines": 1525,
         "path": "crates/portlight-sim/tests/balance_bot.rs"
       },
       {
@@ -774,8 +774,8 @@
         "path": "crates/portlight-sim/tests/invariants.rs"
       },
       {
-        "commits": 15,
-        "lines": 1583,
+        "commits": 17,
+        "lines": 1626,
         "path": "crates/portlight-sim/tests/parity.rs"
       },
       {
@@ -794,8 +794,8 @@
         "path": "crates/portlight-sim/tests/shipped_rules.rs"
       },
       {
-        "commits": 3,
-        "lines": 302,
+        "commits": 5,
+        "lines": 505,
         "path": "crates/portlight-sim/tests/tuned_overlay.rs"
       },
       {
@@ -809,8 +809,8 @@
         "path": "docs/HANDOFF-GROK-BOTS.md"
       },
       {
-        "commits": 28,
-        "lines": 640,
+        "commits": 30,
+        "lines": 648,
         "path": "docs/PORTING-PLAN.md"
       },
       {
@@ -1599,13 +1599,13 @@
         "path": "docs/playtest/balance/contraband-probe.md"
       },
       {
-        "commits": 5,
-        "lines": 180,
+        "commits": 8,
+        "lines": 308,
         "path": "docs/playtest/balance/pt-s0r-summary.md"
       },
       {
-        "commits": 5,
-        "lines": 6207,
+        "commits": 8,
+        "lines": 10445,
         "path": "docs/playtest/balance/pt-s0r.csv"
       },
       {
@@ -1669,7 +1669,7 @@
         "path": "docs/playtest/playtest-seats-README.md"
       },
       {
-        "commits": 14,
+        "commits": 15,
         "lines": 0,
         "path": "docs/screenshots/chart-1280.png"
       },
@@ -1709,12 +1709,12 @@
         "path": "docs/screenshots/contracts-abandon-armed.png"
       },
       {
-        "commits": 6,
+        "commits": 7,
         "lines": 0,
         "path": "docs/screenshots/contracts-active.png"
       },
       {
-        "commits": 5,
+        "commits": 6,
         "lines": 0,
         "path": "docs/screenshots/contracts-board.png"
       },
@@ -1774,7 +1774,7 @@
         "path": "docs/screenshots/day-report-over-encounter.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/day-report-over-screen.png"
       },
@@ -1859,12 +1859,12 @@
         "path": "docs/screenshots/harbour-bank.png"
       },
       {
-        "commits": 6,
+        "commits": 7,
         "lines": 0,
         "path": "docs/screenshots/harbour-broker.png"
       },
       {
-        "commits": 6,
+        "commits": 7,
         "lines": 0,
         "path": "docs/screenshots/harbour-finance.png"
       },
@@ -1889,7 +1889,7 @@
         "path": "docs/screenshots/harbour-seam-z100.png"
       },
       {
-        "commits": 5,
+        "commits": 6,
         "lines": 0,
         "path": "docs/screenshots/harbour-warehouse.png"
       },
@@ -1914,47 +1914,47 @@
         "path": "docs/screenshots/hunt-forage.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/journal-chronicle.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/journal-memories.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/journal-victory.png"
       },
       {
-        "commits": 4,
+        "commits": 5,
         "lines": 0,
         "path": "docs/screenshots/market-contract-paid-more.png"
       },
       {
-        "commits": 4,
+        "commits": 5,
         "lines": 0,
         "path": "docs/screenshots/market-contract-paid.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/market-contract-progress.png"
       },
       {
-        "commits": 2,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/market-contract-recap-paid-two.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/market-contract-recap-paid.png"
       },
       {
-        "commits": 2,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/newgame-captains.png"
       },
@@ -1964,7 +1964,7 @@
         "path": "docs/screenshots/newgame-custom.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/newgame-load.png"
       },
@@ -2004,7 +2004,7 @@
         "path": "docs/screenshots/shipyard-yard.png"
       },
       {
-        "commits": 2,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/storm-recap-sunk.png"
       },
@@ -2015,6 +2015,81 @@
       },
       {
         "commits": 1,
+        "lines": 44,
+        "path": "godot/assets/audio/sfx/PROVENANCE.md"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "godot/assets/audio/sfx/sfx_chart_next_day.ogg"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "godot/assets/audio/sfx/sfx_chart_next_day.ogg.import"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "godot/assets/audio/sfx/sfx_chart_sail_depart.ogg"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "godot/assets/audio/sfx/sfx_chart_sail_depart.ogg.import"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "godot/assets/audio/sfx/sfx_ui_contract_accept.ogg"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "godot/assets/audio/sfx/sfx_ui_contract_accept.ogg.import"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "godot/assets/audio/sfx/sfx_ui_contracts_open.ogg"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "godot/assets/audio/sfx/sfx_ui_contracts_open.ogg.import"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "godot/assets/audio/sfx/sfx_ui_newgame_start.ogg"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "godot/assets/audio/sfx/sfx_ui_newgame_start.ogg.import"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "godot/assets/audio/sfx/sfx_ui_port_open.ogg"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "godot/assets/audio/sfx/sfx_ui_port_open.ogg.import"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "godot/assets/audio/sfx/sfx_ui_trade_coin.ogg"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "godot/assets/audio/sfx/sfx_ui_trade_coin.ogg.import"
+      },
+      {
+        "commits": 1,
         "lines": 0,
         "path": "godot/assets/catalog/.gdignore"
       },
@@ -2022,6 +2097,11 @@
         "commits": 1,
         "lines": 14,
         "path": "godot/assets/catalog/asset-list.csv"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "godot/assets/catalog/audio-list.csv"
       },
       {
         "commits": 1,
@@ -2820,6 +2900,11 @@
       },
       {
         "commits": 1,
+        "lines": 46,
+        "path": "godot/export_presets.cfg"
+      },
+      {
+        "commits": 1,
         "lines": 4,
         "path": "godot/icon.svg"
       },
@@ -2829,13 +2914,13 @@
         "path": "godot/icon.svg.import"
       },
       {
-        "commits": 2,
-        "lines": 166,
+        "commits": 3,
+        "lines": 170,
         "path": "godot/playtest_bridge.gd"
       },
       {
-        "commits": 1,
-        "lines": 16,
+        "commits": 2,
+        "lines": 24,
         "path": "godot/portlight.gdextension"
       },
       {
@@ -3079,13 +3164,13 @@
         "path": "parity/golden/captain_bounty_hunter_s42.json"
       },
       {
-        "commits": 1,
-        "lines": 1768,
+        "commits": 2,
+        "lines": 1770,
         "path": "parity/golden/captain_corsair_s1.json"
       },
       {
-        "commits": 1,
-        "lines": 1900,
+        "commits": 2,
+        "lines": 1902,
         "path": "parity/golden/captain_corsair_s42.json"
       },
       {
@@ -3399,8 +3484,8 @@
         "path": "parity/golden/event_musician.json"
       },
       {
-        "commits": 2,
-        "lines": 1670,
+        "commits": 3,
+        "lines": 1672,
         "path": "parity/golden/event_whale.json"
       },
       {
@@ -3704,8 +3789,8 @@
         "path": "parity/golden/work_at_sea.json"
       },
       {
-        "commits": 1,
-        "lines": 28571,
+        "commits": 3,
+        "lines": 125216,
         "path": "parity/rust_tuned_pins.json"
       },
       {
@@ -4459,18 +4544,18 @@
         "path": "parity/shipped/README.md"
       },
       {
-        "commits": 2,
-        "lines": 1938,
+        "commits": 3,
+        "lines": 1940,
         "path": "parity/shipped/golden/contract_delivery_reputation.json"
       },
       {
-        "commits": 2,
-        "lines": 1776,
+        "commits": 3,
+        "lines": 1825,
         "path": "parity/shipped/golden/dock_wait_sell_back.json"
       },
       {
-        "commits": 2,
-        "lines": 2054,
+        "commits": 3,
+        "lines": 2088,
         "path": "parity/shipped/golden/duel_pay_off.json"
       },
       {
@@ -4484,8 +4569,8 @@
         "path": "parity/shipped/golden/order_pricing_single_units.json"
       },
       {
-        "commits": 2,
-        "lines": 2002,
+        "commits": 3,
+        "lines": 2062,
         "path": "parity/shipped/golden/pending_duel_freeze.json"
       },
       {
@@ -4494,13 +4579,13 @@
         "path": "parity/shipped/golden/pending_duel_still_at_sea.json"
       },
       {
-        "commits": 2,
-        "lines": 2558,
+        "commits": 3,
+        "lines": 2564,
         "path": "parity/shipped/golden/same_day_round_trips.json"
       },
       {
-        "commits": 2,
-        "lines": 2392,
+        "commits": 3,
+        "lines": 2429,
         "path": "parity/shipped/golden/same_port_sell_back.json"
       },
       {
@@ -4654,8 +4739,8 @@
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 7,
-        "lines": 52,
+        "commits": 8,
+        "lines": 54,
         "path": "site/src/content/docs/handbook/art.md"
       },
       {
@@ -4679,8 +4764,8 @@
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
-        "commits": 4,
-        "lines": 50,
+        "commits": 5,
+        "lines": 52,
         "path": "site/src/content/docs/handbook/simulation.md"
       },
       {
@@ -4719,13 +4804,18 @@
         "path": "tools/build_manifest_pb002.py"
       },
       {
+        "commits": 1,
+        "lines": 50,
+        "path": "tools/export_windows.ps1"
+      },
+      {
         "commits": 11,
         "lines": 1068,
         "path": "tools/extract_content.py"
       },
       {
-        "commits": 8,
-        "lines": 1092,
+        "commits": 9,
+        "lines": 1094,
         "path": "tools/parity/check.py"
       },
       {
@@ -4739,13 +4829,13 @@
         "path": "tools/parity/oracle.py"
       },
       {
-        "commits": 2,
-        "lines": 266,
+        "commits": 4,
+        "lines": 286,
         "path": "tools/parity/pin_tuned.py"
       },
       {
-        "commits": 1,
-        "lines": 126,
+        "commits": 2,
+        "lines": 128,
         "path": "tools/parity/roster_options.py"
       },
       {
@@ -4764,13 +4854,13 @@
         "path": "tools/parity/session_runner.py"
       },
       {
-        "commits": 7,
-        "lines": 737,
+        "commits": 9,
+        "lines": 774,
         "path": "tools/parity/test_check.py"
       },
       {
-        "commits": 1,
-        "lines": 308,
+        "commits": 2,
+        "lines": 310,
         "path": "tools/parity/victory_cases.py"
       },
       {
@@ -4789,32 +4879,19 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-01T15:34:54.045Z",
+  "generatedAt": "2026-12-06T06:51:00.015Z",
   "generatedFrom": {
-    "commit": "32dfa64b5616d129aa8a76ce5f422c34f5b366eb"
+    "commit": "2e1d9c5f000456e180391d956d2f520b2109b6f4"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [
-    {
-      "a": "CHANGELOG.md",
-      "b": "SECURITY.md",
-      "either": 13,
-      "shared": 7,
-      "strength": 0.538462
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "site/src/content/docs/handbook/art.md",
-      "either": 13,
-      "shared": 7,
-      "strength": 0.538462
-    },
-    {
-      "a": "CHANGELOG.md",
-      "b": "site/src/site-config.ts",
-      "either": 13,
-      "shared": 7,
-      "strength": 0.538462
-    },
     {
       "a": "Cargo.lock",
       "b": "SCORECARD.md",
@@ -4835,13 +4912,6 @@
       "either": 6,
       "shared": 4,
       "strength": 0.666667
-    },
-    {
-      "a": "Cargo.lock",
-      "b": "site/src/content/docs/handbook/art.md",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
     },
     {
       "a": "Cargo.lock",
@@ -4881,9 +4951,9 @@
     {
       "a": "SCORECARD.md",
       "b": "site/src/content/docs/handbook/art.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "SCORECARD.md",
@@ -4916,9 +4986,9 @@
     {
       "a": "SECURITY.md",
       "b": "site/src/content/docs/handbook/art.md",
-      "either": 8,
+      "either": 9,
       "shared": 6,
-      "strength": 0.75
+      "strength": 0.666667
     },
     {
       "a": "SECURITY.md",
@@ -4944,9 +5014,9 @@
     {
       "a": "SHIP_GATE.md",
       "b": "site/src/content/docs/handbook/art.md",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "SHIP_GATE.md",
@@ -5075,18 +5145,11 @@
       "strength": 0.571429
     },
     {
-      "a": "crates/portlight-godot/src/contracts_screen.rs",
-      "b": "docs/screenshots/contracts-board.png",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
       "a": "crates/portlight-godot/src/game.rs",
       "b": "crates/portlight-godot/src/logic.rs",
-      "either": 58,
-      "shared": 34,
-      "strength": 0.586207
+      "either": 60,
+      "shared": 36,
+      "strength": 0.6
     },
     {
       "a": "crates/portlight-sim/data/content.json",
@@ -5094,13 +5157,6 @@
       "either": 7,
       "shared": 7,
       "strength": 1
-    },
-    {
-      "a": "crates/portlight-sim/src/content.rs",
-      "b": "crates/portlight-sim/tests/parity.rs",
-      "either": 12,
-      "shared": 6,
-      "strength": 0.5
     },
     {
       "a": "crates/portlight-sim/src/lib.rs",
@@ -5168,16 +5224,23 @@
     {
       "a": "crates/portlight-sim/tests/balance_bot.rs",
       "b": "docs/playtest/balance/pt-s0r-summary.md",
-      "either": 7,
-      "shared": 4,
-      "strength": 0.571429
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
     },
     {
       "a": "crates/portlight-sim/tests/balance_bot.rs",
       "b": "docs/playtest/balance/pt-s0r.csv",
-      "either": 7,
-      "shared": 4,
-      "strength": 0.571429
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "crates/portlight-sim/tests/parity.rs",
+      "b": "tools/parity/test_check.py",
+      "either": 14,
+      "shared": 7,
+      "strength": 0.5
     },
     {
       "a": "docs/canon/README.md",
@@ -5301,44 +5364,44 @@
     {
       "a": "docs/playtest/balance/pt-s0r-summary.md",
       "b": "docs/playtest/balance/pt-s0r.csv",
-      "either": 5,
-      "shared": 5,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "docs/screenshots/chart-1280.png",
       "b": "docs/screenshots/newgame-save.png",
-      "either": 13,
+      "either": 14,
       "shared": 10,
-      "strength": 0.769231
+      "strength": 0.714286
     },
     {
       "a": "docs/screenshots/contracts-active.png",
       "b": "docs/screenshots/contracts-board.png",
-      "either": 6,
-      "shared": 5,
-      "strength": 0.833333
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
     },
     {
       "a": "docs/screenshots/harbour-broker.png",
       "b": "docs/screenshots/harbour-finance.png",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "docs/screenshots/harbour-broker.png",
       "b": "docs/screenshots/harbour-warehouse.png",
-      "either": 6,
-      "shared": 5,
-      "strength": 0.833333
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
     },
     {
       "a": "docs/screenshots/harbour-finance.png",
       "b": "docs/screenshots/harbour-warehouse.png",
-      "either": 6,
-      "shared": 5,
-      "strength": 0.833333
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
     },
     {
       "a": "docs/screenshots/harbour-seam-z072.png",
@@ -5369,6 +5432,13 @@
       "strength": 0.833333
     },
     {
+      "a": "docs/screenshots/market-contract-paid-more.png",
+      "b": "docs/screenshots/market-contract-paid.png",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
       "a": "godot/assets/landing/MANIFEST.json",
       "b": "tools/build_manifest_pb002.py",
       "either": 8,
@@ -5385,23 +5455,23 @@
     {
       "a": "site/src/content/docs/handbook/art.md",
       "b": "site/src/content/docs/handbook/index.md",
-      "either": 7,
+      "either": 8,
       "shared": 6,
-      "strength": 0.857143
+      "strength": 0.75
     },
     {
       "a": "site/src/content/docs/handbook/art.md",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 8,
+      "either": 9,
       "shared": 5,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": "site/src/content/docs/handbook/art.md",
       "b": "site/src/site-config.ts",
-      "either": 7,
+      "either": 8,
       "shared": 7,
-      "strength": 1
+      "strength": 0.875
     },
     {
       "a": "site/src/content/docs/handbook/index.md",
@@ -5434,9 +5504,9 @@
     {
       "a": "tools/parity/check.py",
       "b": "tools/parity/test_check.py",
-      "either": 6,
-      "shared": 5,
-      "strength": 0.833333
+      "either": 8,
+      "shared": 6,
+      "strength": 0.75
     }
   ],
   "parameters": {
@@ -5449,16 +5519,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-01T10:31:56-05:00",
-    "inScopeFiles": 898,
+    "headDate": "2026-12-01T22:31:08-05:00",
+    "inScopeFiles": 916,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 127,
+    "qualifyingCommits": 134,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-04T15:31:56.000Z",
+    "since": "2026-06-05T03:31:08.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
