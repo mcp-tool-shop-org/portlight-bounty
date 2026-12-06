@@ -67,30 +67,47 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
-      "changed": 1,
+      "added": 18,
+      "assigned": 0,
+      "changed": 63,
       "moved": 0,
-      "parts": 2,
-      "removed": 0
+      "parts": 9,
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs crates/portlight-sim/src/session_order_pricing_tests.rs.",
+        "sentence": "CI's pull request trigger no longer names `**/*.md` and `docs/**`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs crates/portlight-sim/src/economy.rs.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "crates/portlight-sim/src/session_order_pricing_tests.rs"
+          "crates/portlight-sim/src/economy.rs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "portlight-playtest-saves is now written by crates/portlight-godot/src/game.rs.",
+        "subjects": [
+          "portlight-playtest-saves",
+          "crates/portlight-godot/src/game.rs"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 1 changed content, across 2 parts.",
+        "sentence": "18 files added and 63 changed content, across 9 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "708118edc07ec1f75a91ae12d83fc7d3c72511ae",
-      "generatedAt": "2026-12-01T15:27:40.703Z"
+      "commit": "32dfa64b5616d129aa8a76ce5f422c34f5b366eb",
+      "generatedAt": "2026-12-01T15:34:54.045Z"
     },
     "unchanged": false
   },
@@ -143,7 +160,7 @@
     {
       "a": "crates/portlight-godot/src/game.rs",
       "b": "crates/portlight-godot/src/logic.rs",
-      "either": 58,
+      "either": 60,
       "partLabels": [
         "portlight-godot",
         "portlight-godot"
@@ -153,7 +170,7 @@
         "portlight-godot"
       ],
       "relation": "inside",
-      "shared": 34
+      "shared": 36
     },
     {
       "a": "crates/portlight-sim/src/save.rs",
@@ -177,9 +194,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 15 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "32dfa64b5616d129aa8a76ce5f422c34f5b366eb",
+  "commit": "2e1d9c5f000456e180391d956d2f520b2109b6f4",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly Rust (86 files), Python (15), CSS (2), JavaScript (2), TypeScript (2), Astro (1), GDScript (1), PowerShell (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. gen_placeholders is a command built from crates/portlight-chart (nothing ships it).",
+  "derived": "12 parts, mostly Rust (86 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. gen_placeholders is a command built from crates/portlight-chart (nothing ships it).",
   "doors": [
     {
       "checks": [
@@ -274,6 +291,7 @@
         "crates/portlight-sim/src/cross_port_networks.rs",
         "crates/portlight-sim/src/culture.rs",
         "crates/portlight-sim/src/custom_captain.rs",
+        "crates/portlight-sim/src/economy.rs",
         "crates/portlight-sim/src/error.rs",
         "crates/portlight-sim/src/fleet.rs",
         "crates/portlight-sim/src/hunting.rs",
@@ -300,18 +318,18 @@
         "crates/portlight-sim/src/world.rs",
         "crates/portlight-sim/tests/"
       ],
-      "runsCount": 68,
-      "runsMore": 72,
+      "runsCount": 69,
+      "runsMore": 73,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
-        "on a pull request except when only **/*.md or docs/** change",
+        "on a pull request",
         "on a push to main except when only **/*.md or docs/** change",
         "or by hand"
       ],
-      "untracked": "portlight-newgame-smoke/, which is not tracked"
+      "untracked": "portlight-newgame-smoke/ and portlight-playtest-saves/, which are not tracked"
     },
     {
       "checks": [],
@@ -451,7 +469,7 @@
       "to": "portlight-sim"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "crates/portlight-sim/data/content.json",
@@ -487,11 +505,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T15:34:54.045Z",
+  "generatedAt": "2026-12-06T06:51:00.015Z",
   "limits": [
     "2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.",
     "7 writes and 18 reads use paths built at run time and are not named here.",
-    "1 write goes to places this repository does not track, so it is not listed as generated.",
+    "2 writes go to places this repository does not track, so they are not listed as generated.",
     "11 writes and 20 reads go to a path their caller passes, not to this repository.",
     "1 write and 1 read go to a temporary directory, not to this repository.",
     "5 files belong to no part: hf/portlight-bounty-landing-art/README.md, hf/portlight-bounty-landing-art/metadata.jsonl, playtest/README.md and 2 more.",
@@ -559,13 +577,13 @@
   "startReason": "This path follows gen_placeholders (a command built from crates/portlight-chart, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 69,
+  "testFiles": 70,
   "testedBy": {
     "godot": 0,
     "portlight-chart": 7,
     "portlight-cli": 1,
     "portlight-godot": 16,
-    "portlight-sim": 41,
+    "portlight-sim": 42,
     "site": 0,
     "tools": 3
   },
