@@ -16,6 +16,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from oracle import history_from_world, snapshot
 from portlight.app.session import GameSession
 from portlight.content.infrastructure import (
     BrokerTier,
@@ -28,8 +29,6 @@ from portlight.content.infrastructure import (
     get_tier_spec,
 )
 from portlight.engine.infrastructure import emergency_loan
-
-from oracle import history_from_world, snapshot
 
 # Verbs whose mutation goes through GameSession (or emergency_loan, which the
 # session does not wrap). Anything else is skipped rather than reimplemented.

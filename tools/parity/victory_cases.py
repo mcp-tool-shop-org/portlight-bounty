@@ -35,7 +35,6 @@ from portlight.engine.infrastructure import (
 from portlight.engine.models import ReputationIncident
 from portlight.receipts.models import ReceiptLedger
 
-
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "parity", "golden", "victory_cases.json")
 

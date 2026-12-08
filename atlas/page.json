@@ -6,8 +6,9 @@
   ],
   "breaks": [
     {
-      "doors": 3,
+      "doors": 4,
       "importedBy": [
+        "fuzz",
         "portlight-chart",
         "portlight-cli",
         "portlight-godot"
@@ -67,47 +68,83 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 18,
+      "added": 7,
       "assigned": 0,
-      "changed": 63,
+      "changed": 24,
       "moved": 0,
-      "parts": 9,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI's pull request trigger no longer names `**/*.md` and `docs/**`.",
+        "kind": "import-added",
+        "sentence": "fuzz now imports portlight-sim.",
         "subjects": [
-          ".github/workflows/ci.yml"
+          "fuzz",
+          "portlight-sim"
         ]
       },
       {
         "kind": "door",
-        "sentence": "CI now also runs crates/portlight-sim/src/economy.rs.",
+        "sentence": "CI now also runs tools/test_build_hf_art_dataset.py.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "crates/portlight-sim/src/economy.rs"
+          "tools/test_build_hf_art_dataset.py"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also checks tools/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tools/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/portlight-sim/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/portlight-sim/",
+          "fuzz/Cargo.toml"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "portlight-playtest-saves is now written by crates/portlight-godot/src/game.rs.",
+        "sentence": "fuzz/fuzz_targets/fuzz_target_1.rs is now read by fuzz/Cargo.toml.",
         "subjects": [
-          "portlight-playtest-saves",
-          "crates/portlight-godot/src/game.rs"
+          "fuzz/fuzz_targets/fuzz_target_1.rs",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "18 files added and 63 changed content, across 9 parts.",
+        "sentence": "7 files added and 24 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "32dfa64b5616d129aa8a76ce5f422c34f5b366eb",
-      "generatedAt": "2026-12-01T15:34:54.045Z"
+      "commit": "2e1d9c5f000456e180391d956d2f520b2109b6f4",
+      "generatedAt": "2026-12-06T06:51:00.015Z"
     },
     "unchanged": false
   },
@@ -194,19 +231,20 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 15 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "2e1d9c5f000456e180391d956d2f520b2109b6f4",
+  "commit": "4c2867024b28b854e6f38bc658cabddae8ec4c87",
   "defaultBranch": "main",
-  "derived": "12 parts, mostly Rust (86 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. gen_placeholders is a command built from crates/portlight-chart (nothing ships it).",
+  "derived": "13 parts, mostly Rust (88 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
+        "tools/",
         "crates/portlight-chart/src/bin/gen_placeholders.rs",
         "crates/portlight-chart/src/lib.rs",
         "crates/portlight-godot/src/lib.rs",
         "crates/portlight-sim/src/lib.rs"
       ],
-      "checksCount": 4,
-      "checksMore": 1,
+      "checksCount": 5,
+      "checksMore": 2,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [
@@ -239,12 +277,12 @@
         {
           "boundary": "portlight-sim",
           "depth": 0,
-          "files": 52
+          "files": 53
         },
         {
           "boundary": "tools",
           "depth": 0,
-          "files": 9
+          "files": 15
         }
       ],
       "runs": [
@@ -256,6 +294,7 @@
         "tools/parity/save_slots.py",
         "tools/parity/test_check.py",
         "tools/parity/victory_cases.py",
+        "tools/test_build_hf_art_dataset.py",
         "tools/test_build_manifest_gates.py",
         "crates/portlight-chart/src/assets.rs",
         "crates/portlight-chart/src/harbour.rs",
@@ -318,8 +357,8 @@
         "crates/portlight-sim/src/world.rs",
         "crates/portlight-sim/tests/"
       ],
-      "runsCount": 69,
-      "runsMore": 73,
+      "runsCount": 70,
+      "runsMore": 75,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -361,6 +400,62 @@
         "on a push to main touching 2 paths",
         "or by hand"
       ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_target_1",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_target_1",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "portlight-sim",
+          "depth": 1,
+          "files": 44
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_target_1.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
     },
     {
       "builtFrom": "crates/portlight-chart",
@@ -505,10 +600,10 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-06T06:51:00.015Z",
+  "generatedAt": "2026-12-08T10:41:35.366Z",
   "limits": [
     "2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.",
-    "7 writes and 18 reads use paths built at run time and are not named here.",
+    "7 writes and 12 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
     "11 writes and 20 reads go to a path their caller passes, not to this repository.",
     "1 write and 1 read go to a temporary directory, not to this repository.",
@@ -519,6 +614,7 @@
   "partLabels": {
     ".github": ".github",
     "docs": "docs",
+    "fuzz": "fuzz",
     "godot": "godot",
     "parity": "parity",
     "portlight-chart": "portlight-chart",
@@ -530,7 +626,7 @@
     "site": "site",
     "tools": "tools"
   },
-  "parts": 12,
+  "parts": 13,
   "readers": [
     {
       "readers": [
@@ -564,30 +660,33 @@
       ]
     }
   ],
-  "startDoor": "crates/portlight-chart/Cargo.toml#gen_placeholders",
+  "startDoor": "fuzz/Cargo.toml#fuzz_target_1",
   "startHere": [
-    "crates/portlight-chart/src/bin/gen_placeholders.rs",
-    "crates/portlight-chart/src/lib.rs",
-    "crates/portlight-chart/src/assets.rs",
-    "crates/portlight-sim/src/content.rs",
-    "crates/portlight-sim/src/tuned.rs",
-    "crates/portlight-sim/data/content.json",
-    "tools/extract_content.py"
+    "fuzz/fuzz_targets/fuzz_target_1.rs"
   ],
-  "startReason": "This path follows gen_placeholders (a command built from crates/portlight-chart, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.",
+  "startReason": "This path follows fuzz_target_1 (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.",
+  "startStop": {
+    "files": [
+      "crates/portlight-sim/src/custom_captain.rs",
+      "crates/portlight-sim/src/lib.rs",
+      "crates/portlight-sim/src/save.rs"
+    ],
+    "from": "fuzz/fuzz_targets/fuzz_target_1.rs"
+  },
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 70,
+  "testFiles": 71,
   "testedBy": {
+    "fuzz": 0,
     "godot": 0,
     "portlight-chart": 7,
     "portlight-cli": 1,
     "portlight-godot": 16,
-    "portlight-sim": 42,
+    "portlight-sim": 43,
     "site": 0,
     "tools": 3
   },
-  "testedCodeParts": 7,
+  "testedCodeParts": 8,
   "testedInside": [
     "portlight-chart",
     "portlight-cli",
@@ -603,6 +702,11 @@
   "unreadNote": [],
   "untested": [
     {
+      "part": "fuzz",
+      "partLabel": "fuzz",
+      "testedBy": 0
+    },
+    {
       "part": "godot",
       "partLabel": "godot",
       "testedBy": 0
@@ -617,8 +721,7 @@
     "portlight-chart is tested only by the unit tests in its own files.",
     "portlight-cli is tested only by the unit tests in its own files.",
     "portlight-godot is tested only by the unit tests in its own files.",
-    "scripts holds only PowerShell and shell files, which this map does not read, so whether a test touches it cannot be seen.",
-    "tools/test_build_hf_art_dataset.py runs in no workflow."
+    "scripts holds only PowerShell and shell files, which this map does not read, so whether a test touches it cannot be seen."
   ],
   "written": 5
 }

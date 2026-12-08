@@ -20,16 +20,7 @@ import subprocess
 import sys
 import zlib
 
-try:
-    import pytest
-except ImportError:
-    # A --user install is not visible to this process on GitHub's runner.
-    _pytest_target = "/tmp/portlight-pytest"
-    subprocess.check_call(
-        [sys.executable, "-m", "pip", "install", "--target", _pytest_target, "pytest==9.1.1"]
-    )
-    sys.path.insert(0, _pytest_target)
-    import pytest
+import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC = importlib.util.spec_from_file_location(
@@ -864,14 +855,16 @@ def studio(tmp_path_factory):
 def clone_studio(studio, dest):
     shutil.copytree(studio, dest)
     csv_path = os.path.join(dest, "spec", "asset-list.csv")
-    text = open(csv_path, encoding="utf-8").read().replace(studio, dest)
+    with open(csv_path, encoding="utf-8") as fh:
+        text = fh.read().replace(studio, dest)
     write_text(csv_path, text)
     return dest
 
 
 def insert_middle(path, line):
     """Put a verdict line after the first line, not only at the end of the doc."""
-    text = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
     lines = text.splitlines(keepends=True)
     extra = line if line.endswith("\n") else line + "\n"
     lines.insert(1, extra)
@@ -881,13 +874,15 @@ def insert_middle(path, line):
 def mutate_results(copy, which, mutate):
     rel = RESULT_FILES[which]
     path = os.path.join(copy, rel)
-    old = open(path, "rb").read()
+    with open(path, "rb") as fh:
+        old = fh.read()
     body = json.loads(old)
     mutate(body)
     raw = write_json(path, body)
     if which == "quay":
         doc = os.path.join(copy, "spec", "retrieval-quay_flag_painterly.md")
-        text = open(doc, encoding="utf-8").read()
+        with open(doc, encoding="utf-8") as fh:
+            text = fh.read()
         old_sha = hashlib.sha256(old).hexdigest()
         new_sha = hashlib.sha256(raw).hexdigest()
         assert old_sha in text
@@ -1190,7 +1185,8 @@ def test_harbour_stock_marked_water_a_fails(studio, tmp_path):
     status, out = run_main(main_argv(copy))
     assert status == 1
     assert "retrieval-harbour.md has a FAIL result line: | water_a | FAIL (exit 1) |" in out
-    chart = open(os.path.join(studio, "spec", "retrieval-chart.md"), encoding="utf-8").read()
+    with open(os.path.join(studio, "spec", "retrieval-chart.md"), encoding="utf-8") as fh:
+        chart = fh.read()
     assert "| water_a..c | FAIL (exit 1) |" in chart
     assert "| chart_port_marker | FAIL (exit 1) |" in chart
     assert mod.fail_result_lines(chart, "retrieval-chart.md") == []
@@ -1320,8 +1316,9 @@ def test_clean_fixture_main_exits_0_and_check_matches(studio):
 
 
 def _cmp_committed_source():
-    text = open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8").read()
-    match = re.search(r"^([ \t]*)cmp_committed\(\) \{.*?\n\1\}", text, re.M | re.S)
+    with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
+        text = fh.read()
+    match = re.search(r"^([ \t]*)cmp_committed\(\) \{.*?\n\1\}", text, re.MULTILINE | re.DOTALL)
     assert match, "CI compare function cmp_committed() was not found"
     return match.group(0)
 
@@ -1337,6 +1334,7 @@ def _run_compare(root, name, fresh, committed_bytes, fresh_bytes):
         cwd=root,
         capture_output=True,
         text=True,
+        check=False,
     )
 
 
@@ -1351,9 +1349,10 @@ def test_ci_compare_match_prints_one_success_line(tmp_path):
 
 
 def _moved_frames_gate_source():
-    text = open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8").read()
+    with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
+        text = fh.read()
     match = re.search(
-        r'^([ \t]*)if \[ "\$moved_frames" -ne 0 \]; then\n.*?\n\1fi', text, re.M | re.S
+        r'^([ \t]*)if \[ "\$moved_frames" -ne 0 \]; then\n.*?\n\1fi', text, re.MULTILINE | re.DOTALL
     )
     assert match, "CI moved-frames gate was not found"
     return match.group(0)
@@ -1385,7 +1384,9 @@ def test_ci_compare_reports_every_mismatch_then_exits_nonzero(tmp_path):
     for name in ("a.png", "b.png", "c.png"):
         script += f'cmp_committed "{name}" "{fresh / name}"\n'
     script += _moved_frames_gate_source() + "\n"
-    proc = subprocess.run(["bash", "-c", script], cwd=root, capture_output=True, text=True)
+    proc = subprocess.run(
+        ["bash", "-c", script], cwd=root, capture_output=True, text=True, check=False
+    )
     assert proc.returncode != 0
     assert "MOVED docs/screenshots/a.png" in proc.stdout
     assert "MOVED docs/screenshots/c.png" in proc.stdout
@@ -1399,13 +1400,15 @@ def test_committed_manifest_entry_bytes_match():
     This does not pin a release version and does not rebuild the bundle.
     """
     landing = os.path.join(ROOT, "godot", "assets", "landing")
-    manifest = json.loads(open(os.path.join(landing, "MANIFEST.json"), encoding="utf-8").read())
+    with open(os.path.join(landing, "MANIFEST.json"), encoding="utf-8") as fh:
+        manifest = json.loads(fh.read())
     entries = manifest["entries"]
     assert entries
     for entry in entries:
         path = os.path.join(landing, entry["path"])
         assert os.path.isfile(path), entry["path"]
-        digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        with open(path, "rb") as fh:
+            digest = hashlib.sha256(fh.read()).hexdigest()
         assert digest == entry["sha256"], entry["id"]
 
 

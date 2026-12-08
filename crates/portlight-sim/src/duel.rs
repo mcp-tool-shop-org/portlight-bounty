@@ -125,8 +125,8 @@ pub fn resolve_duel(
     player_crew: i64,
 ) -> DuelOutcome {
     let mut player_hp = 10;
-    let mut opponent_hp = (10 + (strength - 5)).max(6);
-    let crew_bonus = (player_crew - 5).max(0);
+    let mut opponent_hp = 10i64.saturating_add(strength.saturating_sub(5)).max(6);
+    let crew_bonus = player_crew.saturating_sub(5).max(0);
     let mut rounds = Vec::new();
     let mut history = Vec::new();
     for stance in stances {
@@ -144,11 +144,16 @@ pub fn resolve_duel(
         || (player_hp > 0 && opponent_hp > 0 && (player_hp - opponent_hp) >= 3);
     let draw = player_hp <= 0 && opponent_hp <= 0;
     let (silver_delta, standing_delta) = if player_won {
-        (20 + strength * 5, 5)
+        (20i64.saturating_add(strength.saturating_mul(5)), 5)
     } else if draw {
         (0, 2)
     } else {
-        (-(15 + strength * 3), -2)
+        (
+            15i64
+                .saturating_add(strength.saturating_mul(3))
+                .saturating_neg(),
+            -2,
+        )
     };
     DuelOutcome {
         opponent_id: opponent_id.to_string(),

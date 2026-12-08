@@ -8,6 +8,10 @@ boundaries:
     globs:
       - docs/**
     role: data
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: code
   - name: godot
     globs:
       - godot/**

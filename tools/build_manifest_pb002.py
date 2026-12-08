@@ -75,7 +75,15 @@ csv "-" = not applicable by spec -> null + raw csv string kept; empty/unparseabl
 --check: recompute and compare byte-for-byte against <out-dir>/MANIFEST.json; exit 1 on difference/problems.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, json, os, re, struct, sys
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import struct
+import sys
 
 DEFAULT_STUDIO = os.environ.get("PORTLIGHT_STUDIO_ROOT", ".")
 HARB_SRC_DIRS = ["ground", "quay", "pier", "props"]
@@ -188,18 +196,27 @@ def csv_field(raw, aid, name, parser, nulls, na):
 def read_import(p):
     """parse a Godot .import [params] section into a dict of raw strings."""
     out, sec = {}, None
-    for line in open(p, encoding="utf-8"):
-        line = line.strip()
-        if line.startswith("["):
-            sec = line.strip("[]")
-        elif "=" in line and sec == "params":
-            k, v = line.split("=", 1)
-            out[k.strip()] = v.strip()
+    with open(p, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith("["):
+                sec = line.strip("[]")
+            elif "=" in line and sec == "params":
+                k, v = line.split("=", 1)
+                out[k.strip()] = v.strip()
     return out
 
 
+def read_file_text(p):
+    with open(p, encoding="utf-8") as fh:
+        return fh.read()
+
+
 def load_json(p):
-    return json.load(open(p, encoding="utf-8")) if os.path.isfile(p) else None
+    if not os.path.isfile(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def read_file_bytes(p):
@@ -572,12 +589,13 @@ def main(argv=None):
     OUT = a.out_dir if os.path.isabs(a.out_dir) else os.path.join(PLATES, a.out_dir)
     groups = set(a.groups.split(","))
     problems, nulls, na = [], [], []
-    gate = open(GATE, encoding="utf-8").read()
-    spec = open(SPEC, encoding="utf-8").read()
-    rows_all = list(csv.DictReader(open(CSV, encoding="utf-8")))
+    gate = read_file_text(GATE)
+    spec = read_file_text(SPEC)
+    with open(CSV, encoding="utf-8") as csv_fh:
+        rows_all = list(csv.DictReader(csv_fh))
 
     # R11 text must be the Rev 4 wording the import rule encodes
-    r11 = re.search(r"^\| R11 \|(.*)$", spec, re.M)
+    r11 = re.search(r"^\| R11 \|(.*)$", spec, re.MULTILINE)
     if not re.search(r"Seat: Game Designer · Rev 4", spec):
         problems.append("asset-spec.md is not Rev 4")
     if not r11 or "Mipmaps ON for `chart_water_a..c` only" not in r11.group(1) or "Fix Alpha Border ON everywhere" not in r11.group(1):
@@ -588,13 +606,13 @@ def main(argv=None):
 
     # ================= ships =================
     if "ships" in groups:
-        retr = open(RETR_SHIPS, encoding="utf-8").read()
+        retr = read_file_text(RETR_SHIPS)
         require_no_fail_results(retr, "retrieval-ships.md", problems)
         m = re.search(r"\*\*Result:\s*(\d+)\s+PASS,\s*(\d+)\s+FAIL\*\*", retr)
         n_rows = len(re.findall(r"\|\s*\*\*PASS\*\*\s*\|", retr))
         if not m or m.groups() != ("36", "0") or n_rows != 36:
             problems.append(f"retrieval-ships.md not 36 PASS/0 FAIL (summary={m.groups() if m else None}, rows={n_rows})")
-        if not re.search(r"## Addendum D .*?\*\*Result: PASS\. All 36 ids are will-use", gate, re.S):
+        if not re.search(r"## Addendum D .*?\*\*Result: PASS\. All 36 ids are will-use", gate, re.DOTALL):
             problems.append("art-gate.md Addendum D PASS not found")
         expected = [f"ship_{c}_{f}" for c in CLASSES for f in FRAMES]
         vraw = read_file_bytes(VJ_SHIPS)
@@ -666,15 +684,15 @@ def main(argv=None):
 
     # ================= harbour =================
     if "harbour" in groups:
-        rh = open(RETR_HARB, encoding="utf-8").read()
+        rh = read_file_text(RETR_HARB)
         require_no_fail_results(rh, "retrieval-harbour.md", problems)
         mh = re.search(r"\*\*ANDON v0\.1\.1:\s*(\d+)\s+PASS,\s*(\d+)\s+FAIL\.\*\*", rh)
         n_rows = len(re.findall(r"\|\s*\*\*PASS\*\* \(exit 0\)\s*\|", rh))
         if not mh or mh.groups() != ("30", "0") or n_rows != 30:
             problems.append(f"retrieval-harbour.md not 30 PASS/0 FAIL (summary={mh.groups() if mh else None}, rows={n_rows})")
-        if not re.search(r"## Addendum E .*?\*\*Result: PASS\. All 30 are will-use", gate, re.S):
+        if not re.search(r"## Addendum E .*?\*\*Result: PASS\. All 30 are will-use", gate, re.DOTALL):
             problems.append("art-gate.md Addendum E PASS not found")
-        if not re.search(r"AMENDED 05:25 ET \(Addendum E\.1\)\.\*\*.*?still \*\*Pass\*\*", gate, re.S):
+        if not re.search(r"AMENDED 05:25 ET \(Addendum E\.1\)\.\*\*.*?still \*\*Pass\*\*", gate, re.DOTALL):
             problems.append("art-gate.md Addendum E.1 Pass not found")
         hraw = read_file_bytes(VJ_HARB)
         hj = parse_json_object(hraw, "harbour_andon_results.json", problems)
@@ -744,14 +762,14 @@ def main(argv=None):
 
     # ================= chart =================
     if "chart" in groups:
-        rc = open(RETR_CHART, encoding="utf-8").read()
+        rc = read_file_text(RETR_CHART)
         require_no_fail_results(rc, "retrieval-chart.md", problems)
         mc = re.search(r"\*\*Chart profile \(SIMULATED\):\s*(\d+)\s+PASS,\s*(\d+)\s+FAIL\.\*\*", rc)
         if not mc or mc.groups() != ("4", "0"):
             problems.append(f"retrieval-chart.md not 4 PASS/0 FAIL (got {mc.groups() if mc else None})")
         if not re.search(r"✅ Builder may land\s*$", rc):
             problems.append("retrieval-chart.md does not end with '✅ Builder may land'")
-        gate_f = re.search(r"## Addendum F \(([^)]*)\).*?\*\*Chart set: PASS\. All 4 are will-use\*\*", gate, re.S)
+        gate_f = re.search(r"## Addendum F \(([^)]*)\).*?\*\*Chart set: PASS\. All 4 are will-use\*\*", gate, re.DOTALL)
         if not gate_f:
             problems.append("art-gate.md Addendum F chart PASS not found")
         craw = read_file_bytes(VJ_CHART)
@@ -791,7 +809,7 @@ def main(argv=None):
             if not rj: problems.append(f"{aid}: .render.json missing")
             gi = rj.get("godot_import", "")
             if gi:
-                s_on, s_off = re.search(r"mipmaps on", gi, re.I), re.search(r"mipmaps off", gi, re.I)
+                s_on, s_off = re.search(r"mipmaps on", gi, re.IGNORECASE), re.search(r"mipmaps off", gi, re.IGNORECASE)
                 cross_check_sidecar_mip(aid, True if s_on and not s_off else (False if s_off else None), ".render.json godot_import", problems)
             if (rj.get("post") or {}).get("resize") != "none":
                 problems.append(f"{aid}: render.json post.resize is not 'none'")
@@ -857,7 +875,7 @@ def main(argv=None):
             qr = qrows.get(q)
             if not qr or qr.get("pass") is not True or qr.get("exit") != 0:
                 problems.append(f"{q}: Verifier quay_flag row missing or not pass/exit 0")
-        rq = open(RETR_QUAY_FLAG, encoding="utf-8").read() if os.path.isfile(RETR_QUAY_FLAG) else ""
+        rq = read_file_text(RETR_QUAY_FLAG) if os.path.isfile(RETR_QUAY_FLAG) else ""
         require_no_fail_results(rq, "retrieval-quay_flag_painterly.md", problems)
         if qraw is not None and sha256_bytes(qraw) not in rq:
             problems.append("retrieval-quay_flag_painterly.md does not contain the sha256 of quay_flag_painterly_results.json")
@@ -929,7 +947,7 @@ def main(argv=None):
 
     # ================= harbour_props (Y.1.a deck/quay props) =================
     if "harbour_props" in groups:
-        if not re.search(r"## Addendum Y\.1\.a\b.*?PASS amend", gate, re.S):
+        if not re.search(r"## Addendum Y\.1\.a\b.*?PASS amend", gate, re.DOTALL):
             problems.append("art-gate.md Addendum Y.1.a PASS amend not found")
         hpraw = read_file_bytes(VJ_HARBOUR_PROPS)
         hpj = parse_json_object(hpraw, "harbour_props_results.json", problems)
@@ -942,7 +960,7 @@ def main(argv=None):
             hr = hprows.get(hid)
             if not hr or hr.get("pass") is not True or hr.get("exit") != 0:
                 problems.append(f"{hid}: Verifier harbour_props row missing or not pass/exit 0")
-        rhp = open(RETR_HARBOUR_PROPS, encoding="utf-8").read() if os.path.isfile(RETR_HARBOUR_PROPS) else ""
+        rhp = read_file_text(RETR_HARBOUR_PROPS) if os.path.isfile(RETR_HARBOUR_PROPS) else ""
         require_no_fail_results(rhp, "retrieval-harbour_props.md", problems)
         if hpraw is not None and sha256_bytes(hpraw) not in rhp:
             problems.append("retrieval-harbour_props.md does not contain the sha256 of harbour_props_results.json")
@@ -1065,7 +1083,7 @@ def main(argv=None):
     print("import settings:", json.dumps(imp_summary))
     out = os.path.join(OUT, "MANIFEST.json")
     if a.check:
-        cur = open(out, encoding="utf-8").read() if os.path.isfile(out) else ""
+        cur = read_file_text(out) if os.path.isfile(out) else ""
         same = cur == text
         print(f"check [{os.path.relpath(OUT, PLATES)}]: MANIFEST.json {'MATCHES' if same else 'DIFFERS FROM'} regenerated output; "
               f"entries={len(entries)} {counts}, problems={len(problems)}")

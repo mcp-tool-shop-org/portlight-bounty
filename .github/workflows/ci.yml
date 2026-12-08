@@ -60,10 +60,17 @@ jobs:
         # The same suite with the overlay compiled out. The Rust-tuned pins are
         # dropped in this build, so every golden matches the Python snapshot.
         run: cargo test --locked --workspace --exclude portlight-godot --features python-base
-      - name: Manifest gate fixtures
-        run: python3 -m pip install --target /tmp/portlight-pytest 'pytest==9.1.1' && PYTHONPATH=/tmp/portlight-pytest python3 tools/test_build_manifest_gates.py
-      - name: Parity allowlist
-        run: python3 tools/parity/test_check.py
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Sync frozen Python dependencies
+        run: uv sync --frozen --dev
+      - name: Lint Python tools (ruff)
+        run: uv run --frozen ruff check tools
+      - name: Manifest gate, dataset, and parity allowlist tests
+        run: uv run --frozen pytest -W error tools/test_build_manifest_gates.py tools/test_build_hf_art_dataset.py tools/parity/test_check.py
 
   # Type balance sweep: 9 types x 3 strategies x 30 seeds to day 60.
   # Reported, not gating: the job fails only on a crash, a non-deterministic
@@ -110,7 +117,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@01e2821fc38dbca62c2557c927b33938a2e005fd # 1.98.1
         with:
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@861a07ce7084f55488e375df125cdc99bba60eb7
+      - uses: taiki-e/install-action@861a07ce7084f55488e375df125cdc99bba60eb7 # v2.87.23
         with:
           tool: cargo-llvm-cov
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
