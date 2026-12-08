@@ -36,7 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import check  # noqa: E402
+import check
 
 CHECK_ORDER = ("oracle", "oracle_wide", "gamesession") + check.ROUNDTRIP_CHECKS
 OVERLAY = os.path.join(check.ROOT, "crates", "portlight-sim", "data", "tuned_overlay.json")
@@ -127,7 +127,7 @@ def levers_for(script: str, overlay_rows: list[dict]) -> str:
     # The captain of the script's last game. A script can start a second game as
     # another captain (encounter_negotiate.txt does), and the snapshot it ends
     # on, and its saves, are that captain's.
-    starts = re.findall(r"^new (\w+) ", text, re.M)
+    starts = re.findall(r"^new (\w+) ", text, re.MULTILINE)
     captain = starts[-1] if starts else None
     parts = []
     bias: dict[str, int] = {}
@@ -154,7 +154,7 @@ def levers_for(script: str, overlay_rows: list[dict]) -> str:
 
 def render(entries: list[dict]) -> str:
     """The file text: one line per pin, so a diff reads one path at a time."""
-    dump = lambda value: json.dumps(value, ensure_ascii=False)  # noqa: E731
+    dump = lambda value: json.dumps(value, ensure_ascii=False)
     out = ["{", f'  "note": {dump(FILE_NOTE)},', '  "entries": [']
     blocks = []
     for entry in entries:
@@ -199,7 +199,7 @@ def main() -> int:
             errors, left, right = results[name][kind]
             known = check.listed(untagged, name, kind)
             patterns = [spec["path"] for entry in known for spec in entry["paths"]]
-            allowed, unexpected, missing = check.partition(errors, patterns)
+            _allowed, unexpected, missing = check.partition(errors, patterns)
             if known and missing:
                 problems.append(f"{name} [{kind}] an original pin stopped differing: {missing}")
             for entry in known:

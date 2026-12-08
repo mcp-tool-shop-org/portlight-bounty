@@ -160,8 +160,10 @@ pub fn create_opponent_combatant(
     active_style: Option<&str>,
 ) -> CombatantState {
     let catalog = content::content();
-    let hp = (BASE_OPPONENT_HP + (strength - 5) * 2).max(6);
-    let stamina = (6 + strength / 2).max(3);
+    let hp = BASE_OPPONENT_HP
+        .saturating_add(strength.saturating_sub(5).saturating_mul(2))
+        .max(6);
+    let stamina = 6i64.saturating_add(strength / 2).max(3);
     let mut resolved = firearm_id.filter(|id| catalog.ranged_weapon(id).is_some());
     let mut ammo = ammo;
     if ammo > 0 && resolved.is_none() {

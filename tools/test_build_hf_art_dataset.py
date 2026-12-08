@@ -6,19 +6,9 @@ import hashlib
 import importlib.util
 import json
 import os
-import subprocess
-import sys
 from pathlib import Path
 
-try:
-    import pytest
-except ImportError:
-    _pytest_target = "/tmp/portlight-pytest"
-    subprocess.check_call(
-        [sys.executable, "-m", "pip", "install", "--target", _pytest_target, "pytest==9.1.1"]
-    )
-    sys.path.insert(0, _pytest_target)
-    import pytest
+import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)

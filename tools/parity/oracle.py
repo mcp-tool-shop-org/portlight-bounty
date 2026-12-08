@@ -25,46 +25,8 @@ import random
 import shlex
 import sys
 
-from portlight.content.goods import GOODS
-from portlight.content.ships import SHIPS
-from portlight.content.world import new_game
-from portlight.engine.captain_identity import CAPTAIN_TEMPLATES, CaptainType
-from portlight.engine.custom_captain import (
-    CustomCaptainSpec,
-    build_custom_template,
-    validate_spec,
-)
-from portlight.engine.economy import (
-    execute_buy,
-    execute_sell,
-    recalculate_prices,
-    tick_markets,
-    work_docks,
-)
-from portlight.engine.reputation import (
-    record_inspection_outcome,
-    record_port_arrival,
-    record_trade_outcome,
-    tick_reputation,
-)
-from portlight.engine.ship_stats import compute_daily_wages
 from portlight.content.campaign import MILESTONE_BY_ID, MILESTONE_SPECS
-from portlight.engine.campaign import (
-    CampaignState,
-    SessionSnapshot,
-    compute_victory_progress,
-    evaluate_milestones,
-    evaluate_victory_closure,
-)
-from portlight.engine.contracts import (
-    ContractBoard,
-    abandon_contract,
-    accept_offer,
-    check_delivery,
-    generate_offers,
-    resolve_completed,
-    tick_contracts,
-)
+from portlight.content.goods import GOODS
 from portlight.content.infrastructure import (
     BrokerTier,
     CreditTier,
@@ -76,7 +38,38 @@ from portlight.content.infrastructure import (
     get_policy_spec,
     get_tier_spec,
 )
-from portlight.engine.models import PortFeature, VoyageStatus
+from portlight.content.ships import SHIPS
+from portlight.content.world import new_game
+from portlight.engine.campaign import (
+    CampaignState,
+    SessionSnapshot,
+    compute_victory_progress,
+    evaluate_milestones,
+    evaluate_victory_closure,
+)
+from portlight.engine.captain_identity import CAPTAIN_TEMPLATES, CaptainType
+from portlight.engine.contracts import (
+    ContractBoard,
+    abandon_contract,
+    accept_offer,
+    check_delivery,
+    generate_offers,
+    resolve_completed,
+    tick_contracts,
+)
+from portlight.engine.custom_captain import (
+    CustomCaptainSpec,
+    build_custom_template,
+    validate_spec,
+)
+from portlight.engine.duel import resolve_duel
+from portlight.engine.economy import (
+    execute_buy,
+    execute_sell,
+    recalculate_prices,
+    tick_markets,
+    work_docks,
+)
 from portlight.engine.infrastructure import (
     InfrastructureState,
     deposit_cargo,
@@ -94,11 +87,17 @@ from portlight.engine.infrastructure import (
     tick_infrastructure,
     withdraw_cargo,
 )
-from portlight.engine.duel import resolve_duel
-from portlight.engine.reputation import get_service_modifier
+from portlight.engine.models import PortFeature, VoyageStatus
+from portlight.engine.reputation import (
+    get_service_modifier,
+    record_inspection_outcome,
+    record_port_arrival,
+    record_trade_outcome,
+    tick_reputation,
+)
+from portlight.engine.ship_stats import compute_daily_wages
 from portlight.engine.voyage import advance_day, arrive, depart
 from portlight.receipts.models import ReceiptLedger, TradeReceipt
-
 
 REGIONS = [
     "Mediterranean",
@@ -668,7 +667,10 @@ def dispatch(state, tokens: list[str], entry: dict) -> None:
     elif cmd == "advance":
         do_advance(state, entry)
     elif cmd == "arrival_narrative":
-        from portlight.engine.port_arrival_engine import format_arrival_text, generate_arrival
+        from portlight.engine.port_arrival_engine import (
+            format_arrival_text,
+            generate_arrival,
+        )
 
         world = state["world"]
         notes = format_arrival_text(
@@ -1379,9 +1381,13 @@ def do_capture(state, crew_to_prize, entry) -> None:
         )
         clear_encounter(state)
         return
-    from portlight.engine.encounter import can_capture_prize, capture_prize, prize_template_id
-    from portlight.engine.models import max_fleet_size
     from portlight.content.ships import SHIPS
+    from portlight.engine.encounter import (
+        can_capture_prize,
+        capture_prize,
+        prize_template_id,
+    )
+    from portlight.engine.models import max_fleet_size
     trust = world.captain.standing.commercial_trust
     ok, reason = can_capture_prize(world.captain, enc, max_fleet_size(trust))
     if not ok:
@@ -1544,7 +1550,10 @@ def ensure_combatants(state) -> None:
 
 def finish_personal_fight(state, result, player_won: bool, draw: bool) -> None:
     from portlight.engine.injuries import create_injury
-    from portlight.engine.skill_engine import get_degrade_threshold_bonus, get_skill_level
+    from portlight.engine.skill_engine import (
+        get_degrade_threshold_bonus,
+        get_skill_level,
+    )
     from portlight.engine.weapon_quality import tick_weapon_degradation
     world = state["world"]
     gear = world.captain.combat_gear
@@ -1901,7 +1910,10 @@ def do_gear(state, gear_id: str) -> None:
 
 def do_maintain(state, weapon_id: str) -> None:
     """CLI `maintain`: blacksmith discount, then reset usage."""
-    from portlight.engine.skill_engine import apply_maintenance_discount, get_skill_level
+    from portlight.engine.skill_engine import (
+        apply_maintenance_discount,
+        get_skill_level,
+    )
     from portlight.engine.weapon_quality import get_maintenance_cost
     world = state["world"]
     if current_port(world) is None:
@@ -2176,7 +2188,10 @@ def do_recruit(state, companion_id: str) -> None:
 def do_hire(state, count: int, role: str) -> None:
     """GameSession.hire_crew, without the save side effect."""
     from portlight.content.crew_roles import ROLE_SPECS, get_role_count, set_role_count
-    from portlight.content.officer_names import generate_officer_name, generate_officer_trait
+    from portlight.content.officer_names import (
+        generate_officer_name,
+        generate_officer_trait,
+    )
     from portlight.content.upgrades import UPGRADES
     from portlight.engine.models import CrewRole, Officer
     from portlight.engine.ship_stats import resolve_crew_max

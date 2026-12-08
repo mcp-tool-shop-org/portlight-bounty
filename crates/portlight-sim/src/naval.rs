@@ -43,9 +43,16 @@ pub struct NavalRound {
 /// sets speed in every band.
 pub fn generate_enemy_ship(captain_name: &str, strength: i64, rng: &mut PyRandom) -> EnemyShip {
     let (hull, cannons, maneuver, speed, crew, crew_max) = if strength <= 3 {
-        let hull = 40 + strength * 8;
-        let crew = 4 + strength;
-        (hull, 0, 0.85, 7.0 + rng.random(), crew, crew + 3)
+        let hull = 40i64.saturating_add(strength.saturating_mul(8));
+        let crew = 4i64.saturating_add(strength);
+        (
+            hull,
+            0,
+            0.85,
+            7.0 + rng.random(),
+            crew,
+            crew.saturating_add(3),
+        )
     } else if strength <= 6 {
         let hull = 60 + strength * 10;
         let cannons = 2 + (strength - 3) * 2;
@@ -73,16 +80,17 @@ pub fn generate_enemy_ship(captain_name: &str, strength: i64, rng: &mut PyRandom
             crew + 8,
         )
     } else {
-        let hull = 130 + strength * 8;
-        let cannons = 12 + (strength - 8) * 4;
-        let crew = 30 + (strength - 8) * 8;
+        let above = strength.saturating_sub(8);
+        let hull = 130i64.saturating_add(strength.saturating_mul(8));
+        let cannons = 12i64.saturating_add(above.saturating_mul(4));
+        let crew = 30i64.saturating_add(above.saturating_mul(8));
         (
             hull,
             cannons,
             0.25,
             4.0 + rng.random() * 0.5,
             crew,
-            crew + 10,
+            crew.saturating_add(10),
         )
     };
     EnemyShip {

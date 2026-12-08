@@ -12,7 +12,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import check  # noqa: E402
+import check
 
 
 def broker_paths() -> list[str]:
@@ -687,21 +687,23 @@ class WriteGoldenTest(unittest.TestCase):
         import tempfile
 
         capture = os.path.join(check.GOLDEN, "capture_prize.json")
-        with tempfile.TemporaryDirectory(prefix="pl-golden-save-") as save_root:
-            with tempfile.TemporaryDirectory(prefix="pl-golden-out-") as dest:
-                self.assertEqual(os.listdir(dest), [])
-                for name in check.scripts():
-                    script = os.path.join(check.SCRIPTS, name)
-                    oracle = check.run_oracle(script, save_root)
-                    path = os.path.join(check.GOLDEN, name.replace(".txt", ".json"))
-                    with open(path, "rb") as fh:
-                        committed = fh.read()
-                    rendered = check.golden_text(oracle, committed.decode("utf-8")).encode("utf-8")
-                    out = os.path.join(dest, os.path.basename(path))
-                    with open(out, "wb") as fh:
-                        fh.write(rendered)
-                    with open(out, "rb") as fh:
-                        self.assertEqual(fh.read(), committed, name)
+        with (
+            tempfile.TemporaryDirectory(prefix="pl-golden-save-") as save_root,
+            tempfile.TemporaryDirectory(prefix="pl-golden-out-") as dest,
+        ):
+            self.assertEqual(os.listdir(dest), [])
+            for name in check.scripts():
+                script = os.path.join(check.SCRIPTS, name)
+                oracle = check.run_oracle(script, save_root)
+                path = os.path.join(check.GOLDEN, name.replace(".txt", ".json"))
+                with open(path, "rb") as fh:
+                    committed = fh.read()
+                rendered = check.golden_text(oracle, committed.decode("utf-8")).encode("utf-8")
+                out = os.path.join(dest, os.path.basename(path))
+                with open(out, "wb") as fh:
+                    fh.write(rendered)
+                with open(out, "rb") as fh:
+                    self.assertEqual(fh.read(), committed, name)
         with open(capture, "rb") as fh:
             text = fh.read().decode("utf-8")
         self.assertIn('"_source": "python-oracle"', text)

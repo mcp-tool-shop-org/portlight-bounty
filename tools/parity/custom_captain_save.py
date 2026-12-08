@@ -27,6 +27,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from portlight.app.session import GameSession
 from portlight.content.goods import GOODS
 from portlight.content.world import new_game
 from portlight.engine.captain_identity import CAPTAIN_TEMPLATES, CaptainType
@@ -36,8 +37,6 @@ from portlight.engine.custom_captain import (
     validate_spec,
 )
 from portlight.engine.economy import recalculate_prices
-from portlight.app.session import GameSession
-
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "parity" / "saves" / "custom_captain_v12.json"

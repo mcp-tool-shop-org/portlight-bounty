@@ -16,9 +16,9 @@ import sys
 from enum import Enum
 
 from portlight.content.armor import ARMOR
-from portlight.content.cross_port_networks import ALL_CROSS_PORT_RELATIONSHIPS
 from portlight.content.contracts import TEMPLATES
-from portlight.content.factions import FACTIONS, FACTION_RELATIONSHIPS, PIRATE_CAPTAINS
+from portlight.content.cross_port_networks import ALL_CROSS_PORT_RELATIONSHIPS
+from portlight.content.factions import FACTION_RELATIONSHIPS, FACTIONS, PIRATE_CAPTAINS
 from portlight.content.fighting_styles import FIGHTING_STYLES
 from portlight.content.goods import GOODS
 from portlight.content.infrastructure import (
@@ -87,7 +87,7 @@ def _networks():
 
 
 def skills_payload() -> dict:
-    from portlight.content.skills import BLACKSMITH_EFFECTS, SKILLS, SKILL_TRAINERS
+    from portlight.content.skills import BLACKSMITH_EFFECTS, SKILL_TRAINERS, SKILLS
 
     return {
         "skills": [

@@ -15,12 +15,11 @@ import json
 import sys
 from pathlib import Path
 
+from oracle import history_from_world, snapshot
 from portlight.content.goods import GOODS
 from portlight.engine.captain_identity import CAPTAIN_TEMPLATES, CaptainType
 from portlight.engine.economy import recalculate_prices
 from portlight.engine.save import load_game
-
-from oracle import history_from_world, snapshot
 
 
 def pricing_for(captain_type: str):

@@ -14,22 +14,27 @@
 
 ## Reporting a vulnerability
 
-Open a private vulnerability report on this GitHub repository
-(Security, then Report a vulnerability). Do not put the details in a
-public issue.
+Open a private vulnerability report using GitHub Security Advisories:
+[Report a vulnerability](https://github.com/mcp-tool-shop-org/portlight-bounty/security/advisories/new)
+
+Do not report security vulnerabilities in a public GitHub issue or pull request.
 
 There is no separate mailbox for reports. Do not send a home address,
 a personal mailbox, or a token path.
 
-Include what you ran, the version or commit, and what you expected.
-A save file helps when the bug is in a loaded game. Strip anything
-that identifies you if you do not want it in the fix.
+Include what you ran, the version or commit, reproduction steps, and
+what you expected. A save file helps when the bug is in a loaded game.
+Strip anything that identifies you if you do not want it in the fix.
 
-### Response
+### Coordinated disclosure & response targets
 
-There is no paid desk and no emergency line. We read private reports
-and aim to acknowledge one within 7 days. A valid fix ships in a
-later release. We do not promise a clock inside that.
+We follow coordinated vulnerability disclosure with the following target timelines:
+
+- **Acknowledgement:** within **48 hours** of private report submission.
+- **Triage & severity assessment:** within **7 days**.
+- **Remediation & release target:** within **30 days** for confirmed vulnerabilities (up to **90 days** if a fix requires deeper structural changes).
+
+Once a fix ships on `main` and in a supported release, we credit reporters who wish to be credited (using a GitHub handle only) in the advisory.
 
 ## What this program touches
 
@@ -48,14 +53,15 @@ port is opened.
 Data it writes: a version-12 or version-13 save, in a folder you choose
 from the chart, or in the directory you pass to `portlight script --save-dir`
 and `portlight load`. The chart's default folder is `saves/` under
-the working directory.
+the working directory (or Godot's user data directory, overrideable via
+`PORTLIGHT_SAVE_ROOT`).
 
 Data it reads: the embedded content catalog, your save, and the script
 file you name. It does not read credentials, a mailbox, or a home
 directory on purpose.
 
 The Python oracle in CI checks the public Portlight repository out at
-a pinned commit. That job is CI, not the game.
+a pinned commit (`https://github.com/mcp-tool-shop-org/portlight`). That job is CI, not the game.
 
 ## Out of scope
 

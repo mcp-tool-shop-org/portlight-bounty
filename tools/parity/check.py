@@ -787,7 +787,7 @@ def main() -> int:
     }
     if args.require_oracle:
         try:
-            import portlight  # noqa: F401
+            import portlight
         except ImportError as exc:
             raise SystemExit(f"Python game not importable (--require-oracle): {exc}") from exc
     for name in scripts():

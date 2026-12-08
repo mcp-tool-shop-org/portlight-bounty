@@ -26,7 +26,6 @@ from portlight.engine.captain_identity import CAPTAIN_ORDER, CAPTAIN_TEMPLATES
 from portlight.engine.custom_captain import REGION_STARTING_SILVER
 from portlight.engine.models import ReputationState
 
-
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "parity", "golden", "roster_options.json")
 

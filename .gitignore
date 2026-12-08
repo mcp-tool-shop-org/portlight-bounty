@@ -11,8 +11,13 @@ site/.astro/
 site/dist/
 site/node_modules/
 .polyglot-cache.json
+/.venv/
 __pycache__/
 *.pyc
+/fuzz/Cargo.lock
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
 godot/.godot/*
 !godot/.godot/extension_list.cfg
 godot/**/*.uid

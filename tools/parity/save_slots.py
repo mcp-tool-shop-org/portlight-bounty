@@ -22,7 +22,6 @@ from pathlib import Path
 
 from portlight.app.session import list_save_slots
 
-
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "parity" / "fixtures" / "save_slots"
 GOLDEN = ROOT / "parity" / "golden" / "save_slots.json"

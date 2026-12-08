@@ -48,6 +48,22 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "godot",
       "qualifyingSourceCommits": 3,
       "rebaseline": null
@@ -129,6 +145,7 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
+          "fuzz",
           "portlight-chart",
           "portlight-cli",
           "portlight-godot"
@@ -214,14 +231,19 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 58,
-        "lines": 1346,
+        "commits": 59,
+        "lines": 1348,
         "path": ".github/workflows/ci.yml"
       },
       {
         "commits": 2,
         "lines": 61,
         "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
       },
       {
         "commits": 7,
@@ -239,8 +261,8 @@
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 8,
-        "lines": 488,
+        "commits": 9,
+        "lines": 499,
         "path": "Cargo.lock"
       },
       {
@@ -309,8 +331,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 16,
-        "lines": 499,
+        "commits": 17,
+        "lines": 523,
         "path": "atlas/README.md"
       },
       {
@@ -319,18 +341,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 16,
-        "lines": 2080,
+        "commits": 17,
+        "lines": 2142,
         "path": "atlas/page.json"
       },
       {
-        "commits": 16,
-        "lines": 14686,
+        "commits": 17,
+        "lines": 15150,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 16,
-        "lines": 37555,
+        "commits": 17,
+        "lines": 38570,
         "path": "atlas/structure.json"
       },
       {
@@ -4714,13 +4736,13 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 1,
-        "lines": 5669,
+        "commits": 2,
+        "lines": 7528,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 2,
+        "lines": 26,
         "path": "site/package.json"
       },
       {
@@ -4879,9 +4901,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-06T06:51:00.015Z",
+  "generatedAt": "2026-12-08T10:41:35.366Z",
   "generatedFrom": {
-    "commit": "2e1d9c5f000456e180391d956d2f520b2109b6f4"
+    "commit": "4c2867024b28b854e6f38bc658cabddae8ec4c87"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -4895,41 +4917,27 @@
     {
       "a": "Cargo.lock",
       "b": "SCORECARD.md",
-      "either": 6,
+      "either": 7,
       "shared": 4,
-      "strength": 0.666667
+      "strength": 0.571429
     },
     {
       "a": "Cargo.lock",
-      "b": "SECURITY.md",
+      "b": "SHIP_GATE.md",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "Cargo.lock",
+      "b": "site/src/content/docs/handbook/index.md",
       "either": 8,
       "shared": 4,
       "strength": 0.5
     },
     {
       "a": "Cargo.lock",
-      "b": "SHIP_GATE.md",
-      "either": 6,
-      "shared": 4,
-      "strength": 0.666667
-    },
-    {
-      "a": "Cargo.lock",
-      "b": "site/src/content/docs/handbook/index.md",
-      "either": 7,
-      "shared": 4,
-      "strength": 0.571429
-    },
-    {
-      "a": "Cargo.lock",
       "b": "site/src/content/docs/handbook/reference.md",
-      "either": 7,
-      "shared": 4,
-      "strength": 0.571429
-    },
-    {
-      "a": "Cargo.lock",
-      "b": "site/src/site-config.ts",
       "either": 8,
       "shared": 4,
       "strength": 0.5
@@ -5042,43 +5050,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
@@ -5519,16 +5527,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-01T22:31:08-05:00",
-    "inScopeFiles": 916,
+    "headDate": "2026-12-07T11:40:05-05:00",
+    "inScopeFiles": 923,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 134,
+    "qualifyingCommits": 136,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-05T03:31:08.000Z",
+    "since": "2026-06-10T16:40:05.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
