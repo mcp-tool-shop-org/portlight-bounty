@@ -1598,9 +1598,9 @@ fn ship_from(value: &Value) -> Option<Ship> {
         0.5
     };
     let hull_max = req_i64(map, "hull_max")?.clamp(1, 100_000);
-    let hull = req_i64(map, "hull")?.clamp(0, hull_max);
+    let hull = req_i64(map, "hull")?;
     let crew_max = req_i64(map, "crew_max")?.clamp(1, 100_000);
-    let crew = req_i64(map, "crew")?.clamp(0, crew_max);
+    let crew = req_i64(map, "crew")?;
     let speed = req_f64(map, "speed")?;
     let speed = if speed.is_finite() {
         speed.clamp(0.5, 100.0)
@@ -1610,21 +1610,17 @@ fn ship_from(value: &Value) -> Option<Ship> {
     let (sailors, gunners, navigators, surgeons, marines, quartermasters) = match map.get("roster")
     {
         Some(Value::Object(roster)) => (
-            opt_i64(roster, "sailors").unwrap_or(0).clamp(0, crew_max),
-            opt_i64(roster, "gunners").unwrap_or(0).clamp(0, crew_max),
-            opt_i64(roster, "navigators")
-                .unwrap_or(0)
-                .clamp(0, crew_max),
-            opt_i64(roster, "surgeons").unwrap_or(0).clamp(0, crew_max),
-            opt_i64(roster, "marines").unwrap_or(0).clamp(0, crew_max),
-            opt_i64(roster, "quartermasters")
-                .unwrap_or(0)
-                .clamp(0, crew_max),
+            opt_i64(roster, "sailors").unwrap_or(0),
+            opt_i64(roster, "gunners").unwrap_or(0),
+            opt_i64(roster, "navigators").unwrap_or(0),
+            opt_i64(roster, "surgeons").unwrap_or(0),
+            opt_i64(roster, "marines").unwrap_or(0),
+            opt_i64(roster, "quartermasters").unwrap_or(0),
         ),
         Some(_) => return None,
         None => (crew, 0, 0, 0, 0, 0),
     };
-    Some(Ship {
+    let mut ship = Ship {
         template_id,
         name: req_str(map, "name")?,
         hull,
@@ -1645,7 +1641,23 @@ fn ship_from(value: &Value) -> Option<Ship> {
         quartermasters,
         officers: officers_from(map.get("officers"))?,
         upgrades: installed_upgrades_from(map.get("upgrades"))?,
-    })
+    };
+    // Saves keep the base maxima separate from installed bonuses. Resolve the
+    // limits only after decoding upgrades, without baking them into the bases.
+    let crew_limit = crate::ship::resolve_crew_max(&ship);
+    ship.hull = ship.hull.clamp(0, crate::ship::resolve_hull_max(&ship));
+    for count in [
+        &mut ship.crew,
+        &mut ship.sailors,
+        &mut ship.gunners,
+        &mut ship.navigators,
+        &mut ship.surgeons,
+        &mut ship.marines,
+        &mut ship.quartermasters,
+    ] {
+        *count = (*count).clamp(0, crew_limit);
+    }
+    Some(ship)
 }
 
 fn installed_upgrade_value(upgrade: &InstalledUpgrade) -> Value {
@@ -3652,6 +3664,26 @@ mod tests {
     use std::path::PathBuf;
 
     use super::*;
+
+    #[test]
+    fn ship_save_clamps_legacy_and_upgraded_values() {
+        let mut raw = serde_json::json!({
+            "template_id": "sloop", "name": "Test", "hull": 999, "hull_max": 60,
+            "crew": 999, "crew_max": 8, "cargo_capacity": 20, "speed": 5.0
+        });
+        let base = ship_from(&raw).unwrap();
+        assert_eq!((base.hull, base.crew, base.sailors), (60, 8, 8));
+        raw["upgrades"] = serde_json::json!(["iron_strapping", "hammock_deck", "unknown"]);
+        let upgraded = ship_from(&raw).unwrap();
+        assert_eq!(
+            (upgraded.hull, upgraded.crew, upgraded.sailors),
+            (75, 13, 13)
+        );
+        raw["roster"] = serde_json::json!({"sailors": -5, "gunners": 999});
+        raw["hull"] = Value::from(-1);
+        let damaged = ship_from(&raw).unwrap();
+        assert_eq!((damaged.hull, damaged.sailors, damaged.gunners), (0, 0, 13));
+    }
 
     fn migrate(text: &str) -> Value {
         let mut data: Value = serde_json::from_str(text).unwrap();

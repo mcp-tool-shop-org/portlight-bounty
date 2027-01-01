@@ -1,22 +1,14 @@
 # portlight-bounty: how it works
 
-Mapped at 2026-12-08 from commit 4c28670 by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 9a3d91a by Atlas 1.28.0.
 
 ## What this is
 
 13 parts, mostly Rust (88 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).
 
-## What changed since 2026-12-06 (2e1d9c5)
+## What changed since 2026-12-08 (4c28670)
 
-- fuzz now imports portlight-sim.
-- CI now also runs tools/test_build_hf_art_dataset.py.
-- CI now also checks tools/.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. It runs no file this map can see.
-- And 1 more change to a door.
-- crates/portlight-sim/ is now also read by fuzz/Cargo.toml.
-- fuzz/fuzz_targets/fuzz_target_1.rs is now read by fuzz/Cargo.toml.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 7 files added and 24 changed content, across 5 parts.
+Nothing structural changed since 2026-12-08; 3 files changed content.
 
 ## What comes in
 
@@ -70,14 +62,14 @@ scripts holds only PowerShell and shell files, which this map does not read, so 
 - **crates/portlight-sim/src/model.rs** and **crates/portlight-sim/src/snapshot.rs** changed together in 5 of 7 commits, inside the portlight-sim part.
 - **crates/portlight-sim/src/lib.rs** and **crates/portlight-sim/src/model.rs** changed together in 6 of 9 commits, inside the portlight-sim part.
 - **crates/portlight-sim/src/lib.rs** and **crates/portlight-sim/src/snapshot.rs** changed together in 6 of 9 commits, inside the portlight-sim part.
+- **crates/portlight-sim/tests/tuned_overlay.rs** and **tools/parity/pin_tuned.py** changed together in 4 of 6 commits, though neither part imports the other.
 - **crates/portlight-godot/src/game.rs** and **crates/portlight-godot/src/logic.rs** changed together in 36 of 60 commits, inside the portlight-godot part.
-- **crates/portlight-sim/src/save.rs** and **crates/portlight-sim/tests/save_parity.rs** changed together in 8 of 15 commits, inside the portlight-sim part.
 
 1 file changed together with its own test, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 15 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

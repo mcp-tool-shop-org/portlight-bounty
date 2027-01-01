@@ -4649,6 +4649,38 @@ mod tests {
     }
 
     #[test]
+    fn upgraded_ship_save_round_trip() {
+        let dir = std::env::temp_dir().join(format!("pl-upgraded-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let mut session = Session::new("Ada", "merchant", 1, Some("porto_novo")).unwrap();
+        session.world.captain.silver = 5000;
+        let vessel = session.world.captain.ship.as_mut().unwrap();
+        vessel.upgrade_slots = 2;
+        let (base_crew, base_hull) = (vessel.crew_max, vessel.hull_max);
+        session.install_upgrade("hammock_deck").unwrap();
+        session.install_upgrade("iron_strapping").unwrap();
+        session
+            .hire_crew(
+                base_crew + 5 - session.world.captain.ship.as_ref().unwrap().crew,
+                "sailor",
+            )
+            .unwrap();
+        let vessel = session.world.captain.ship.as_mut().unwrap();
+        vessel.hull = base_hull + 12;
+        let expected = (vessel.crew, vessel.sailors, vessel.hull);
+        assert_eq!(vessel.crew, base_crew + 5);
+        for _ in 0..2 {
+            session.save(&dir, "upgraded").unwrap();
+            session = Session::load(&dir, "upgraded").unwrap().unwrap();
+            assert!(!session.loaded_from_backup());
+            let loaded = session.world.captain.ship.as_ref().unwrap();
+            assert_eq!((loaded.crew, loaded.sailors, loaded.hull), expected);
+            assert_eq!((loaded.crew_max, loaded.hull_max), (base_crew, base_hull));
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
     fn save_clamps_negative_silver() {
         let mut session = Session::new("Ada", "merchant", 1, None).unwrap();
         session.world.captain.silver = -3;
