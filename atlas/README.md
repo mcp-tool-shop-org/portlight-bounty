@@ -1,14 +1,14 @@
 # portlight-bounty: how it works
 
-Mapped at 2027-01-01 from commit 9a3d91a by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 813798d by Atlas 1.28.0.
 
 ## What this is
 
 13 parts, mostly Rust (88 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).
 
-## What changed since 2026-12-08 (4c28670)
+## What changed since 2027-01-01 (9a3d91a)
 
-Nothing structural changed since 2026-12-08; 3 files changed content.
+Nothing structural changed since 2027-01-01; 2 files changed content.
 
 ## What comes in
 

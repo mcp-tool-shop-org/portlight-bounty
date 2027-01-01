@@ -70,7 +70,7 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 3,
+      "changed": 2,
       "moved": 0,
       "parts": 2,
       "removed": 0,
@@ -79,13 +79,13 @@
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-08; 3 files changed content.",
+        "sentence": "Nothing structural changed since 2027-01-01; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "4c2867024b28b854e6f38bc658cabddae8ec4c87",
-      "generatedAt": "2026-12-08T10:41:35.366Z"
+      "commit": "9a3d91aad22af38388074c5bbef656e9b5218fd7",
+      "generatedAt": "2027-01-01T09:24:08.483Z"
     },
     "unchanged": true
   },
@@ -172,7 +172,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "9a3d91aad22af38388074c5bbef656e9b5218fd7",
+  "commit": "813798db9346de160baa233142eb03b1759f3a52",
   "defaultBranch": "main",
   "derived": "13 parts, mostly Rust (88 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).",
   "doors": [
@@ -541,7 +541,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T09:24:08.483Z",
+  "generatedAt": "2027-01-01T09:44:54.757Z",
   "limits": [
     "2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.",
     "7 writes and 12 reads use paths built at run time and are not named here.",

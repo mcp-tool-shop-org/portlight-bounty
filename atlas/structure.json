@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "19f09506f9eaff7f386729635f9a942f73084799d19400db9c86da082a30b139",
+          "hash": "43279345baa9c9f96cb0063cb6bd72e855afad977821ea100a356bd788b6c15e",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -7696,7 +7696,7 @@
           "path": "CONTRIBUTING.md"
         },
         {
-          "hash": "ffcf84e4ffca833609d8ba71563cf7026c0507f1f02eac94bfa383595200e116",
+          "hash": "25fa4184ba2946419f9736132f5473755b2d33a346a6ad57b6e4696dd9d0441d",
           "path": "Cargo.lock"
         },
         {
@@ -10687,6 +10687,22 @@
         },
         {
           "basis": "declared",
+          "name": "audit-main",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-24.04"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
           "name": "export-windows",
           "runsOn": [
             {
@@ -10710,9 +10726,9 @@
       "mentions": [],
       "name": "CI",
       "permissions": [
+        "checks:write",
         "contents:read",
-        "id-token:write",
-        "issues:write"
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -12215,7 +12231,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9a3d91aad22af38388074c5bbef656e9b5218fd7",
+    "commit": "813798db9346de160baa233142eb03b1759f3a52",
     "tracked": 918
   },
   "landings": [
