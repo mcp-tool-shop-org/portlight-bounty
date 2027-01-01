@@ -68,85 +68,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 0,
       "assigned": 0,
-      "changed": 24,
+      "changed": 3,
       "moved": 0,
-      "parts": 5,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "fuzz now imports portlight-sim.",
-        "subjects": [
-          "fuzz",
-          "portlight-sim"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs tools/test_build_hf_art_dataset.py.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "tools/test_build_hf_art_dataset.py"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks tools/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "tools/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 1 more change to a door.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "crates/portlight-sim/ is now also read by fuzz/Cargo.toml.",
-        "subjects": [
-          "crates/portlight-sim/",
-          "fuzz/Cargo.toml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "fuzz/fuzz_targets/fuzz_target_1.rs is now read by fuzz/Cargo.toml.",
-        "subjects": [
-          "fuzz/fuzz_targets/fuzz_target_1.rs",
-          "fuzz/Cargo.toml"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "7 files added and 24 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 3 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "2e1d9c5f000456e180391d956d2f520b2109b6f4",
-      "generatedAt": "2026-12-06T06:51:00.015Z"
+      "commit": "4c2867024b28b854e6f38bc658cabddae8ec4c87",
+      "generatedAt": "2026-12-08T10:41:35.366Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -195,6 +136,21 @@
       "shared": 6
     },
     {
+      "a": "crates/portlight-sim/tests/tuned_overlay.rs",
+      "b": "tools/parity/pin_tuned.py",
+      "either": 6,
+      "partLabels": [
+        "portlight-sim",
+        "tools"
+      ],
+      "parts": [
+        "portlight-sim",
+        "tools"
+      ],
+      "relation": "none",
+      "shared": 4
+    },
+    {
       "a": "crates/portlight-godot/src/game.rs",
       "b": "crates/portlight-godot/src/logic.rs",
       "either": 60,
@@ -208,30 +164,15 @@
       ],
       "relation": "inside",
       "shared": 36
-    },
-    {
-      "a": "crates/portlight-sim/src/save.rs",
-      "b": "crates/portlight-sim/tests/save_parity.rs",
-      "either": 15,
-      "partLabels": [
-        "portlight-sim",
-        "portlight-sim"
-      ],
-      "parts": [
-        "portlight-sim",
-        "portlight-sim"
-      ],
-      "relation": "inside",
-      "shared": 8
     }
   ],
   "changesTogetherNote": [
     "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 15 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "4c2867024b28b854e6f38bc658cabddae8ec4c87",
+  "commit": "9a3d91aad22af38388074c5bbef656e9b5218fd7",
   "defaultBranch": "main",
   "derived": "13 parts, mostly Rust (88 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).",
   "doors": [
@@ -600,7 +541,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T10:41:35.366Z",
+  "generatedAt": "2027-01-01T09:24:08.483Z",
   "limits": [
     "2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.",
     "7 writes and 12 reads use paths built at run time and are not named here.",
