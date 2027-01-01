@@ -149,12 +149,12 @@
           "portlight-godot"
         ]
       },
-      "cohesion": 0.843049,
+      "cohesion": 0.792593,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "portlight-sim",
-      "qualifyingSourceCommits": 46,
+      "qualifyingSourceCommits": 47,
       "rebaseline": null
     },
     {
@@ -333,8 +333,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 18,
-        "lines": 569,
+        "commits": 19,
+        "lines": 587,
         "path": "atlas/README.md"
       },
       {
@@ -343,18 +343,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 18,
-        "lines": 2323,
+        "commits": 19,
+        "lines": 2432,
         "path": "atlas/page.json"
       },
       {
-        "commits": 18,
-        "lines": 15266,
+        "commits": 19,
+        "lines": 15556,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 18,
-        "lines": 39471,
+        "commits": 19,
+        "lines": 39482,
         "path": "atlas/structure.json"
       },
       {
@@ -708,8 +708,8 @@
         "path": "crates/portlight-sim/src/reputation.rs"
       },
       {
-        "commits": 15,
-        "lines": 4622,
+        "commits": 16,
+        "lines": 4682,
         "path": "crates/portlight-sim/src/save.rs"
       },
       {
@@ -723,8 +723,8 @@
         "path": "crates/portlight-sim/src/sea_culture.rs"
       },
       {
-        "commits": 36,
-        "lines": 8972,
+        "commits": 37,
+        "lines": 9004,
         "path": "crates/portlight-sim/src/session.rs"
       },
       {
@@ -4928,9 +4928,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T09:24:08.483Z",
+  "generatedAt": "2027-01-01T09:44:54.757Z",
   "generatedFrom": {
-    "commit": "9a3d91aad22af38388074c5bbef656e9b5218fd7"
+    "commit": "813798db9346de160baa233142eb03b1759f3a52"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -5077,43 +5077,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
@@ -5195,24 +5195,10 @@
     },
     {
       "a": "crates/portlight-sim/src/lib.rs",
-      "b": "crates/portlight-sim/src/save.rs",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "crates/portlight-sim/src/lib.rs",
       "b": "crates/portlight-sim/src/snapshot.rs",
       "either": 9,
       "shared": 6,
       "strength": 0.666667
-    },
-    {
-      "a": "crates/portlight-sim/src/model.rs",
-      "b": "crates/portlight-sim/src/save.rs",
-      "either": 12,
-      "shared": 6,
-      "strength": 0.5
     },
     {
       "a": "crates/portlight-sim/src/model.rs",
@@ -5224,9 +5210,9 @@
     {
       "a": "crates/portlight-sim/src/save.rs",
       "b": "crates/portlight-sim/tests/save_parity.rs",
-      "either": 15,
+      "either": 16,
       "shared": 8,
-      "strength": 0.533333
+      "strength": 0.5
     },
     {
       "a": "crates/portlight-sim/tests/balance_bot.rs",
@@ -5533,16 +5519,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-08T06:15:05-05:00",
+    "headDate": "2027-01-01T04:30:36-05:00",
     "inScopeFiles": 923,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 138,
+    "qualifyingCommits": 139,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-11T11:15:05.000Z",
+    "since": "2026-07-05T09:30:36.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
