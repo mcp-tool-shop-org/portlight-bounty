@@ -1316,7 +1316,7 @@ def test_clean_fixture_main_exits_0_and_check_matches(studio):
 
 
 def _cmp_committed_source():
-    with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "scripts", "ci_godot_smoke.sh"), encoding="utf-8") as fh:
         text = fh.read()
     match = re.search(r"^([ \t]*)cmp_committed\(\) \{.*?\n\1\}", text, re.MULTILINE | re.DOTALL)
     assert match, "CI compare function cmp_committed() was not found"
@@ -1349,7 +1349,7 @@ def test_ci_compare_match_prints_one_success_line(tmp_path):
 
 
 def _moved_frames_gate_source():
-    with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "scripts", "ci_godot_smoke.sh"), encoding="utf-8") as fh:
         text = fh.read()
     match = re.search(
         r'^([ \t]*)if \[ "\$moved_frames" -ne 0 \]; then\n.*?\n\1fi', text, re.MULTILINE | re.DOTALL
