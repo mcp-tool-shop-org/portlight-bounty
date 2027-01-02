@@ -987,6 +987,36 @@ pub fn draw_credit(
     Ok(())
 }
 
+/// Freezing a line stops borrowing, but the existing balance is still payable.
+pub struct RepaymentDue {
+    pub credit: i64,
+    pub fees: i64,
+    pub has_line: bool,
+}
+
+impl RepaymentDue {
+    pub fn total(&self) -> i64 {
+        self.credit.saturating_add(self.fees)
+    }
+}
+
+pub fn repayment_due(state: &InfrastructureRecord, captain: &Captain) -> RepaymentDue {
+    let line = state
+        .credit
+        .as_ref()
+        .filter(|credit| credit.active || credit.defaults >= 3);
+    RepaymentDue {
+        credit: line.map_or(0, |c| {
+            c.outstanding.saturating_add(c.interest_accrued).max(0)
+        }),
+        fees: captain
+            .deferred_fees
+            .iter()
+            .fold(0i64, |sum, f| sum.saturating_add(f.amount.max(0))),
+        has_line: line.is_some(),
+    }
+}
+
 /// `repay_credit`. Interest is paid before principal, then any unpaid deferred
 /// fees / emergency loans.
 pub fn repay_credit(
@@ -994,20 +1024,14 @@ pub fn repay_credit(
     captain: &mut Captain,
     amount: i64,
 ) -> Result<(), SimError> {
-    let fee_owed: i64 = captain.deferred_fees.iter().map(|f| f.amount.max(0)).sum();
-    let credit = ensure_credit(state);
-    if !credit.active && fee_owed == 0 {
+    let due = repayment_due(state, captain);
+    if !due.has_line && due.fees == 0 {
         return Err(reject("No credit line"));
     }
     if amount <= 0 {
         return Err(reject("Amount must be positive"));
     }
-    let credit_owed = if credit.active {
-        credit.outstanding + credit.interest_accrued
-    } else {
-        0
-    };
-    let total_owed = credit_owed + fee_owed;
+    let total_owed = due.total();
     if total_owed == 0 {
         return Err(reject("No outstanding debt"));
     }
@@ -1019,8 +1043,9 @@ pub fn repay_credit(
         )));
     }
     captain.silver -= amount;
-    if credit.active && credit_owed > 0 {
-        let credit_payment = amount.min(credit_owed);
+    if due.credit > 0 {
+        let credit = ensure_credit(state);
+        let credit_payment = amount.min(due.credit);
         credit.total_repaid += credit_payment;
         let mut rem = credit_payment;
         if credit.interest_accrued > 0 {
@@ -1313,6 +1338,73 @@ mod tests {
         assert_eq!(credit.interest_accrued, 0);
         assert_eq!(credit.next_due_day, 20);
         assert_eq!(credit.total_repaid, 18);
+    }
+
+    #[test]
+    fn frozen_repayment_settles_interest_then_principal_without_unlocking() {
+        let mut captain = merchant().captain;
+        let mut infra = InfrastructureRecord::default();
+        let spec = content::content().credit_tier("merchant_line").unwrap();
+        open_credit_line(&mut infra, spec, &captain.standing, 0).unwrap();
+        draw_credit(&mut infra, &mut captain, 100).unwrap();
+        captain.silver = 0;
+        for period in 1..=3 {
+            tick_credit(&mut infra, &mut captain, period * spec.interest_period);
+        }
+        let line = infra.credit.as_ref().unwrap();
+        assert!(!line.active);
+        assert_eq!(line.defaults, 3);
+        let interest = line.interest_accrued;
+        assert!(interest > 1);
+        assert_eq!(repayment_due(&infra, &captain).total(), 100 + interest);
+        assert!(repay_credit(&mut infra, &mut captain, 1).is_err());
+        assert_eq!(captain.silver, 0);
+        captain.silver = 200 + interest;
+        assert!(repay_credit(&mut infra, &mut captain, 0).is_err());
+        repay_credit(&mut infra, &mut captain, 1).unwrap();
+        let line = infra.credit.as_ref().unwrap();
+        assert_eq!(line.interest_accrued, interest - 1);
+        assert_eq!(line.outstanding, 100);
+        assert!(draw_credit(&mut infra, &mut captain, 1).is_err());
+        repay_credit(&mut infra, &mut captain, i64::MAX).unwrap();
+        let line = infra.credit.as_ref().unwrap();
+        assert_eq!((line.interest_accrued, line.outstanding), (0, 0));
+        assert_eq!(line.total_repaid, 100 + interest);
+        assert_eq!(captain.silver, 100);
+        assert_eq!(line.defaults, 3);
+        assert!(!line.active);
+        assert!(draw_credit(&mut infra, &mut captain, 1).is_err());
+        assert!(open_credit_line(&mut infra, spec, &captain.standing, 50).is_err());
+        assert!(repay_credit(&mut infra, &mut captain, 1).is_err());
+    }
+
+    #[test]
+    fn frozen_repayment_covers_deferred_fees_after_credit_and_without_a_line() {
+        let mut captain = merchant().captain;
+        let mut infra = InfrastructureRecord::default();
+        captain.silver = 100;
+        assert!(repay_credit(&mut infra, &mut captain, 1).is_err());
+        captain.deferred_fees.push(crate::model::DeferredFee {
+            fee_type: "emergency_loan".to_string(),
+            amount: 20,
+            day: 1,
+        });
+        assert_eq!(repayment_due(&infra, &captain).total(), 20);
+        repay_credit(&mut infra, &mut captain, 5).unwrap();
+        infra.credit = Some(CreditState {
+            defaults: 3,
+            outstanding: 30,
+            interest_accrued: 2,
+            ..Default::default()
+        });
+        assert_eq!(repayment_due(&infra, &captain).total(), 47);
+        repay_credit(&mut infra, &mut captain, 35).unwrap();
+        assert_eq!(infra.credit.as_ref().unwrap().total_repaid, 32);
+        assert_eq!(captain.deferred_fees[0].amount, 12);
+        let remaining = repayment_due(&infra, &captain).total();
+        repay_credit(&mut infra, &mut captain, remaining).unwrap();
+        assert!(captain.deferred_fees.is_empty());
+        assert_eq!(captain.silver, 48);
     }
 
     #[test]
