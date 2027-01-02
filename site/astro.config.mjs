@@ -14,7 +14,7 @@ export default defineConfig({
         'A trade game. The Rust simulation is the rules. The Godot chart is what you play.',
       logo: {
         src: './src/assets/logo.png',
-        alt: 'Portlight Bounty',
+        alt: '',
         href: '/portlight-bounty/',
         replacesTitle: false,
       },
