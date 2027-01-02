@@ -5222,7 +5222,7 @@
             "evaluate_milestones",
             "evaluate_victory_closure"
           ],
-          "hash": "b2eeaaa7ea17906a048dd16c87a522858b2948503011cd5f71880ae98d3fbd84",
+          "hash": "88e350dbd1e9bc9cb391dd8aa5afaae19fe22b72779a8aa6af57d1a6955858c8",
           "importsFiles": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/model.rs",
@@ -5320,7 +5320,7 @@
             "ship_class_rank",
             "upgrade_slots"
           ],
-          "hash": "a52d34aea71ae91a0fb3612be06a0e871d4ccc074ef6ca3d5ad1eef77c85b903",
+          "hash": "b3a7bf75535487846df4f80ba8f79fafd39b06ffc777d219e2f8c7e63dc752e8",
           "importsFiles": [
             "crates/portlight-sim/src/tuned.rs"
           ],
@@ -5491,32 +5491,12 @@
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 479
-            },
-            {
-              "in": "execute_buy_order",
-              "kind": "err",
-              "line": 487
-            },
-            {
-              "in": "execute_buy_order",
-              "kind": "err",
-              "line": 494
-            },
-            {
-              "in": "execute_buy_order",
-              "kind": "err",
-              "line": 498
-            },
-            {
-              "in": "execute_buy_order",
-              "kind": "err",
               "line": 515
             },
             {
               "in": "execute_buy_order",
               "kind": "err",
-              "line": 521
+              "line": 523
             },
             {
               "in": "execute_buy_order",
@@ -5524,27 +5504,47 @@
               "line": 530
             },
             {
-              "in": "execute_sell_order",
+              "in": "execute_buy_order",
               "kind": "err",
-              "line": 593
+              "line": 534
+            },
+            {
+              "in": "execute_buy_order",
+              "kind": "err",
+              "line": 551
+            },
+            {
+              "in": "execute_buy_order",
+              "kind": "err",
+              "line": 557
+            },
+            {
+              "in": "execute_buy_order",
+              "kind": "err",
+              "line": 566
             },
             {
               "in": "execute_sell_order",
               "kind": "err",
-              "line": 599
+              "line": 629
             },
             {
               "in": "execute_sell_order",
               "kind": "err",
-              "line": 605
+              "line": 635
             },
             {
               "in": "execute_sell_order",
               "kind": "err",
-              "line": 609
+              "line": 641
+            },
+            {
+              "in": "execute_sell_order",
+              "kind": "err",
+              "line": 645
             }
           ],
-          "hash": "5131a81558582e8dea6c47ef0bf55a52440197e83ceee92aa6c5f6950da13dd5",
+          "hash": "fe215c58924754b7766d326763c8a9745dd069bbb2754c4bdad918074793b023",
           "importOrder": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/error.rs",
@@ -6221,110 +6221,110 @@
             {
               "in": "list_save_slots",
               "kind": "match-err",
-              "line": 149
+              "line": 154
             },
             {
               "in": "write_save",
               "kind": "match-err",
-              "line": 301
+              "line": 436
             },
             {
               "in": "write_save",
               "kind": "err",
-              "line": 303
+              "line": 438
             },
             {
               "in": "write_save",
               "kind": "match-err",
-              "line": 310
+              "line": 459
             },
             {
               "in": "write_save",
               "kind": "err",
-              "line": 312
+              "line": 461
             },
             {
-              "in": "read_slot_file",
+              "in": "read_slot_bytes",
               "kind": "match-err",
-              "line": 335
+              "line": 482
             },
             {
-              "in": "read_slot_file",
+              "in": "read_slot_bytes",
               "kind": "err",
-              "line": 335
+              "line": 482
             },
             {
-              "in": "read_slot_file",
+              "in": "read_slot_bytes",
               "kind": "match-err",
-              "line": 336
+              "line": 483
             },
             {
-              "in": "read_slot_file",
+              "in": "read_slot_bytes",
               "kind": "err",
-              "line": 336
+              "line": 483
             },
             {
               "in": "read_save",
               "kind": "match-err",
-              "line": 369
+              "line": 525
             },
             {
               "in": "read_save",
               "kind": "match-err",
-              "line": 369
-            },
-            {
-              "in": "read_save",
-              "kind": "err",
-              "line": 369
-            },
-            {
-              "in": "read_save",
-              "kind": "match-err",
-              "line": 370
-            },
-            {
-              "in": "read_save",
-              "kind": "match-err",
-              "line": 375
+              "line": 525
             },
             {
               "in": "read_save",
               "kind": "err",
-              "line": 375
+              "line": 525
+            },
+            {
+              "in": "read_save",
+              "kind": "match-err",
+              "line": 526
+            },
+            {
+              "in": "read_save",
+              "kind": "match-err",
+              "line": 531
+            },
+            {
+              "in": "read_save",
+              "kind": "err",
+              "line": 531
             },
             {
               "in": "migrate_inner",
               "kind": "err",
-              "line": 390
+              "line": 546
             },
             {
               "in": "migrate_inner",
               "kind": "err",
-              "line": 418
+              "line": 574
             },
             {
               "in": "migrate_inner",
               "kind": "err",
-              "line": 426
+              "line": 582
             },
             {
               "in": "read_version",
               "kind": "err",
-              "line": 436
+              "line": 592
             },
             {
               "in": "object_clone",
               "kind": "err",
-              "line": 714
+              "line": 870
             },
             {
               "in": "truthy_object",
               "kind": "err",
-              "line": 724
+              "line": 880
             }
           ],
-          "hash": "984a57aa1df8d31f45115fde63be3b8eb40fa852ccbffc0c4d74237a7e55a82a",
+          "hash": "a8715c7319534505387d4ad2020b901faba96e56c89eae7c1c527c3fc8d1d0a7",
           "importsFiles": [
             "crates/portlight-sim/src/campaign.rs",
             "crates/portlight-sim/src/combat.rs",
@@ -7644,6 +7644,28 @@
           "library": "crates/portlight-sim/src/lib.rs",
           "path": "crates/portlight-sim/tests/tuned_overlay.rs",
           "testsInside": true
+        },
+        {
+          "hash": "566070b252ee5baab0c5072ba9b1c87f20ac5dd11761eef118d0cbbf6439c14c",
+          "importOrder": [
+            "crates/portlight-sim/src/campaign.rs",
+            "crates/portlight-sim/src/content.rs",
+            "crates/portlight-sim/src/economy.rs",
+            "crates/portlight-sim/src/model.rs",
+            "crates/portlight-sim/src/save.rs",
+            "crates/portlight-sim/src/lib.rs"
+          ],
+          "importsFiles": [
+            "crates/portlight-sim/src/campaign.rs",
+            "crates/portlight-sim/src/content.rs",
+            "crates/portlight-sim/src/economy.rs",
+            "crates/portlight-sim/src/lib.rs",
+            "crates/portlight-sim/src/model.rs",
+            "crates/portlight-sim/src/save.rs"
+          ],
+          "library": "crates/portlight-sim/src/lib.rs",
+          "path": "crates/portlight-sim/tests/wave_g37_perf.rs",
+          "testsInside": true
         }
       ],
       "globs": [
@@ -7654,20 +7676,20 @@
       "origin": "mixed",
       "outsidePlaces": [
         {
-          "reads": 4,
+          "reads": 5,
           "where": [
             "caller"
           ],
           "writes": 4
         }
       ],
-      "outsideReads": 4,
+      "outsideReads": 5,
       "outsideWrites": 4,
       "role": "code",
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 43,
+      "testedBy": 44,
       "unresolvedNamed": [
         {
           "path": "crates/portlight-sim/src/memory.rs",
@@ -10758,7 +10780,7 @@
         {
           "boundary": "portlight-sim",
           "depth": 0,
-          "files": 53
+          "files": 54
         },
         {
           "boundary": "scripts",
@@ -11695,7 +11717,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 51,
+          "files": 52,
           "job": "test",
           "runner": "cargo test",
           "step": "Test"
@@ -11707,7 +11729,7 @@
           "step": "Shipped-rules goldens"
         },
         {
-          "files": 51,
+          "files": 52,
           "job": "test",
           "runner": "cargo test",
           "step": "Test (python-base, tuned overlay off)"
@@ -11726,7 +11748,7 @@
         },
         {
           "coverage": true,
-          "files": 51,
+          "files": 52,
           "job": "coverage",
           "runner": "cargo test",
           "step": "Test with coverage"
@@ -12268,8 +12290,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "681fd1048df63d6c7182edb0c0297d97db8937b3",
-    "tracked": 921
+    "commit": "52b99f1128212f3348c18f8d26b06b1e6ea5bf97",
+    "tracked": 922
   },
   "landings": [
     {
@@ -13918,7 +13940,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 72,
+  "testFiles": 73,
   "unassigned": [
     {
       "hash": "99613ac3501e5fb0c4b3ad965d47b55ef26e31cd82b7811b00e2f9dcbc3b6356",

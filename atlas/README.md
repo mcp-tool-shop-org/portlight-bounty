@@ -1,19 +1,18 @@
 # portlight-bounty: how it works
 
-Mapped at 2027-01-02 from commit 681fd10 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 52b99f1 by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly Rust (88 files), Python (16), Astro (2), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), shell (2) and GDScript (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).
+13 parts, mostly Rust (89 files), Python (16), Astro (2), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), shell (2) and GDScript (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).
 
-## What changed since 2027-01-02 (6a82a4f)
+## What changed since 2027-01-02 (681fd10)
 
-- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
-- 2 files changed content, across 1 part.
+Nothing structural changed since 2027-01-02; 1 file added and 4 changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main except when only **/*.md or docs/** change; or by hand. Runs scripts/ci_godot_smoke.sh, tools/parity/check.py, tools/parity/custom_captain_save.py and 75 more; checks tools/, crates/portlight-chart/src/bin/gen_placeholders.rs, crates/portlight-chart/src/lib.rs and 2 more.
+1. **CI.** On a pull request; on a push to main except when only **/*.md or docs/** change; or by hand. Runs scripts/ci_godot_smoke.sh, tools/parity/check.py, tools/parity/custom_captain_save.py and 76 more; checks tools/, crates/portlight-chart/src/bin/gen_placeholders.rs, crates/portlight-chart/src/lib.rs and 2 more.
 2. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. Runs no file this map can see.
 4. **fuzz_target_1** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_target_1.rs.
@@ -23,7 +22,7 @@ Mapped at 2027-01-02 from commit 681fd10 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs 7 files in portlight-chart, crates/portlight-cli/ in portlight-cli, 17 files in portlight-godot, 43 files in portlight-sim, scripts/ci_godot_smoke.sh in scripts, and 9 files in tools; it checks crates/portlight-chart/src/bin/gen_placeholders.rs and crates/portlight-chart/src/lib.rs in portlight-chart, crates/portlight-godot/src/lib.rs in portlight-godot, crates/portlight-sim/src/lib.rs in portlight-sim, and tools/ in tools.
+1. The workflow runs 7 files in portlight-chart, crates/portlight-cli/ in portlight-cli, 17 files in portlight-godot, 44 files in portlight-sim, scripts/ci_godot_smoke.sh in scripts, and 9 files in tools; it checks crates/portlight-chart/src/bin/gen_placeholders.rs and crates/portlight-chart/src/lib.rs in portlight-chart, crates/portlight-godot/src/lib.rs in portlight-godot, crates/portlight-sim/src/lib.rs in portlight-sim, and tools/ in tools.
    1. Inside tools/parity/test_check.py, `broker_paths` does, in order: `load_divergences` and `listed`.
 2. It writes to parity/golden/ and parity/saves/custom_captain_v12.json.
 3. It also writes to portlight-newgame-smoke/ and portlight-playtest-saves/, which are not tracked.
@@ -114,7 +113,7 @@ Start at fuzz/fuzz_targets/fuzz_target_1.rs, which leads on to crates/portlight-
 - 2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.
 - 7 writes and 12 reads use paths built at run time and are not named here.
 - 2 writes go to places this repository does not track, so they are not listed as generated.
-- 11 writes and 20 reads go to a path their caller passes, not to this repository.
+- 11 writes and 21 reads go to a path their caller passes, not to this repository.
 - 1 write and 1 read go to a temporary directory, not to this repository.
 - 5 files belong to no part: hf/portlight-bounty-landing-art/README.md, hf/portlight-bounty-landing-art/metadata.jsonl, playtest/README.md and 2 more.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.

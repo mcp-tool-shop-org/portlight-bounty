@@ -17,10 +17,15 @@
 //!   under the top-level key `custom_captain`. Python ignores the key. A save
 //!   without it (every Python save) loads with no template, as before.
 
+use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
 
+use serde::de::{IgnoredAny, MapAccess, SeqAccess, Visitor};
+use serde::{Deserialize, Deserializer};
 use serde_json::{Map, Value};
+use sha2::{Digest, Sha256};
 
 use crate::campaign::{
     ActiveLicense, BrokerSite, CompletedContract, CreditBook, HouseBooks, MilestoneCompletion,
@@ -188,30 +193,127 @@ pub fn list_save_slots(base: &Path) -> Vec<SaveSlotSummary> {
     rows
 }
 
-/// Captain name and day from one file. `None` means the file is unreadable,
-/// is not a JSON object, or has a day [`peek_slot`] refuses.
-fn peek_slot_file(path: &Path) -> Option<(String, i64)> {
-    let text = fs::read_to_string(path).ok()?;
-    let data = serde_json::from_str::<Value>(&text).ok()?;
-    peek_slot(data.as_object()?)
+/// Streaming projection of `captain` inside a save file so [`list_save_slots`]
+/// skips the entire rest of the save DOM (`ports`, `receipts`, `board`, etc.).
+struct CaptainPeek {
+    non_empty: bool,
+    name: Option<Value>,
+    day: Option<Value>,
 }
 
-/// Captain name and day from a raw save object. `None` means the day field
+impl CaptainPeek {
+    fn empty() -> Self {
+        Self {
+            non_empty: false,
+            name: None,
+            day: None,
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for CaptainPeek {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct CaptainVisitor;
+        impl<'de> Visitor<'de> for CaptainVisitor {
+            type Value = CaptainPeek;
+            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.write_str("captain field")
+            }
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
+                let mut peek = CaptainPeek::empty();
+                while let Some(key) = map.next_key::<String>()? {
+                    peek.non_empty = true;
+                    match key.as_str() {
+                        "name" => peek.name = Some(map.next_value::<Value>()?),
+                        "day" => peek.day = Some(map.next_value::<Value>()?),
+                        _ => {
+                            let _ = map.next_value::<IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(peek)
+            }
+            fn visit_unit<E: serde::de::Error>(self) -> Result<Self::Value, E> {
+                Ok(CaptainPeek::empty())
+            }
+            fn visit_bool<E: serde::de::Error>(self, _: bool) -> Result<Self::Value, E> {
+                Ok(CaptainPeek::empty())
+            }
+            fn visit_i64<E: serde::de::Error>(self, _: i64) -> Result<Self::Value, E> {
+                Ok(CaptainPeek::empty())
+            }
+            fn visit_u64<E: serde::de::Error>(self, _: u64) -> Result<Self::Value, E> {
+                Ok(CaptainPeek::empty())
+            }
+            fn visit_f64<E: serde::de::Error>(self, _: f64) -> Result<Self::Value, E> {
+                Ok(CaptainPeek::empty())
+            }
+            fn visit_str<E: serde::de::Error>(self, _: &str) -> Result<Self::Value, E> {
+                Ok(CaptainPeek::empty())
+            }
+            fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
+                while seq.next_element::<IgnoredAny>()?.is_some() {}
+                Ok(CaptainPeek::empty())
+            }
+        }
+        deserializer.deserialize_any(CaptainVisitor)
+    }
+}
+
+struct SlotHeaderPeek {
+    captain: Option<CaptainPeek>,
+    day: Option<Value>,
+}
+
+impl<'de> Deserialize<'de> for SlotHeaderPeek {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct RootVisitor;
+        impl<'de> Visitor<'de> for RootVisitor {
+            type Value = SlotHeaderPeek;
+            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.write_str("save JSON object")
+            }
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
+                let mut captain = None;
+                let mut day = None;
+                while let Some(key) = map.next_key::<String>()? {
+                    match key.as_str() {
+                        "captain" => captain = Some(map.next_value::<CaptainPeek>()?),
+                        "day" => day = Some(map.next_value::<Value>()?),
+                        _ => {
+                            let _ = map.next_value::<IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(SlotHeaderPeek { captain, day })
+            }
+        }
+        deserializer.deserialize_map(RootVisitor)
+    }
+}
+
+/// Captain name and day from one file. `None` means the file is unreadable,
+/// is not a JSON object, or has a day [`peek_slot_header`] refuses.
+fn peek_slot_file(path: &Path) -> Option<(String, i64)> {
+    let file = fs::File::open(path).ok()?;
+    let reader = std::io::BufReader::new(file);
+    let header: SlotHeaderPeek = serde_json::from_reader(reader).ok()?;
+    peek_slot_header(&header)
+}
+
+/// Captain name and day from a streamed save header. `None` means the day field
 /// cannot be read as an integer, so the caller skips the file.
-fn peek_slot(data: &Map<String, Value>) -> Option<(String, i64)> {
-    let captain_map = match data.get("captain") {
-        Some(Value::Object(map)) if !map.is_empty() => Some(map),
-        _ => None,
-    };
+fn peek_slot_header(header: &SlotHeaderPeek) -> Option<(String, i64)> {
+    let captain_map = header.captain.as_ref().filter(|cap| cap.non_empty);
     let captain = captain_map
-        .map(|map| peek_name(map.get("name")))
+        .map(|cap| peek_name(cap.name.as_ref()))
         .unwrap_or_default();
     let from_captain = match captain_map {
-        Some(map) => peek_int(map.get("day"))?,
+        Some(cap) => peek_int(cap.day.as_ref())?,
         None => 0,
     };
-    let day = if json_truthy(data.get("day")) {
-        peek_int(data.get("day"))?
+    let day = if json_truthy(header.day.as_ref()) {
+        peek_int(header.day.as_ref())?
     } else {
         from_captain
     };
@@ -267,6 +369,38 @@ pub fn migrate_save(data: &mut Value) -> Result<(), SimError> {
     })
 }
 
+/// SHA-256 digests of the most recent verified-good bytes written or loaded
+/// per slot path, so consecutive autosaves can safely promote the prior save
+/// to `.bak` without re-parsing and decoding the entire JSON DOM on every dock.
+fn verified_save_hashes() -> &'static Mutex<HashMap<PathBuf, [u8; 32]>> {
+    static HASHES: OnceLock<Mutex<HashMap<PathBuf, [u8; 32]>>> = OnceLock::new();
+    HASHES.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn sha256_bytes(bytes: &[u8]) -> [u8; 32] {
+    let digest = Sha256::digest(bytes);
+    let mut out = [0u8; 32];
+    out.copy_from_slice(&digest);
+    out
+}
+
+fn record_verified_save_hash(path: &Path, hash: [u8; 32]) {
+    if let Ok(mut guard) = verified_save_hashes().lock() {
+        if guard.len() >= 256 && !guard.contains_key(path) {
+            guard.clear();
+        }
+        guard.insert(path.to_path_buf(), hash);
+    }
+}
+
+fn matches_verified_save_hash(path: &Path, hash: &[u8; 32]) -> bool {
+    verified_save_hashes()
+        .lock()
+        .ok()
+        .and_then(|guard| guard.get(path).copied())
+        .is_some_and(|cached| cached == *hash)
+}
+
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn write_save(
     base: &Path,
@@ -291,6 +425,7 @@ pub(crate) fn write_save(
     );
     let text =
         serde_json::to_string_pretty(&value).map_err(|err| SimError::SaveIo(err.to_string()))?;
+    let new_hash = sha256_bytes(text.as_bytes());
     let write_res = (|| -> std::io::Result<()> {
         use std::io::Write;
         let mut file = fs::File::create(&tmp_path)?;
@@ -304,13 +439,28 @@ pub(crate) fn write_save(
     }
     // Keep the slot being replaced as the backup, unless it is damaged. A
     // damaged slot copied over the backup would destroy the last good copy.
-    if path.exists() && !matches!(read_slot_file(&path), Err(SlotFault::Damaged)) {
-        let _ = fs::copy(&path, &bak_path);
+    // When the prior slot's bytes match the SHA-256 of the last verified save
+    // or load at this path, skip the expensive full JSON parse + decode.
+    if let Ok(prior_bytes) = fs::read(&path) {
+        let prior_hash = sha256_bytes(&prior_bytes);
+        let prior_valid = if matches_verified_save_hash(&path, &prior_hash) {
+            true
+        } else {
+            let valid = !matches!(read_slot_bytes(&prior_bytes), Err(SlotFault::Damaged));
+            if valid {
+                record_verified_save_hash(&path, prior_hash);
+            }
+            valid
+        };
+        if prior_valid {
+            let _ = fs::copy(&path, &bak_path);
+        }
     }
     if let Err(err) = fs::rename(&tmp_path, &path) {
         let _ = fs::remove_file(&tmp_path);
         return Err(io_err(err));
     }
+    record_verified_save_hash(&path, new_hash);
     Ok(path)
 }
 
@@ -325,17 +475,23 @@ enum SlotFault {
     Damaged,
 }
 
-/// Read, migrate, and decode one slot file.
-fn read_slot_file(path: &Path) -> Result<LoadedGame, SlotFault> {
-    // Bytes, not text: a file that is not UTF-8 is damaged, not an I/O error.
-    let bytes = fs::read(path).map_err(|err| SlotFault::Io(io_err(err)))?;
-    let mut data: Value = serde_json::from_slice(&bytes).map_err(|_| SlotFault::Damaged)?;
+fn read_slot_bytes(bytes: &[u8]) -> Result<LoadedGame, SlotFault> {
+    let mut data: Value = serde_json::from_slice(bytes).map_err(|_| SlotFault::Damaged)?;
     match migrate_inner(&mut data) {
         Ok(()) => {}
         Err(MigrateError::Version(err)) => return Err(SlotFault::Version(err)),
         Err(MigrateError::Bad) => return Err(SlotFault::Damaged),
     }
     decode(&data).ok_or(SlotFault::Damaged)
+}
+
+/// Read, migrate, and decode one slot file.
+fn read_slot_file(path: &Path) -> Result<LoadedGame, SlotFault> {
+    // Bytes, not text: a file that is not UTF-8 is damaged, not an I/O error.
+    let bytes = fs::read(path).map_err(|err| SlotFault::Io(io_err(err)))?;
+    let loaded = read_slot_bytes(&bytes)?;
+    record_verified_save_hash(path, sha256_bytes(&bytes));
+    Ok(loaded)
 }
 
 /// Where [`write_save`] keeps the slot it replaced.
