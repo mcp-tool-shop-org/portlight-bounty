@@ -5,7 +5,7 @@
 //! `content()` then applies the tuned overlay (`data/tuned_overlay.json`, see
 //! the `tuned` module). The `python-base` cargo feature skips the overlay.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
@@ -849,6 +849,18 @@ pub struct Content {
     pub captain_loot: Vec<LootTableDef>,
     #[serde(default)]
     pub ammo: Vec<AmmoDef>,
+    #[serde(skip)]
+    goods_by_id: HashMap<String, usize>,
+    #[serde(skip)]
+    ships_by_id: HashMap<String, usize>,
+    #[serde(skip)]
+    captains_by_id: HashMap<String, usize>,
+    #[serde(skip)]
+    ports_by_id: HashMap<String, usize>,
+    #[serde(skip)]
+    factions_by_id: HashMap<String, usize>,
+    #[serde(skip)]
+    pirates_by_id: HashMap<String, usize>,
 }
 
 pub const REGIONS: [&str; 5] = [
@@ -867,7 +879,10 @@ pub fn content() -> &'static Content {
         } else {
             crate::tuned::tuned_value()
         };
-        serde_json::from_value(value).expect("embedded Portlight content JSON")
+        let mut loaded: Content =
+            serde_json::from_value(value).expect("embedded Portlight content JSON");
+        loaded.build_indexes();
+        loaded
     })
 }
 
@@ -877,20 +892,71 @@ pub const fn overlay_active() -> bool {
 }
 
 impl Content {
+    fn build_indexes(&mut self) {
+        self.goods_by_id = self
+            .goods
+            .iter()
+            .enumerate()
+            .map(|(i, g)| (g.id.clone(), i))
+            .collect();
+        self.ships_by_id = self
+            .ships
+            .iter()
+            .enumerate()
+            .map(|(i, s)| (s.id.clone(), i))
+            .collect();
+        self.captains_by_id = self
+            .captains
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.id.clone(), i))
+            .collect();
+        self.ports_by_id = self
+            .ports
+            .iter()
+            .enumerate()
+            .map(|(i, p)| (p.id.clone(), i))
+            .collect();
+        self.factions_by_id = self
+            .factions
+            .iter()
+            .enumerate()
+            .map(|(i, f)| (f.id.clone(), i))
+            .collect();
+        self.pirates_by_id = self
+            .pirate_captains
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.id.clone(), i))
+            .collect();
+    }
+
     pub fn good(&self, id: &str) -> Option<&GoodDef> {
-        self.goods.iter().find(|g| g.id == id)
+        self.goods_by_id
+            .get(id)
+            .and_then(|&idx| self.goods.get(idx))
+            .or_else(|| self.goods.iter().find(|g| g.id == id))
     }
 
     pub fn ship(&self, id: &str) -> Option<&ShipDef> {
-        self.ships.iter().find(|s| s.id == id)
+        self.ships_by_id
+            .get(id)
+            .and_then(|&idx| self.ships.get(idx))
+            .or_else(|| self.ships.iter().find(|s| s.id == id))
     }
 
     pub fn captain(&self, id: &str) -> Option<&CaptainDef> {
-        self.captains.iter().find(|c| c.id == id)
+        self.captains_by_id
+            .get(id)
+            .and_then(|&idx| self.captains.get(idx))
+            .or_else(|| self.captains.iter().find(|c| c.id == id))
     }
 
     pub fn port(&self, id: &str) -> Option<&PortDef> {
-        self.ports.iter().find(|p| p.id == id)
+        self.ports_by_id
+            .get(id)
+            .and_then(|&idx| self.ports.get(idx))
+            .or_else(|| self.ports.iter().find(|p| p.id == id))
     }
 
     pub fn season_profile(&self, region: &str, day: i64) -> Option<&SeasonDef> {
@@ -915,11 +981,17 @@ impl Content {
     }
 
     pub fn pirate(&self, id: &str) -> Option<&PirateCaptainDef> {
-        self.pirate_captains.iter().find(|c| c.id == id)
+        self.pirates_by_id
+            .get(id)
+            .and_then(|&idx| self.pirate_captains.get(idx))
+            .or_else(|| self.pirate_captains.iter().find(|c| c.id == id))
     }
 
     pub fn faction(&self, id: &str) -> Option<&FactionDef> {
-        self.factions.iter().find(|f| f.id == id)
+        self.factions_by_id
+            .get(id)
+            .and_then(|&idx| self.factions.get(idx))
+            .or_else(|| self.factions.iter().find(|f| f.id == id))
     }
 
     pub fn armor(&self, id: &str) -> Option<&ArmorDef> {

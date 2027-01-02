@@ -6,6 +6,8 @@
 //!
 //! Candidate strength uses Python `round(strength, 1)`, then clamps at 0.
 
+use std::collections::HashSet;
+
 use serde::Serialize;
 
 use crate::content::{self, class_rank};
@@ -867,29 +869,89 @@ pub fn compute_victory_progress(world: &World, books: &HouseBooks) -> Vec<Victor
     paths
 }
 
+fn is_lawful_complete(world: &World, books: &HouseBooks) -> bool {
+    let tier = trust_tier(world.captain.standing.commercial_trust);
+    trust_rank(tier) >= 4
+        && has_license(books, "high_rep_charter")
+        && (active_licenses(books) >= 2 || regions_at(world, 15).len() >= 2)
+        && completed_contracts(books) >= 8
+        && max_heat(world) <= 5
+        && wealth(world, books) >= 2000
+}
+
+fn is_shadow_complete(world: &World, books: &HouseBooks) -> bool {
+    let max_h = max_heat(world);
+    if !(10..=40).contains(&max_h)
+        || books.net_profit < 2000
+        || books.trade_count < 8
+        || discreet_completions(books) < 2
+    {
+        return false;
+    }
+    let fee_debt: i64 = world
+        .captain
+        .deferred_fees
+        .iter()
+        .filter(|f| f.fee_type == "emergency_loan")
+        .fold(0i64, |acc, f| acc.saturating_add(f.amount.max(0)));
+    let net_silver = world
+        .captain
+        .silver
+        .saturating_sub(fee_debt)
+        .saturating_sub(books.credit_owed.max(0));
+    net_silver >= 1500
+}
+
+fn is_oceanic_complete(world: &World, books: &HouseBooks) -> bool {
+    has_license(books, "ei_access_charter")
+        && world.captain.standing.regional_of("East Indies") >= 15
+        && completed_contracts(books) >= 5
+        && wealth(world, books) >= 2000
+        && class_rank(&ship_class(world)) >= class_rank("brigantine")
+        && (broker_regions(books).iter().any(|r| r == "East Indies")
+            || warehouse_regions(world, books)
+                .iter()
+                .any(|r| r == "East Indies"))
+}
+
+fn is_empire_complete(world: &World, books: &HouseBooks) -> bool {
+    let tier = trust_tier(world.captain.standing.commercial_trust);
+    trust_rank(tier) >= 3
+        && books.policies >= 1
+        && books
+            .credit
+            .as_ref()
+            .is_some_and(|credit| credit.total_borrowed > 0)
+        && completed_contracts(books) >= 10
+        && wealth(world, books) >= 3000
+        && active_licenses(books) >= 3
+        && infra_regions(world, books).len() >= 3
+}
+
 /// Paths that just became complete and are not already recorded.
 pub fn evaluate_victory_closure(world: &World, books: &HouseBooks) -> Vec<VictoryRecord> {
-    let already: Vec<&str> = books
-        .completed_paths
-        .iter()
-        .map(|record| record.path_id.as_str())
-        .collect();
-    let is_first = already.is_empty();
+    type VictoryCheck = (&'static str, fn(&World, &HouseBooks) -> bool);
+    let is_first = books.completed_paths.is_empty();
     let mut newly = Vec::new();
-    for path in [
-        evaluate_lawful(world, books),
-        evaluate_shadow(world, books),
-        evaluate_oceanic(world, books),
-        evaluate_empire(world, books),
-    ] {
-        if already.iter().any(|id| *id == path.path_id) {
+    let checks: [VictoryCheck; 4] = [
+        (PATH_LAWFUL_HOUSE, is_lawful_complete),
+        (PATH_SHADOW_NETWORK, is_shadow_complete),
+        (PATH_OCEANIC_REACH, is_oceanic_complete),
+        (PATH_COMMERCIAL_EMPIRE, is_empire_complete),
+    ];
+    for (path_id, check) in checks {
+        if books
+            .completed_paths
+            .iter()
+            .any(|record| record.path_id == path_id)
+        {
             continue;
         }
-        if path.is_complete() {
+        if check(world, books) {
             newly.push(VictoryRecord {
-                path_id: path.path_id.clone(),
+                path_id: path_id.to_string(),
                 completion_day: world.day,
-                summary: completion_summary(&path.path_id).to_string(),
+                summary: completion_summary(path_id).to_string(),
                 is_first: is_first && newly.is_empty(),
             });
         }
@@ -1219,14 +1281,14 @@ fn first_active_broker(books: &HouseBooks) -> Option<&BrokerSite> {
 
 /// Newly completed milestones, in catalog order. Already-recorded ids are skipped.
 pub fn evaluate_milestones(world: &World, books: &HouseBooks) -> Vec<MilestoneCompletion> {
-    let mut already: Vec<String> = books
+    let mut already: HashSet<&str> = books
         .completed_milestones
         .iter()
-        .map(|completion| completion.milestone_id.clone())
+        .map(|completion| completion.milestone_id.as_str())
         .collect();
     let mut newly = Vec::new();
     for spec in &content::content().campaign.milestones {
-        if already.iter().any(|id| id == &spec.id) {
+        if already.contains(spec.id.as_str()) {
             continue;
         }
         let (met, evidence) = eval_milestone(&spec.evaluator, world, books);
@@ -1236,7 +1298,7 @@ pub fn evaluate_milestones(world: &World, books: &HouseBooks) -> Vec<MilestoneCo
                 completed_day: world.day,
                 evidence,
             });
-            already.push(spec.id.clone());
+            already.insert(spec.id.as_str());
         }
     }
     newly

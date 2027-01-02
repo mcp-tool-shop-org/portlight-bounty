@@ -175,42 +175,78 @@ fn walk_sell_curve(
     let mut flood = slot.flood_penalty;
     let mut total = 0i64;
     let mut slices: Vec<CargoItem> = Vec::new();
-    // Whether the lot the last unit came from still has units in the hold.
-    let mut lot_open = false;
-    for _ in 0..qty {
-        // The lot the next unit comes from: how many units it holds and
-        // what they cost, before this one leaves.
-        let (left_in_lot, lot_cost) = cargo
-            .iter()
-            .find(|item| item.good_id == good.id)
-            .map_or((0, 0), |item| (item.quantity, item.cost_basis));
-        let Some(unit_lot) = consume_cargo_fifo(cargo, &good.id, 1).pop() else {
-            break;
-        };
-        let mut unit = slot_sell_price(
-            slot,
-            good.base_price,
-            &good.category,
-            pricing,
-            stock,
-            flood,
-            true,
-        );
-        if unit_lot.acquired_port == port_id && lot_cost > 0 {
-            unit = unit.min(unit_lot.cost_basis.max(0));
+    let mut remaining = qty;
+    let mut idx = 0usize;
+
+    while remaining > 0 && idx < cargo.len() {
+        if cargo[idx].good_id != good.id {
+            idx += 1;
+            continue;
         }
-        total = total.saturating_add(unit);
-        stock = stock.saturating_add(1);
-        flood = 1.0_f64.min(flood + 1.0 / target * 0.3);
-        match slices.last_mut() {
-            Some(slice) if lot_open => {
-                slice.quantity = slice.quantity.saturating_add(unit_lot.quantity);
-                slice.cost_basis = slice.cost_basis.saturating_add(unit_lot.cost_basis);
+        let available = cargo[idx].quantity;
+        if available <= 0 {
+            cargo.remove(idx);
+            continue;
+        }
+        let take = remaining.min(available);
+        let acquired_here = cargo[idx].acquired_port == port_id;
+        let mut lot_consumed_cost = 0i64;
+
+        for _ in 0..take {
+            let lot_qty = cargo[idx].quantity;
+            let lot_cost = cargo[idx].cost_basis;
+            let cost_per = if lot_qty != 0 {
+                lot_cost as f64 / lot_qty as f64
+            } else {
+                0.0
+            };
+            let leftover_qty = lot_qty - 1;
+            let leftover_cost = if leftover_qty != 0 {
+                py_round(cost_per * leftover_qty as f64)
+            } else {
+                0
+            };
+            let unit_cost = lot_cost - leftover_cost;
+            cargo[idx].quantity = leftover_qty;
+            cargo[idx].cost_basis = leftover_cost;
+
+            let mut unit = slot_sell_price(
+                slot,
+                good.base_price,
+                &good.category,
+                pricing,
+                stock,
+                flood,
+                true,
+            );
+            if acquired_here && lot_cost > 0 {
+                unit = unit.min(unit_cost.max(0));
             }
-            _ => slices.push(unit_lot),
+            total = total.saturating_add(unit);
+            stock = stock.saturating_add(1);
+            flood = 1.0_f64.min(flood + 1.0 / target * 0.3);
+            lot_consumed_cost = lot_consumed_cost.saturating_add(unit_cost);
         }
-        lot_open = left_in_lot > 1;
+
+        remaining -= take;
+        if cargo[idx].quantity <= 0 {
+            let mut removed = cargo.remove(idx);
+            removed.quantity = take;
+            removed.cost_basis = lot_consumed_cost;
+            slices.push(removed);
+        } else {
+            slices.push(CargoItem {
+                good_id: cargo[idx].good_id.clone(),
+                quantity: take,
+                cost_basis: lot_consumed_cost,
+                acquired_port: cargo[idx].acquired_port.clone(),
+                acquired_region: cargo[idx].acquired_region.clone(),
+                acquired_day: cargo[idx].acquired_day,
+            });
+            idx += 1;
+        }
     }
+
     SellWalk {
         total,
         flood_penalty: flood,
