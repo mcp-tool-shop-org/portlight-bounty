@@ -5385,9 +5385,7 @@ impl PortlightGame {
         let amount = self
             .session
             .as_ref()
-            .and_then(|session| session.infrastructure().credit.as_ref())
-            .filter(|credit| credit.active)
-            .map(|credit| credit.outstanding + credit.interest_accrued)
+            .map(|session| harbour_screen::repayment_due(session).total())
             .unwrap_or(0);
         self.repay_credit(amount);
     }

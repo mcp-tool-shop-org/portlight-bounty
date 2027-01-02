@@ -301,6 +301,10 @@ pub(crate) fn build_harbour_screen() -> HarbourNodes {
     }
 }
 
+pub(crate) fn repayment_due(session: &Session) -> infrastructure::RepaymentDue {
+    infrastructure::repayment_due(session.infrastructure(), &session.world().captain)
+}
+
 /// Catalog and infra for the docked port. `None` at sea.
 pub(crate) fn harbour_model(session: &Session) -> Option<HarbourModel> {
     let world = session.world();
@@ -486,12 +490,8 @@ pub(crate) fn harbour_model(session: &Session) -> Option<HarbourModel> {
         });
     }
 
-    let fee_debt: i64 = world
-        .captain
-        .deferred_fees
-        .iter()
-        .map(|f| f.amount.max(0))
-        .sum();
+    let due = repayment_due(session);
+    let fee_debt = due.fees;
     let credit = infra.credit.as_ref().filter(|credit| {
         credit.active
             || credit.outstanding != 0
@@ -573,21 +573,7 @@ pub(crate) fn harbour_model(session: &Session) -> Option<HarbourModel> {
         format!("Unknown credit tier: {draw_tier}")
     };
 
-    let credit_debt = infra
-        .credit
-        .as_ref()
-        .filter(|credit| credit.active)
-        .map(|credit| credit.outstanding + credit.interest_accrued)
-        .unwrap_or(0);
-    let repay_all = credit_debt + fee_debt;
-    let repay_block = if infra.credit.as_ref().is_none_or(|credit| !credit.active) && fee_debt <= 0
-    {
-        "No credit line".to_string()
-    } else if repay_all <= 0 {
-        "No outstanding debt".to_string()
-    } else {
-        String::new()
-    };
+    let (repay_all, repay_block) = repayment_controls(&due);
 
     let mut policy_lines = Vec::new();
     let active_policies: Vec<_> = infra
@@ -741,17 +727,11 @@ pub(crate) fn harbour_model(session: &Session) -> Option<HarbourModel> {
             format!("{name} active")
         })
         .unwrap_or_else(|| "no warehouse".to_string());
-    let credit_bit = active_tier
-        .as_deref()
-        .map(|tier| {
-            let owed = infra
-                .credit
-                .as_ref()
-                .map(|credit| credit.outstanding)
-                .unwrap_or(0);
-            credit_status(tier, owed)
-        })
-        .unwrap_or_else(|| "no credit line".to_string());
+    let credit_bit = match active_tier.as_deref() {
+        Some(tier) => credit_status(tier, due.credit),
+        None if due.has_line => format!("credit frozen, {} owed", due.credit),
+        None => "no credit line".to_string(),
+    };
     let ship_template = world
         .captain
         .ship
@@ -1242,6 +1222,18 @@ pub(crate) fn trust_block(sim_text: &str, required_tier: &str) -> String {
     }
 }
 
+fn repayment_controls(due: &infrastructure::RepaymentDue) -> (i64, String) {
+    let total = due.total();
+    let block = if total > 0 {
+        ""
+    } else if due.has_line {
+        "No outstanding debt"
+    } else {
+        "No credit line"
+    };
+    (total, block.to_string())
+}
+
 /// The credit half of the desk status line: `Merchant Line outstanding 40`.
 fn credit_status(tier: &str, owed: impl std::fmt::Display) -> String {
     format!("{} outstanding {owed}", credit_tier_name(tier))
@@ -1328,6 +1320,36 @@ fn text_label(text: &str, size: i32, color: Color) -> Gd<Label> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn frozen_repayment_controls_enable_the_full_balance_until_settled() {
+        let mut session = Session::new("Ada", "merchant", 1, Some("porto_novo")).unwrap();
+        let empty = harbour_model(&session).unwrap();
+        assert_eq!(empty.repay_block, "No credit line");
+        session.take_credit("merchant_line", 100).unwrap();
+        assert_eq!(harbour_model(&session).unwrap().repay_all, 100);
+        session.adopt_infrastructure(InfrastructureRecord {
+            credit: Some(portlight_sim::model::CreditState {
+                tier: "merchant_line".to_string(),
+                defaults: 3,
+                outstanding: 100,
+                interest_accrued: 8,
+                ..Default::default()
+            }),
+            ..Default::default()
+        });
+        let frozen = harbour_model(&session).unwrap();
+        assert!(frozen.status.contains("credit frozen, 108 owed"));
+        assert!(frozen.repay_block.is_empty());
+        assert_eq!(frozen.repay_all, 108);
+        session
+            .repay_credit(repayment_due(&session).total())
+            .unwrap();
+        let settled = harbour_model(&session).unwrap();
+        assert_eq!(settled.repay_all, 0);
+        assert_eq!(settled.repay_block, "No outstanding debt");
+        assert!(!session.infrastructure().credit.as_ref().unwrap().active);
+    }
 
     #[test]
     fn bank_terms_are_ascii_fragments() {
