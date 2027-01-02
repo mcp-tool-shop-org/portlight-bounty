@@ -115,6 +115,7 @@ const CREAM: Color = Color::from_rgb(0.94, 0.91, 0.84);
 const GOLD: Color = Color::from_rgb(0.96, 0.84, 0.45);
 const MUTED: Color = Color::from_rgb(0.7, 0.74, 0.78);
 
+#[derive(PartialEq, Eq)]
 struct MarketRow {
     id: String,
     name: String,
@@ -124,6 +125,34 @@ struct MarketRow {
     sell_qty: i64,
     sell_total: i64,
     held: i64,
+}
+
+#[derive(PartialEq, Eq)]
+struct LaneRowKey {
+    destination_id: String,
+    destination_name: String,
+    estimated_days: i64,
+    distance: i64,
+    min_ship_class: String,
+    color: (u8, u8, u8, u8),
+    suitability_note: Option<String>,
+}
+
+#[derive(PartialEq, Eq)]
+struct LanesKey {
+    has_chart: bool,
+    leg_active: bool,
+    crew_short: Option<String>,
+    rows: Vec<LaneRowKey>,
+}
+
+#[derive(PartialEq, Eq)]
+struct MarketKey {
+    open: bool,
+    port_name: Option<String>,
+    trade_qty: i64,
+    notice: Vec<String>,
+    rows: Vec<MarketRow>,
 }
 
 #[derive(Clone)]
@@ -829,6 +858,8 @@ struct PortlightGame {
     /// `--encounter-sunk`: the full-receipt card (wreck goods, claim, net)
     /// has been staged after the plain sinking.
     sunk_full_done: bool,
+    lanes_key: Option<LanesKey>,
+    market_key: Option<MarketKey>,
 }
 
 #[derive(Clone, Copy)]
@@ -1035,6 +1066,8 @@ impl IControl for PortlightGame {
             sunk_shot_dir: None,
             sunk_pending: false,
             sunk_full_done: false,
+            lanes_key: None,
+            market_key: None,
         }
     }
 
@@ -1817,12 +1850,14 @@ impl PortlightGame {
         let (lane_scroll, lane_box) = scrolling(220.0);
         column.add_child(&lane_scroll);
         self.lane_box = Some(lane_box);
+        self.lanes_key = None;
 
         let (market_scroll, market_box) = scrolling(180.0);
         market_scroll.clone().set_visible(false);
         column.add_child(&market_scroll);
         self.market_scroll = Some(market_scroll);
         self.market_box = Some(market_box);
+        self.market_key = None;
 
         column.add_child(&body_label("Log", 14, GOLD));
         let mut log = body_label("", 13, CREAM);
@@ -7796,9 +7831,10 @@ impl PortlightGame {
             label.set_text(&status_text);
         }
         self.sync_log();
-        self.rebuild_lanes();
+        let chart = self.chart_now();
+        self.rebuild_lanes(chart.as_ref());
         self.rebuild_market();
-        if let Some(chart) = self.chart_now() {
+        if let Some(chart) = chart {
             if let Some(mut canvas) = self.canvas.clone() {
                 canvas.bind_mut().show(chart, self.smoke);
             }
@@ -8839,12 +8875,48 @@ impl PortlightGame {
         self.contracts_checked = true;
     }
 
-    fn rebuild_lanes(&mut self) {
+    fn rebuild_lanes(&mut self, chart: Option<&ChartModel>) {
         let Some(mut box_node) = self.lane_box.clone() else {
             return;
         };
+        let short = chart.filter(|c| !c.lanes.is_empty()).and_then(|_| {
+            self.session
+                .as_ref()
+                .and_then(|session| session.world().captain.ship.as_ref())
+                .and_then(|ship| {
+                    departure_check::crew_short_line(
+                        ship.crew,
+                        portlight_sim::ship::template_crew_min(ship),
+                    )
+                })
+        });
+        let key = LanesKey {
+            has_chart: chart.is_some(),
+            leg_active: chart.is_some_and(|c| c.leg.is_some()),
+            crew_short: short.clone(),
+            rows: chart
+                .map(|c| {
+                    c.lanes
+                        .iter()
+                        .map(|lane| LaneRowKey {
+                            destination_id: lane.destination_id.clone(),
+                            destination_name: lane.destination_name.clone(),
+                            estimated_days: lane.estimated_days,
+                            distance: lane.distance,
+                            min_ship_class: lane.min_ship_class.clone(),
+                            color: (lane.color.r, lane.color.g, lane.color.b, lane.color.a),
+                            suitability_note: lane.suitability_note.clone(),
+                        })
+                        .collect()
+                })
+                .unwrap_or_default(),
+        };
+        if self.lanes_key.as_ref() == Some(&key) {
+            return;
+        }
+        self.lanes_key = Some(key);
         clear_children(&mut box_node);
-        let Some(chart) = self.chart_now() else {
+        let Some(chart) = chart else {
             return;
         };
         if chart.lanes.is_empty() {
@@ -8853,16 +8925,6 @@ impl PortlightGame {
             return;
         }
         // F9: below the crew minimum the Sail press is refused; say so first.
-        let short = self
-            .session
-            .as_ref()
-            .and_then(|session| session.world().captain.ship.as_ref())
-            .and_then(|ship| {
-                departure_check::crew_short_line(
-                    ship.crew,
-                    portlight_sim::ship::template_crew_min(ship),
-                )
-            });
         if let Some(line) = short {
             let mut label = body_label(&line, 13, contracts_screen::meta_color(true));
             label.set_name("CrewShortLine");
@@ -8907,18 +8969,44 @@ impl PortlightGame {
         let Some(mut box_node) = self.market_box.clone() else {
             return;
         };
-        clear_children(&mut box_node);
-        if !self.market_open {
+        let rows_opt = if self.market_open {
+            self.market_rows()
+        } else {
+            None
+        };
+        let key = match rows_opt {
+            Some((port_name, rows)) => MarketKey {
+                open: true,
+                port_name: Some(port_name),
+                trade_qty: self.trade_qty,
+                notice: self.market_notice.clone(),
+                rows,
+            },
+            None => MarketKey {
+                open: false,
+                port_name: None,
+                trade_qty: self.trade_qty,
+                notice: Vec::new(),
+                rows: Vec::new(),
+            },
+        };
+        if self.market_key.as_ref() == Some(&key) {
             return;
         }
-        let Some((port_name, rows)) = self.market_rows() else {
+        clear_children(&mut box_node);
+        if !key.open {
+            self.market_key = Some(key);
+            return;
+        }
+        let Some(port_name) = key.port_name.as_deref() else {
+            self.market_key = Some(key);
             return;
         };
         let game_id = self.instance_id();
         // AV.1: one line, no wrap. `paid_notice_lines` already trims the text
         // to `market::PAID_NOTICE_CHARS`, which fits the box width; clipping
         // only keeps a stray long line from widening the panel.
-        for line in &self.market_notice {
+        for line in &key.notice {
             let mut notice = body_label(line, 13, GOLD);
             notice.set_autowrap_mode(AutowrapMode::OFF);
             notice.set_clip_text(true);
@@ -8930,46 +9018,37 @@ impl PortlightGame {
         shrink_label(&mut title);
         header.add_child(&title);
         let mut qty = action_button(
-            &market::qty_label(self.trade_qty),
+            &market::qty_label(key.trade_qty),
             game_id,
             Action::CycleTradeQty,
         );
         qty.set_h_size_flags(SizeFlags::SHRINK_END);
         header.add_child(&qty);
         box_node.add_child(&header);
-        for row in rows {
-            let MarketRow {
-                id,
-                name,
-                stock,
-                buy_qty,
-                buy_total,
-                sell_qty,
-                sell_total,
-                held,
-            } = row;
-            let mut row = HBoxContainer::new_alloc();
+        for row in &key.rows {
+            let mut row_box = HBoxContainer::new_alloc();
             let text = market::market_row_label(
-                &name,
-                self.trade_qty,
-                buy_qty,
-                buy_total,
-                sell_qty,
-                sell_total,
-                stock,
-                held,
+                &row.name,
+                key.trade_qty,
+                row.buy_qty,
+                row.buy_total,
+                row.sell_qty,
+                row.sell_total,
+                row.stock,
+                row.held,
             );
             let mut label = body_label(&text, 13, CREAM);
             shrink_label(&mut label);
-            row.add_child(&label);
-            let mut buy = action_button("Buy", game_id, Action::Buy(id.clone()));
+            row_box.add_child(&label);
+            let mut buy = action_button("Buy", game_id, Action::Buy(row.id.clone()));
             buy.set_h_size_flags(SizeFlags::SHRINK_END);
-            let mut sell = action_button("Sell", game_id, Action::Sell(id));
+            let mut sell = action_button("Sell", game_id, Action::Sell(row.id.clone()));
             sell.set_h_size_flags(SizeFlags::SHRINK_END);
-            row.add_child(&buy);
-            row.add_child(&sell);
-            box_node.add_child(&row);
+            row_box.add_child(&buy);
+            row_box.add_child(&sell);
+            box_node.add_child(&row_box);
         }
+        self.market_key = Some(key);
     }
 
     fn market_rows(&self) -> Option<(String, Vec<MarketRow>)> {

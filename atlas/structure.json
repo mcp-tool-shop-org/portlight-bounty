@@ -3639,12 +3639,13 @@
           "exports": [
             "connect_port_pressed"
           ],
-          "hash": "f70e05e321fdb1605cd94641a8c74bb20912fd58b96f52a9fc448a3aec69308f",
+          "hash": "4b7ccb4a99fe157a917c701050057be97109f3729de707cea41d0d13f6496f5f",
           "importsFiles": [
             "crates/portlight-chart/src/lib.rs",
             "crates/portlight-sim/src/lib.rs"
           ],
-          "path": "crates/portlight-godot/src/chart_canvas.rs"
+          "path": "crates/portlight-godot/src/chart_canvas.rs",
+          "testsInside": true
         },
         {
           "exports": [
@@ -3911,57 +3912,52 @@
             {
               "in": "start_game",
               "kind": "match-err",
-              "line": 2013
+              "line": 2048
             },
             {
               "in": "start_captain",
               "kind": "match-err",
-              "line": 2230
+              "line": 2265
             },
             {
               "in": "start_captain_now",
               "kind": "match-err",
-              "line": 2245
+              "line": 2280
             },
             {
               "in": "start_captain_now",
               "kind": "match-err",
-              "line": 2253
+              "line": 2288
             },
             {
               "in": "begin_custom",
               "kind": "match-err",
-              "line": 2259
+              "line": 2294
             },
             {
               "in": "begin_custom_now",
               "kind": "match-err",
-              "line": 2274
+              "line": 2309
             },
             {
               "in": "begin_custom_now",
               "kind": "match-err",
-              "line": 2282
+              "line": 2317
             },
             {
               "in": "load_slot_now",
               "kind": "match-err",
-              "line": 2367
+              "line": 2402
             },
             {
               "in": "save_to_slot",
               "kind": "match-err",
-              "line": 2415
+              "line": 2450
             },
             {
               "in": "run_newgame_smoke",
               "kind": "match-err",
-              "line": 2439
-            },
-            {
-              "in": "run_newgame_smoke",
-              "kind": "match-err",
-              "line": 2446
+              "line": 2474
             },
             {
               "in": "run_newgame_smoke",
@@ -3971,400 +3967,405 @@
             {
               "in": "run_newgame_smoke",
               "kind": "match-err",
-              "line": 2494
+              "line": 2516
             },
             {
               "in": "run_newgame_smoke",
               "kind": "match-err",
-              "line": 2499
+              "line": 2529
+            },
+            {
+              "in": "run_newgame_smoke",
+              "kind": "match-err",
+              "line": 2534
             },
             {
               "in": "journal_sea_check",
               "kind": "match-err",
-              "line": 2722
+              "line": 2757
             },
             {
               "in": "stage_harbour_insurance",
               "kind": "match-err",
-              "line": 2902
+              "line": 2937
             },
             {
               "in": "stage_harbour_bank",
               "kind": "match-err",
-              "line": 2912
+              "line": 2947
             },
             {
               "in": "shipyard_repair",
               "kind": "match-err",
-              "line": 3434
+              "line": 3469
             },
             {
               "in": "shipyard_rename",
               "kind": "match-err",
-              "line": 3459
+              "line": 3494
             },
             {
               "in": "buy_hull",
               "kind": "match-err",
-              "line": 3550
+              "line": 3585
             },
             {
               "in": "install_hull_upgrade",
               "kind": "match-err",
-              "line": 3567
+              "line": 3602
             },
             {
               "in": "sell_docked_hull",
               "kind": "match-err",
-              "line": 3580
+              "line": 3615
             },
             {
               "in": "dock_flagship",
               "kind": "match-err",
-              "line": 3593
+              "line": 3628
             },
             {
               "in": "board_docked_hull",
               "kind": "match-err",
-              "line": 3606
+              "line": 3641
             },
             {
               "in": "run_harbour_smoke",
               "kind": "match-err",
-              "line": 4216
+              "line": 4251
             },
             {
               "in": "run_art",
               "kind": "match-err",
-              "line": 4371
+              "line": 4406
             },
             {
               "in": "sail_until_duel",
               "kind": "match-err",
-              "line": 4495
+              "line": 4530
             },
             {
               "in": "sail_until_duel",
               "kind": "match-err",
-              "line": 4502
+              "line": 4537
             },
             {
               "in": "sail_until_duel",
               "kind": "match-err",
-              "line": 4506
+              "line": 4541
             },
             {
               "in": "sail_until_duel",
               "kind": "match-err",
-              "line": 4514
+              "line": 4549
             },
             {
               "in": "depart_now",
               "kind": "match-err",
-              "line": 4809
+              "line": 4844
             },
             {
               "in": "next_day",
               "kind": "match-err",
-              "line": 4894
+              "line": 4929
             },
             {
               "in": "next_day",
               "kind": "match-err",
-              "line": 4959
+              "line": 4994
             },
             {
               "in": "trade",
               "kind": "match-err",
-              "line": 4997
+              "line": 5032
             },
             {
               "in": "trade",
               "kind": "err",
-              "line": 4997
+              "line": 5032
             },
             {
               "in": "trade",
               "kind": "match-err",
-              "line": 5026
+              "line": 5061
             },
             {
               "in": "trade",
               "kind": "err",
-              "line": 5026
+              "line": 5061
             },
             {
               "in": "trade",
               "kind": "match-err",
-              "line": 5038
+              "line": 5073
             },
             {
               "in": "work_docks",
               "kind": "match-err",
-              "line": 5115
+              "line": 5150
             },
             {
               "in": "hire_sailor",
               "kind": "match-err",
-              "line": 5157
+              "line": 5192
             },
             {
               "in": "buy_provisions",
               "kind": "match-err",
-              "line": 5195
+              "line": 5230
             },
             {
               "in": "apply_harbour",
               "kind": "match-err",
-              "line": 5321
+              "line": 5356
             },
             {
               "in": "deposit_cargo",
               "kind": "match-err",
-              "line": 5331
+              "line": 5366
             },
             {
               "in": "deposit_cargo",
               "kind": "match-err",
-              "line": 5345
+              "line": 5380
             },
             {
               "in": "withdraw_cargo",
               "kind": "match-err",
-              "line": 5354
+              "line": 5389
             },
             {
               "in": "withdraw_cargo",
               "kind": "match-err",
-              "line": 5368
+              "line": 5403
             },
             {
               "in": "repay_from_field",
               "kind": "match-err",
-              "line": 5377
+              "line": 5412
             },
             {
               "in": "repay_credit",
               "kind": "match-err",
-              "line": 5402
+              "line": 5437
             },
             {
               "in": "draw_from_field",
               "kind": "match-err",
-              "line": 5411
+              "line": 5446
             },
             {
               "in": "bank_from_field",
               "kind": "match-err",
-              "line": 5431
+              "line": 5466
             },
             {
               "in": "emergency_from_field",
               "kind": "match-err",
-              "line": 5442
+              "line": 5477
             },
             {
               "in": "apply_hire",
               "kind": "match-err",
-              "line": 5824
+              "line": 5859
             },
             {
               "in": "crew_fire",
               "kind": "match-err",
-              "line": 5845
+              "line": 5880
             },
             {
               "in": "crew_provision",
               "kind": "match-err",
-              "line": 5875
+              "line": 5910
             },
             {
               "in": "apply_train",
               "kind": "match-err",
-              "line": 6074
+              "line": 6109
             },
             {
               "in": "crew_equip_style",
               "kind": "match-err",
-              "line": 6091
+              "line": 6126
             },
             {
               "in": "apply_skill",
               "kind": "match-err",
-              "line": 6114
+              "line": 6149
             },
             {
               "in": "apply_recruit",
               "kind": "match-err",
-              "line": 6143
+              "line": 6178
             },
             {
               "in": "apply_dismiss",
               "kind": "match-err",
-              "line": 6160
+              "line": 6195
             },
             {
               "in": "apply_gear",
               "kind": "match-err",
-              "line": 6178
+              "line": 6213
             },
             {
               "in": "apply_maintain_gear",
               "kind": "match-err",
-              "line": 6196
+              "line": 6231
             },
             {
               "in": "apply_upgrade_gear",
               "kind": "match-err",
-              "line": 6220
+              "line": 6255
             },
             {
               "in": "pay_off_duel",
               "kind": "match-err",
-              "line": 6921
+              "line": 6956
             },
             {
               "in": "finish_duel_result",
               "kind": "match-err",
-              "line": 6943
+              "line": 6978
             },
             {
               "in": "check_report_under_bounty_fight",
               "kind": "match-err",
-              "line": 7213
+              "line": 7248
             },
             {
               "in": "check_report_under_bounty_fight",
               "kind": "match-err",
-              "line": 7219
+              "line": 7254
             },
             {
               "in": "accept_contract_offer",
               "kind": "match-err",
-              "line": 7960
+              "line": 7996
             },
             {
               "in": "complete_contract_offer",
               "kind": "match-err",
-              "line": 7977
+              "line": 8013
             },
             {
               "in": "confirm_abandon",
               "kind": "match-err",
-              "line": 8031
+              "line": 8067
             },
             {
               "in": "stage_progress_abandon",
               "kind": "match-err",
-              "line": 8400
+              "line": 8436
             },
             {
               "in": "finish_victory",
               "kind": "match-err",
-              "line": 9712
+              "line": 9791
             },
             {
               "in": "run_capture_cost",
               "kind": "match-err",
-              "line": 9778
+              "line": 9857
             },
             {
               "in": "open_bounty_hunt",
               "kind": "match-err",
-              "line": 9875
+              "line": 9954
             },
             {
               "in": "open_bounty_hunt",
               "kind": "match-err",
-              "line": 9878
+              "line": 9957
             },
             {
               "in": "ingest",
               "kind": "match-err",
-              "line": 9894
+              "line": 9973
             },
             {
               "in": "adopt_step",
               "kind": "match-err",
-              "line": 9932
+              "line": 10011
             },
             {
               "in": "adopt_step",
               "kind": "match-err",
-              "line": 9940
+              "line": 10019
             },
             {
               "in": "probe_naval",
               "kind": "match-err",
-              "line": 10064
+              "line": 10143
             },
             {
               "in": "run_hunt_smoke",
               "kind": "match-err",
-              "line": 10306
+              "line": 10385
             },
             {
               "in": "run_day_report_smoke",
               "kind": "match-err",
-              "line": 10769
+              "line": 10848
             },
             {
               "in": "run_contract_strip_smoke",
               "kind": "match-err",
-              "line": 11999
+              "line": 12078
             },
             {
               "in": "forage_day",
               "kind": "match-err",
-              "line": 12670
+              "line": 12749
             },
             {
               "in": "accept_listed",
               "kind": "match-err",
-              "line": 12697
+              "line": 12776
             },
             {
               "in": "pursue_bounty",
               "kind": "match-err",
-              "line": 12749
+              "line": 12828
             },
             {
               "in": "claim_listed",
               "kind": "match-err",
-              "line": 12766
+              "line": 12845
             },
             {
               "in": "advance_encounter_shot",
               "kind": "match-err",
-              "line": 14047
+              "line": 14126
             },
             {
               "in": "prepare_scripted_voyage",
               "kind": "match-err",
-              "line": 14160
+              "line": 14239
             },
             {
               "in": "prepare_scripted_voyage",
               "kind": "match-err",
-              "line": 14166
+              "line": 14245
             },
             {
               "in": "run_report_same_tick_encounter",
               "kind": "match-err",
-              "line": 14637
+              "line": 14716
             },
             {
               "in": "run_bounty_encounter",
               "kind": "match-err",
-              "line": 14747
+              "line": 14826
             },
             {
               "in": "run_bounty_encounter",
               "kind": "match-err",
-              "line": 14762
+              "line": 14841
             }
           ],
-          "hash": "2d989082496b834346b8f7c57636ff3a96690623b26426a9ab1e523c0ade1ec1",
+          "hash": "945b9f0b861389bb7d1f9cef97e99f9ce4579db1e78b2945cdc3542facd0f90b",
           "importOrder": [
             "crates/portlight-chart/src/lib.rs",
             "crates/portlight-sim/src/economy.rs",
@@ -5027,7 +5028,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 16,
+      "testedBy": 17,
       "testedInside": true,
       "unresolvedSites": 0
     },
@@ -7646,7 +7647,7 @@
           "testsInside": true
         },
         {
-          "hash": "566070b252ee5baab0c5072ba9b1c87f20ac5dd11761eef118d0cbbf6439c14c",
+          "hash": "5f13e9375231f3ce21ab5c93e8ad5bedc82e5c02aa31d5aca667842900142c76",
           "importOrder": [
             "crates/portlight-sim/src/campaign.rs",
             "crates/portlight-sim/src/content.rs",
@@ -10994,6 +10995,13 @@
         {
           "job": "godot",
           "matched": true,
+          "path": "crates/portlight-godot/src/chart_canvas.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "godot",
+          "matched": true,
           "path": "crates/portlight-godot/src/contract_strip.rs",
           "runKind": "executes",
           "via": "cargo test"
@@ -11700,7 +11708,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 78,
+      "runsCount": 79,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -11760,7 +11768,7 @@
           "step": "Parity allowlist and golden bytes"
         },
         {
-          "files": 17,
+          "files": 18,
           "job": "godot",
           "runner": "cargo test",
           "step": "Build the GDExtension"
@@ -12290,7 +12298,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "52b99f1128212f3348c18f8d26b06b1e6ea5bf97",
+    "commit": "d8da0250525061c0e56325a0c2363ac0060bf989",
     "tracked": 922
   },
   "landings": [
@@ -13940,7 +13948,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 73,
+  "testFiles": 74,
   "unassigned": [
     {
       "hash": "99613ac3501e5fb0c4b3ad965d47b55ef26e31cd82b7811b00e2f9dcbc3b6356",
