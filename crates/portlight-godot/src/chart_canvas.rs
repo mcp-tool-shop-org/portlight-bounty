@@ -1,6 +1,8 @@
 //! Draws one [`portlight_chart::ChartModel`]. No rules live here.
 
 use std::collections::HashMap;
+use std::rc::Rc;
+use std::sync::Arc;
 
 use godot::classes::canvas_item::TextureFilter;
 use godot::classes::{
@@ -18,8 +20,9 @@ use portlight_sim::LaneSuitability;
 #[class(base = Node2D)]
 pub struct ChartCanvas {
     base: Base<Node2D>,
-    model: Option<ChartModel>,
-    textures: HashMap<String, Gd<Texture2D>>,
+    model: Option<Arc<ChartModel>>,
+    textures: Rc<HashMap<String, Gd<Texture2D>>>,
+    drawables: Vec<Sortable>,
     /// In-chart names, badges, and lane captions. Separate so their filter
     /// can be linear while plates stay nearest.
     labels: Option<Gd<ChartLabels>>,
@@ -38,7 +41,8 @@ impl INode2D for ChartCanvas {
         Self {
             base,
             model: None,
-            textures: HashMap::new(),
+            textures: Rc::new(HashMap::new()),
+            drawables: Vec::new(),
             labels: None,
             camera: None,
             hover: String::new(),
@@ -66,12 +70,16 @@ impl INode2D for ChartCanvas {
 
     fn process(&mut self, delta: f64) {
         if self.tween_left <= 0.0 {
+            self.base_mut().set_process(false);
             return;
         }
         self.tween_left = (self.tween_left - delta as f32).max(0.0);
         let duration = portlight_chart::DAY_TWEEN_SECS;
         let t = 1.0 - (self.tween_left / duration).clamp(0.0, 1.0);
         self.shown_ship = Some(self.tween_from.lerp(self.tween_to, t));
+        if self.tween_left <= 0.0 {
+            self.base_mut().set_process(false);
+        }
         self.base_mut().queue_redraw();
     }
 
@@ -92,12 +100,13 @@ impl INode2D for ChartCanvas {
         let Some(model) = self.model.clone() else {
             return;
         };
-        self.ensure_textures(&model);
-        let textures = self.textures.clone();
+        let textures = Rc::clone(&self.textures);
         let hover = self.hover.clone();
         let ship_at = self
             .shown_ship
             .unwrap_or(Vector2::new(model.ship.at.0, model.ship.at.1));
+        fill_sorted_drawables(&mut self.drawables, &model, ship_at.y);
+        let drawables = std::mem::take(&mut self.drawables);
         let mut canvas = self.base_mut();
         let sea = Color::from_rgb(0.04, 0.07, 0.12);
         canvas.draw_rect(
@@ -130,31 +139,16 @@ impl INode2D for ChartCanvas {
             };
             draw_segment(&mut canvas, lane.from, lane.to, &lane.color, width);
         }
-        let mut drawables: Vec<Sortable> = model
-            .ports
-            .iter()
-            .map(|port| Sortable::Port(port.clone()))
-            .collect();
-        drawables.push(Sortable::Ship(model.ship.clone()));
-        for extra in &model.gallery {
-            drawables.push(Sortable::Gallery(extra.clone()));
-        }
-        drawables.sort_by(|a, b| {
-            let y = |item: &Sortable| match item {
-                Sortable::Port(port) => port.at.1,
-                // Sort by the drawn contact, which moves during the day tween.
-                Sortable::Ship(_) => ship_at.y,
-                Sortable::Gallery(ship) => ship.at.1,
-            };
-            y(a).partial_cmp(&y(b)).unwrap_or(std::cmp::Ordering::Equal)
-        });
-        for item in &drawables {
+        for &item in &drawables {
             match item {
-                Sortable::Port(port) => draw_port(&mut canvas, &textures, port, &hover),
-                Sortable::Ship(ship) => {
-                    draw_ship(&mut canvas, &textures, ship, ship_at);
+                Sortable::Port(index) => {
+                    draw_port(&mut canvas, &textures, &model.ports[index], &hover)
                 }
-                Sortable::Gallery(ship) => {
+                Sortable::Ship => {
+                    draw_ship(&mut canvas, &textures, &model.ship, ship_at);
+                }
+                Sortable::Gallery(index) => {
+                    let ship = &model.gallery[index];
                     draw_ship(
                         &mut canvas,
                         &textures,
@@ -164,6 +158,8 @@ impl INode2D for ChartCanvas {
                 }
             }
         }
+        drop(canvas);
+        self.drawables = drawables;
     }
 }
 
@@ -184,10 +180,32 @@ pub fn connect_port_pressed(
         .connect(move |port_id: GString| on_press(port_id));
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Sortable {
-    Port(ChartPort),
-    Ship(ShipMarker),
-    Gallery(ShipMarker),
+    Port(usize),
+    Ship,
+    Gallery(usize),
+}
+
+fn fill_sorted_drawables(drawables: &mut Vec<Sortable>, model: &ChartModel, ship_y: f32) {
+    drawables.clear();
+    drawables.reserve(model.ports.len() + 1 + model.gallery.len());
+    for index in 0..model.ports.len() {
+        drawables.push(Sortable::Port(index));
+    }
+    drawables.push(Sortable::Ship);
+    for index in 0..model.gallery.len() {
+        drawables.push(Sortable::Gallery(index));
+    }
+    drawables.sort_by(|a, b| {
+        let y = |item: &Sortable| match *item {
+            Sortable::Port(index) => model.ports[index].at.1,
+            // Sort by the drawn contact, which moves during the day tween.
+            Sortable::Ship => ship_y,
+            Sortable::Gallery(index) => model.gallery[index].at.1,
+        };
+        y(a).partial_cmp(&y(b)).unwrap_or(std::cmp::Ordering::Equal)
+    });
 }
 
 impl ChartCanvas {
@@ -214,8 +232,10 @@ impl ChartCanvas {
             self.tween_to = target;
             self.tween_left = portlight_chart::DAY_TWEEN_SECS;
         }
-        self.model = Some(model);
-        self.base_mut().set_process(true);
+        self.ensure_textures(&model);
+        self.model = Some(Arc::new(model));
+        let animating = self.tween_left > 0.0;
+        self.base_mut().set_process(animating);
         self.sync_labels();
         self.base_mut().queue_redraw();
     }
@@ -268,23 +288,29 @@ impl ChartCanvas {
     }
 
     fn ensure_textures(&mut self, model: &ChartModel) {
-        let mut ids = Vec::new();
+        let mut missing: Vec<&str> = Vec::new();
+        let mut collect_missing = |id: &'static str| {
+            if !self.textures.contains_key(id) && !missing.contains(&id) {
+                missing.push(id);
+            }
+        };
         for tile in &model.tiles {
-            ids.push(tile.asset_id);
+            collect_missing(tile.asset_id);
         }
         for port in &model.ports {
-            ids.push(port.marker_id);
+            collect_missing(port.marker_id);
         }
-        ids.push(model.ship.asset_id);
-        ids.push(model.ship.wake_id);
+        collect_missing(model.ship.asset_id);
+        collect_missing(model.ship.wake_id);
         for extra in &model.gallery {
-            ids.push(extra.asset_id);
-            ids.push(extra.wake_id);
+            collect_missing(extra.asset_id);
+            collect_missing(extra.wake_id);
         }
-        for id in ids {
-            if self.textures.contains_key(id) {
-                continue;
-            }
+        if missing.is_empty() {
+            return;
+        }
+        let textures = Rc::make_mut(&mut self.textures);
+        for id in missing {
             let Some(asset) = asset(id) else {
                 continue;
             };
@@ -295,7 +321,7 @@ impl ChartCanvas {
                 continue;
             };
             if let Ok(texture) = resource.try_cast::<Texture2D>() {
-                self.textures.insert(id.to_string(), texture);
+                textures.insert(id.to_string(), texture);
             }
         }
     }
@@ -405,7 +431,7 @@ const HOVER_PX: i32 = 15;
 #[class(base = Node2D)]
 struct ChartLabels {
     base: Base<Node2D>,
-    model: Option<ChartModel>,
+    model: Option<Arc<ChartModel>>,
     hover: String,
     hover_at: Vector2,
     font: Option<Gd<Font>>,
@@ -446,7 +472,7 @@ impl INode2D for ChartLabels {
 }
 
 impl ChartLabels {
-    fn set_scene(&mut self, model: Option<ChartModel>, hover: String, hover_at: Vector2) {
+    fn set_scene(&mut self, model: Option<Arc<ChartModel>>, hover: String, hover_at: Vector2) {
         self.model = model;
         self.hover = hover;
         self.hover_at = hover_at;
@@ -536,5 +562,38 @@ fn lane_caption(lane: &ChartLane) -> String {
         format!("{}d{tag}", lane.estimated_days)
     } else {
         format!("{} {}d{tag}", lane.destination_name, lane.estimated_days)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use portlight_chart::{docked_sloop_marker, project_chart};
+    use portlight_sim::Session;
+
+    #[test]
+    fn fill_sorted_drawables_orders_by_contact_y_and_reuses_buffer() {
+        let session = Session::new("Captain", "merchant", 42, None).expect("game");
+        let mut model = project_chart(&session);
+        model.gallery.push(docked_sloop_marker(0, -50));
+        let mut buf = Vec::new();
+        let ship_y = model.ship.at.1 + 25.0;
+        fill_sorted_drawables(&mut buf, &model, ship_y);
+        assert_eq!(buf.len(), model.ports.len() + 1 + model.gallery.len());
+        let ys: Vec<f32> = buf
+            .iter()
+            .map(|&item| match item {
+                Sortable::Port(index) => model.ports[index].at.1,
+                Sortable::Ship => ship_y,
+                Sortable::Gallery(index) => model.gallery[index].at.1,
+            })
+            .collect();
+        for pair in ys.windows(2) {
+            assert!(pair[0] <= pair[1], "drawables not Y-sorted: {ys:?}");
+        }
+        let cap = buf.capacity();
+        fill_sorted_drawables(&mut buf, &model, ship_y - 10.0);
+        assert_eq!(buf.capacity(), cap);
+        assert_eq!(buf.len(), model.ports.len() + 1 + model.gallery.len());
     }
 }
