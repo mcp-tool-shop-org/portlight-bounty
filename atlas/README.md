@@ -1,20 +1,14 @@
 # portlight-bounty: how it works
 
-Mapped at 2027-01-02 from commit f6c7fcd by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 6a82a4f by Atlas 1.28.0.
 
 ## What this is
 
 13 parts, mostly Rust (88 files), Python (16), Astro (2), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), shell (2) and GDScript (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).
 
-## What changed since 2027-01-01 (813798d)
+## What changed since 2027-01-02 (f6c7fcd)
 
-- CI now also runs scripts/ci_godot_smoke.sh and tools/test_ci_and_site_hygiene.py.
-- CI no longer runs godot/scenes/harbour_seam.tscn and godot/scenes/main.tscn.
-- .github/workflows/ is now read by tools/test_ci_and_site_hygiene.py.
-- .github/workflows/*.yml is now read by tools/test_ci_and_site_hygiene.py.
-- .github/workflows/ci.yml is now also read by tools/test_ci_and_site_hygiene.py.
-- And 5 more new writers and readers of places.
-- 3 files added and 11 changed content, across 6 parts.
+Nothing structural changed since 2027-01-02; 3 files changed content.
 
 ## What comes in
 
@@ -64,9 +58,17 @@ scripts holds only PowerShell and shell files, which this map does not read, so 
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+- **crates/portlight-sim/src/model.rs** and **crates/portlight-sim/src/snapshot.rs** changed together in 5 of 7 commits, inside the portlight-sim part.
+- **crates/portlight-sim/src/lib.rs** and **crates/portlight-sim/src/model.rs** changed together in 6 of 9 commits, inside the portlight-sim part.
+- **crates/portlight-sim/src/lib.rs** and **crates/portlight-sim/src/snapshot.rs** changed together in 6 of 9 commits, inside the portlight-sim part.
+- **crates/portlight-sim/tests/tuned_overlay.rs** and **tools/parity/pin_tuned.py** changed together in 4 of 6 commits, though neither part imports the other.
+- **crates/portlight-godot/src/game.rs** and **crates/portlight-godot/src/logic.rs** changed together in 36 of 61 commits, inside the portlight-godot part.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+1 file changed together with its own test, as expected.
+
+Confidence is low: fewer than 25 source files reach 10 revisions in the window.
+
+Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -114,6 +116,6 @@ Start at fuzz/fuzz_targets/fuzz_target_1.rs, which leads on to crates/portlight-
 - 11 writes and 20 reads go to a path their caller passes, not to this repository.
 - 1 write and 1 read go to a temporary directory, not to this repository.
 - 5 files belong to no part: hf/portlight-bounty-landing-art/README.md, hf/portlight-bounty-landing-art/metadata.jsonl, playtest/README.md and 2 more.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

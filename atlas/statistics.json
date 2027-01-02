@@ -7,7 +7,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -23,7 +23,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -39,7 +39,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -49,13 +49,13 @@
       "confidence": "low",
       "highWater": null,
       "name": "fuzz",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -65,13 +65,13 @@
       "confidence": "low",
       "highWater": null,
       "name": "godot",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -87,25 +87,25 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
           "portlight-godot"
         ]
       },
-      "cohesion": null,
+      "cohesion": 1,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "portlight-chart",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -115,29 +115,31 @@
       "confidence": "low",
       "highWater": null,
       "name": "portlight-cli",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 7,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 1,
       "cohesionDropped": false,
-      "confidence": "low",
+      "confidence": "full",
       "highWater": null,
       "name": "portlight-godot",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 71,
       "rebaseline": null
     },
     {
       "breakage": {
-        "coChangesOnly": [],
-        "collapsed": true,
+        "coChangesOnly": [
+          "tools"
+        ],
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
@@ -147,18 +149,18 @@
           "portlight-godot"
         ]
       },
-      "cohesion": null,
+      "cohesion": 0.792593,
       "cohesionDropped": false,
-      "confidence": "low",
+      "confidence": "full",
       "highWater": null,
       "name": "portlight-sim",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 48,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -174,7 +176,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -190,7 +192,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -200,23 +202,25 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 9,
       "rebaseline": null
     },
     {
       "breakage": {
-        "coChangesOnly": [],
-        "collapsed": true,
+        "coChangesOnly": [
+          "portlight-sim"
+        ],
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0.777778,
       "cohesionDropped": false,
-      "confidence": "low",
+      "confidence": "full",
       "highWater": null,
       "name": "tools",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 30,
       "rebaseline": null
     }
   ],
@@ -229,13 +233,13 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 1,
-        "lines": 1189,
+        "commits": 63,
+        "lines": 2257,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 53,
+        "commits": 3,
+        "lines": 67,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -244,128 +248,128 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 1,
+        "commits": 8,
         "lines": 25,
         "path": ".gitignore"
       },
       {
-        "commits": 1,
-        "lines": 142,
+        "commits": 17,
+        "lines": 180,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 1,
-        "lines": 61,
+        "commits": 4,
+        "lines": 79,
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 1,
-        "lines": 463,
+        "commits": 10,
+        "lines": 511,
         "path": "Cargo.lock"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 7,
+        "lines": 28,
         "path": "Cargo.toml"
       },
       {
-        "commits": 1,
-        "lines": 46,
+        "commits": 5,
+        "lines": 92,
         "path": "LICENSE"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 5,
+        "lines": 148,
         "path": "README.es.md"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 5,
+        "lines": 146,
         "path": "README.fr.md"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 5,
+        "lines": 140,
         "path": "README.hi.md"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 5,
+        "lines": 144,
         "path": "README.it.md"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 5,
+        "lines": 152,
         "path": "README.ja.md"
       },
       {
-        "commits": 1,
-        "lines": 89,
+        "commits": 41,
+        "lines": 675,
         "path": "README.md"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 5,
+        "lines": 146,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 5,
+        "lines": 150,
         "path": "README.zh.md"
       },
       {
-        "commits": 1,
-        "lines": 26,
+        "commits": 6,
+        "lines": 50,
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 70,
+        "commits": 8,
+        "lines": 118,
         "path": "SECURITY.md"
       },
       {
-        "commits": 1,
-        "lines": 82,
+        "commits": 5,
+        "lines": 156,
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 1,
-        "lines": 122,
+        "commits": 21,
+        "lines": 626,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 54,
+        "commits": 4,
+        "lines": 96,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 1,
-        "lines": 668,
+        "commits": 21,
+        "lines": 2627,
         "path": "atlas/page.json"
       },
       {
-        "commits": 1,
-        "lines": 5552,
+        "commits": 21,
+        "lines": 17724,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 1,
-        "lines": 13843,
+        "commits": 21,
+        "lines": 39842,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 1,
-        "lines": 22,
+        "commits": 3,
+        "lines": 40,
         "path": "codecov.yml"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 3,
+        "lines": 20,
         "path": "crates/portlight-chart/Cargo.toml"
       },
       {
-        "commits": 1,
-        "lines": 894,
+        "commits": 7,
+        "lines": 948,
         "path": "crates/portlight-chart/src/assets.rs"
       },
       {
@@ -379,18 +383,18 @@
         "path": "crates/portlight-chart/src/cover.rs"
       },
       {
-        "commits": 1,
-        "lines": 1211,
+        "commits": 7,
+        "lines": 1331,
         "path": "crates/portlight-chart/src/harbour.rs"
       },
       {
-        "commits": 1,
-        "lines": 317,
+        "commits": 7,
+        "lines": 355,
         "path": "crates/portlight-chart/src/landing.rs"
       },
       {
-        "commits": 1,
-        "lines": 39,
+        "commits": 7,
+        "lines": 61,
         "path": "crates/portlight-chart/src/lib.rs"
       },
       {
@@ -399,83 +403,83 @@
         "path": "crates/portlight-chart/src/placeholder.rs"
       },
       {
-        "commits": 1,
-        "lines": 454,
+        "commits": 2,
+        "lines": 466,
         "path": "crates/portlight-chart/src/project.rs"
       },
       {
-        "commits": 1,
-        "lines": 901,
+        "commits": 6,
+        "lines": 1071,
         "path": "crates/portlight-chart/src/seam.rs"
       },
       {
-        "commits": 1,
-        "lines": 1051,
+        "commits": 3,
+        "lines": 1087,
         "path": "crates/portlight-chart/src/view.rs"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 18,
         "path": "crates/portlight-cli/Cargo.toml"
       },
       {
-        "commits": 1,
-        "lines": 375,
+        "commits": 11,
+        "lines": 457,
         "path": "crates/portlight-cli/src/main.rs"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 18,
         "path": "crates/portlight-godot/Cargo.toml"
       },
       {
-        "commits": 1,
-        "lines": 540,
+        "commits": 3,
+        "lines": 690,
         "path": "crates/portlight-godot/src/chart_canvas.rs"
       },
       {
-        "commits": 1,
-        "lines": 468,
+        "commits": 4,
+        "lines": 508,
         "path": "crates/portlight-godot/src/contract_strip.rs"
       },
       {
-        "commits": 1,
-        "lines": 1258,
+        "commits": 10,
+        "lines": 1534,
         "path": "crates/portlight-godot/src/contracts_screen.rs"
       },
       {
-        "commits": 1,
-        "lines": 156,
+        "commits": 3,
+        "lines": 164,
         "path": "crates/portlight-godot/src/crew_screen.rs"
       },
       {
-        "commits": 1,
-        "lines": 4271,
+        "commits": 13,
+        "lines": 4773,
         "path": "crates/portlight-godot/src/day_report.rs"
       },
       {
-        "commits": 1,
-        "lines": 1179,
+        "commits": 7,
+        "lines": 1249,
         "path": "crates/portlight-godot/src/departure_check.rs"
       },
       {
-        "commits": 1,
-        "lines": 580,
+        "commits": 16,
+        "lines": 658,
         "path": "crates/portlight-godot/src/encounter_screen.rs"
       },
       {
-        "commits": 1,
-        "lines": 17544,
+        "commits": 62,
+        "lines": 19544,
         "path": "crates/portlight-godot/src/game.rs"
       },
       {
-        "commits": 1,
-        "lines": 254,
+        "commits": 5,
+        "lines": 328,
         "path": "crates/portlight-godot/src/harbour.rs"
       },
       {
-        "commits": 1,
-        "lines": 1864,
+        "commits": 12,
+        "lines": 2110,
         "path": "crates/portlight-godot/src/harbour_screen.rs"
       },
       {
@@ -484,28 +488,28 @@
         "path": "crates/portlight-godot/src/hints.rs"
       },
       {
-        "commits": 1,
-        "lines": 1359,
+        "commits": 14,
+        "lines": 1485,
         "path": "crates/portlight-godot/src/hunt_screen.rs"
       },
       {
-        "commits": 1,
-        "lines": 1285,
+        "commits": 8,
+        "lines": 1405,
         "path": "crates/portlight-godot/src/journal_screen.rs"
       },
       {
-        "commits": 1,
+        "commits": 17,
         "lines": 33,
         "path": "crates/portlight-godot/src/lib.rs"
       },
       {
-        "commits": 1,
-        "lines": 5627,
+        "commits": 39,
+        "lines": 6063,
         "path": "crates/portlight-godot/src/logic.rs"
       },
       {
-        "commits": 1,
-        "lines": 493,
+        "commits": 3,
+        "lines": 499,
         "path": "crates/portlight-godot/src/market.rs"
       },
       {
@@ -514,23 +518,23 @@
         "path": "crates/portlight-godot/src/newgame_screen.rs"
       },
       {
-        "commits": 1,
-        "lines": 2338,
+        "commits": 26,
+        "lines": 2504,
         "path": "crates/portlight-godot/src/playtest.rs"
       },
       {
-        "commits": 1,
-        "lines": 3135,
+        "commits": 10,
+        "lines": 3417,
         "path": "crates/portlight-godot/src/recap.rs"
       },
       {
-        "commits": 1,
-        "lines": 442,
+        "commits": 2,
+        "lines": 460,
         "path": "crates/portlight-godot/src/recap_card.rs"
       },
       {
-        "commits": 1,
-        "lines": 218,
+        "commits": 4,
+        "lines": 230,
         "path": "crates/portlight-godot/src/seam.rs"
       },
       {
@@ -544,63 +548,63 @@
         "path": "crates/portlight-godot/tests/chart_label_filter.rs"
       },
       {
-        "commits": 1,
-        "lines": 22,
+        "commits": 5,
+        "lines": 26,
         "path": "crates/portlight-sim/Cargo.toml"
       },
       {
-        "commits": 1,
-        "lines": 13918,
+        "commits": 11,
+        "lines": 14014,
         "path": "crates/portlight-sim/data/content.json"
       },
       {
-        "commits": 1,
-        "lines": 187,
+        "commits": 4,
+        "lines": 277,
         "path": "crates/portlight-sim/data/tuned_overlay.json"
       },
       {
-        "commits": 1,
-        "lines": 196,
+        "commits": 2,
+        "lines": 198,
         "path": "crates/portlight-sim/src/bank.rs"
       },
       {
-        "commits": 1,
-        "lines": 351,
+        "commits": 4,
+        "lines": 359,
         "path": "crates/portlight-sim/src/bounty.rs"
       },
       {
-        "commits": 1,
-        "lines": 1855,
+        "commits": 7,
+        "lines": 1919,
         "path": "crates/portlight-sim/src/campaign.rs"
       },
       {
-        "commits": 1,
-        "lines": 1074,
+        "commits": 4,
+        "lines": 1416,
         "path": "crates/portlight-sim/src/combat.rs"
       },
       {
-        "commits": 1,
-        "lines": 333,
+        "commits": 3,
+        "lines": 339,
         "path": "crates/portlight-sim/src/companion.rs"
       },
       {
-        "commits": 1,
-        "lines": 826,
+        "commits": 3,
+        "lines": 828,
         "path": "crates/portlight-sim/src/consequences.rs"
       },
       {
-        "commits": 1,
-        "lines": 1255,
+        "commits": 11,
+        "lines": 1271,
         "path": "crates/portlight-sim/src/content.rs"
       },
       {
-        "commits": 1,
-        "lines": 1121,
+        "commits": 4,
+        "lines": 1133,
         "path": "crates/portlight-sim/src/contracts.rs"
       },
       {
-        "commits": 1,
-        "lines": 167,
+        "commits": 2,
+        "lines": 191,
         "path": "crates/portlight-sim/src/cross_port_networks.rs"
       },
       {
@@ -609,53 +613,53 @@
         "path": "crates/portlight-sim/src/culture.rs"
       },
       {
-        "commits": 1,
-        "lines": 1051,
+        "commits": 6,
+        "lines": 1053,
         "path": "crates/portlight-sim/src/custom_captain.rs"
       },
       {
-        "commits": 1,
-        "lines": 174,
+        "commits": 3,
+        "lines": 184,
         "path": "crates/portlight-sim/src/duel.rs"
       },
       {
-        "commits": 1,
-        "lines": 817,
+        "commits": 5,
+        "lines": 1257,
         "path": "crates/portlight-sim/src/economy.rs"
       },
       {
-        "commits": 1,
-        "lines": 444,
+        "commits": 3,
+        "lines": 476,
         "path": "crates/portlight-sim/src/encounter.rs"
       },
       {
-        "commits": 1,
-        "lines": 515,
+        "commits": 11,
+        "lines": 529,
         "path": "crates/portlight-sim/src/error.rs"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 352,
         "path": "crates/portlight-sim/src/fleet.rs"
       },
       {
-        "commits": 1,
-        "lines": 225,
+        "commits": 2,
+        "lines": 227,
         "path": "crates/portlight-sim/src/hunting.rs"
       },
       {
-        "commits": 1,
-        "lines": 1520,
+        "commits": 6,
+        "lines": 1590,
         "path": "crates/portlight-sim/src/infrastructure.rs"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 277,
         "path": "crates/portlight-sim/src/injuries.rs"
       },
       {
-        "commits": 1,
-        "lines": 72,
+        "commits": 14,
+        "lines": 76,
         "path": "crates/portlight-sim/src/lib.rs"
       },
       {
@@ -664,37 +668,37 @@
         "path": "crates/portlight-sim/src/loot.rs"
       },
       {
-        "commits": 1,
-        "lines": 487,
+        "commits": 2,
+        "lines": 489,
         "path": "crates/portlight-sim/src/memory.rs"
       },
       {
-        "commits": 1,
-        "lines": 120,
+        "commits": 2,
+        "lines": 126,
         "path": "crates/portlight-sim/src/merchant.rs"
       },
       {
-        "commits": 1,
-        "lines": 1002,
+        "commits": 10,
+        "lines": 1006,
         "path": "crates/portlight-sim/src/model.rs"
       },
       {
-        "commits": 1,
-        "lines": 802,
+        "commits": 4,
+        "lines": 810,
         "path": "crates/portlight-sim/src/narrative.rs"
       },
       {
-        "commits": 1,
-        "lines": 952,
+        "commits": 7,
+        "lines": 1008,
         "path": "crates/portlight-sim/src/naval.rs"
       },
       {
-        "commits": 1,
-        "lines": 225,
+        "commits": 2,
+        "lines": 227,
         "path": "crates/portlight-sim/src/port_arrival_engine.rs"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 331,
         "path": "crates/portlight-sim/src/pyrand.rs"
       },
@@ -704,23 +708,23 @@
         "path": "crates/portlight-sim/src/reputation.rs"
       },
       {
-        "commits": 1,
-        "lines": 3958,
+        "commits": 16,
+        "lines": 4682,
         "path": "crates/portlight-sim/src/save.rs"
       },
       {
-        "commits": 1,
-        "lines": 1046,
+        "commits": 21,
+        "lines": 1090,
         "path": "crates/portlight-sim/src/script.rs"
       },
       {
-        "commits": 1,
-        "lines": 323,
+        "commits": 2,
+        "lines": 327,
         "path": "crates/portlight-sim/src/sea_culture.rs"
       },
       {
-        "commits": 1,
-        "lines": 8078,
+        "commits": 37,
+        "lines": 9004,
         "path": "crates/portlight-sim/src/session.rs"
       },
       {
@@ -729,38 +733,38 @@
         "path": "crates/portlight-sim/src/session_order_pricing_tests.rs"
       },
       {
-        "commits": 1,
-        "lines": 262,
+        "commits": 2,
+        "lines": 274,
         "path": "crates/portlight-sim/src/ship.rs"
       },
       {
-        "commits": 1,
-        "lines": 234,
+        "commits": 2,
+        "lines": 236,
         "path": "crates/portlight-sim/src/skills.rs"
       },
       {
-        "commits": 1,
-        "lines": 1662,
+        "commits": 11,
+        "lines": 1680,
         "path": "crates/portlight-sim/src/snapshot.rs"
       },
       {
-        "commits": 1,
-        "lines": 147,
+        "commits": 2,
+        "lines": 151,
         "path": "crates/portlight-sim/src/training.rs"
       },
       {
-        "commits": 1,
-        "lines": 429,
+        "commits": 4,
+        "lines": 435,
         "path": "crates/portlight-sim/src/tuned.rs"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 263,
         "path": "crates/portlight-sim/src/util.rs"
       },
       {
-        "commits": 1,
-        "lines": 1300,
+        "commits": 9,
+        "lines": 1360,
         "path": "crates/portlight-sim/src/voyage.rs"
       },
       {
@@ -769,18 +773,18 @@
         "path": "crates/portlight-sim/src/weapon_provenance.rs"
       },
       {
-        "commits": 1,
-        "lines": 337,
+        "commits": 2,
+        "lines": 353,
         "path": "crates/portlight-sim/src/weapon_quality.rs"
       },
       {
-        "commits": 1,
-        "lines": 190,
+        "commits": 8,
+        "lines": 202,
         "path": "crates/portlight-sim/src/world.rs"
       },
       {
-        "commits": 1,
-        "lines": 1301,
+        "commits": 6,
+        "lines": 1525,
         "path": "crates/portlight-sim/tests/balance_bot.rs"
       },
       {
@@ -794,18 +798,18 @@
         "path": "crates/portlight-sim/tests/fuzz_corpus.rs"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 800,
         "path": "crates/portlight-sim/tests/invariants.rs"
       },
       {
-        "commits": 1,
-        "lines": 1494,
+        "commits": 17,
+        "lines": 1626,
         "path": "crates/portlight-sim/tests/parity.rs"
       },
       {
-        "commits": 1,
-        "lines": 933,
+        "commits": 15,
+        "lines": 1001,
         "path": "crates/portlight-sim/tests/save_parity.rs"
       },
       {
@@ -819,52 +823,62 @@
         "path": "crates/portlight-sim/tests/shipped_rules.rs"
       },
       {
-        "commits": 1,
-        "lines": 459,
+        "commits": 5,
+        "lines": 505,
         "path": "crates/portlight-sim/tests/tuned_overlay.rs"
       },
       {
-        "commits": 1,
-        "lines": 392,
+        "commits": 2,
+        "lines": 698,
+        "path": "docs/BUILD-CHECK-WIN-MAC.md"
+      },
+      {
+        "commits": 15,
+        "lines": 1296,
+        "path": "docs/HANDOFF-GROK-BOTS.md"
+      },
+      {
+        "commits": 30,
+        "lines": 648,
         "path": "docs/PORTING-PLAN.md"
       },
       {
-        "commits": 1,
-        "lines": 238,
+        "commits": 10,
+        "lines": 278,
         "path": "docs/canon/README.md"
       },
       {
-        "commits": 1,
-        "lines": 42,
+        "commits": 6,
+        "lines": 52,
         "path": "docs/canon/captains/README.md"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 4,
+        "lines": 53,
         "path": "docs/canon/captains/bounty_hunter.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 43,
         "path": "docs/canon/captains/corsair.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 42,
         "path": "docs/canon/captains/dockhand.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 42,
         "path": "docs/canon/captains/merchant.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 42,
         "path": "docs/canon/captains/merchant_prince.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 42,
         "path": "docs/canon/captains/navigator.md"
       },
@@ -909,103 +923,103 @@
         "path": "docs/canon/captains/pirates/typhoon_mei.md"
       },
       {
-        "commits": 1,
-        "lines": 44,
+        "commits": 3,
+        "lines": 50,
         "path": "docs/canon/captains/privateer.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 42,
         "path": "docs/canon/captains/scholar.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 42,
         "path": "docs/canon/captains/smuggler.md"
       },
       {
-        "commits": 1,
-        "lines": 190,
+        "commits": 5,
+        "lines": 260,
         "path": "docs/canon/companions/README.md"
       },
       {
-        "commits": 1,
-        "lines": 77,
+        "commits": 2,
+        "lines": 91,
         "path": "docs/canon/companions/coin_mariam.md"
       },
       {
-        "commits": 1,
-        "lines": 76,
+        "commits": 2,
+        "lines": 90,
         "path": "docs/canon/companions/dockhand_pete.md"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 2,
+        "lines": 98,
         "path": "docs/canon/companions/dr_amara.md"
       },
       {
-        "commits": 1,
-        "lines": 82,
+        "commits": 2,
+        "lines": 96,
         "path": "docs/canon/companions/iron_marta.md"
       },
       {
-        "commits": 1,
-        "lines": 77,
+        "commits": 2,
+        "lines": 91,
         "path": "docs/canon/companions/old_henry.md"
       },
       {
-        "commits": 1,
-        "lines": 76,
+        "commits": 2,
+        "lines": 92,
         "path": "docs/canon/companions/patches.md"
       },
       {
-        "commits": 1,
-        "lines": 79,
+        "commits": 2,
+        "lines": 93,
         "path": "docs/canon/companions/red_tomas.md"
       },
       {
-        "commits": 1,
-        "lines": 88,
+        "commits": 2,
+        "lines": 116,
         "path": "docs/canon/companions/roles/marine.md"
       },
       {
-        "commits": 1,
-        "lines": 88,
+        "commits": 2,
+        "lines": 116,
         "path": "docs/canon/companions/roles/navigator.md"
       },
       {
-        "commits": 1,
-        "lines": 88,
+        "commits": 2,
+        "lines": 116,
         "path": "docs/canon/companions/roles/quartermaster.md"
       },
       {
-        "commits": 1,
-        "lines": 82,
+        "commits": 2,
+        "lines": 110,
         "path": "docs/canon/companions/roles/smuggler.md"
       },
       {
-        "commits": 1,
-        "lines": 88,
+        "commits": 2,
+        "lines": 120,
         "path": "docs/canon/companions/roles/surgeon.md"
       },
       {
-        "commits": 1,
-        "lines": 81,
+        "commits": 2,
+        "lines": 95,
         "path": "docs/canon/companions/rosa_the_fence.md"
       },
       {
-        "commits": 1,
-        "lines": 80,
+        "commits": 3,
+        "lines": 96,
         "path": "docs/canon/companions/shadow_kai.md"
       },
       {
-        "commits": 1,
-        "lines": 79,
+        "commits": 2,
+        "lines": 93,
         "path": "docs/canon/companions/star_lila.md"
       },
       {
-        "commits": 1,
-        "lines": 647,
+        "commits": 17,
+        "lines": 825,
         "path": "docs/canon/data-fixes.md"
       },
       {
@@ -1069,28 +1083,28 @@
         "path": "docs/canon/factions/silk_circle.md"
       },
       {
-        "commits": 1,
-        "lines": 44,
+        "commits": 2,
+        "lines": 88,
         "path": "docs/canon/landmarks/README.md"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 2,
+        "lines": 80,
         "path": "docs/canon/landmarks/blessing_pool.md"
       },
       {
-        "commits": 1,
-        "lines": 71,
+        "commits": 2,
+        "lines": 75,
         "path": "docs/canon/landmarks/cliff_tavern.md"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 2,
+        "lines": 80,
         "path": "docs/canon/landmarks/coral_palace.md"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 2,
+        "lines": 82,
         "path": "docs/canon/landmarks/cotton_steps.md"
       },
       {
@@ -1099,13 +1113,13 @@
         "path": "docs/canon/landmarks/distillery_row.md"
       },
       {
-        "commits": 1,
-        "lines": 74,
+        "commits": 2,
+        "lines": 76,
         "path": "docs/canon/landmarks/ember_peak.md"
       },
       {
-        "commits": 1,
-        "lines": 72,
+        "commits": 2,
+        "lines": 76,
         "path": "docs/canon/landmarks/free_port_bell.md"
       },
       {
@@ -1114,38 +1128,38 @@
         "path": "docs/canon/landmarks/gate_fortress.md"
       },
       {
-        "commits": 1,
-        "lines": 81,
+        "commits": 2,
+        "lines": 89,
         "path": "docs/canon/landmarks/grain_exchange.md"
       },
       {
-        "commits": 1,
-        "lines": 76,
+        "commits": 2,
+        "lines": 80,
         "path": "docs/canon/landmarks/great_foundry.md"
       },
       {
-        "commits": 1,
-        "lines": 75,
+        "commits": 2,
+        "lines": 79,
         "path": "docs/canon/landmarks/hanging_market.md"
       },
       {
-        "commits": 1,
-        "lines": 79,
+        "commits": 2,
+        "lines": 81,
         "path": "docs/canon/landmarks/loom_quarter.md"
       },
       {
-        "commits": 1,
-        "lines": 72,
+        "commits": 2,
+        "lines": 74,
         "path": "docs/canon/landmarks/master_shipyard.md"
       },
       {
-        "commits": 1,
-        "lines": 74,
+        "commits": 2,
+        "lines": 80,
         "path": "docs/canon/landmarks/porcelain_quarter.md"
       },
       {
-        "commits": 1,
-        "lines": 72,
+        "commits": 2,
+        "lines": 80,
         "path": "docs/canon/landmarks/porto_novo_beacon.md"
       },
       {
@@ -1154,33 +1168,33 @@
         "path": "docs/canon/landmarks/river_mouth_mines.md"
       },
       {
-        "commits": 1,
-        "lines": 74,
+        "commits": 2,
+        "lines": 78,
         "path": "docs/canon/landmarks/spice_bazaar.md"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 2,
+        "lines": 86,
         "path": "docs/canon/landmarks/storm_wall.md"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 2,
+        "lines": 82,
         "path": "docs/canon/landmarks/stormwall_fortress.md"
       },
       {
-        "commits": 1,
-        "lines": 76,
+        "commits": 2,
+        "lines": 78,
         "path": "docs/canon/landmarks/whale_arch.md"
       },
       {
-        "commits": 1,
-        "lines": 83,
+        "commits": 2,
+        "lines": 87,
         "path": "docs/canon/landmarks/wind_temple.md"
       },
       {
-        "commits": 1,
-        "lines": 37,
+        "commits": 2,
+        "lines": 39,
         "path": "docs/canon/lanes/README.md"
       },
       {
@@ -1194,8 +1208,8 @@
         "path": "docs/canon/lanes/deep_south_run.md"
       },
       {
-        "commits": 1,
-        "lines": 64,
+        "commits": 2,
+        "lines": 68,
         "path": "docs/canon/lanes/grain_road.md"
       },
       {
@@ -1204,8 +1218,8 @@
         "path": "docs/canon/lanes/iron_strait.md"
       },
       {
-        "commits": 1,
-        "lines": 60,
+        "commits": 2,
+        "lines": 64,
         "path": "docs/canon/lanes/long_crossing.md"
       },
       {
@@ -1224,7 +1238,7 @@
         "path": "docs/canon/lanes/porcelain_lane.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 59,
         "path": "docs/canon/lanes/shadow_lane.md"
       },
@@ -1234,7 +1248,7 @@
         "path": "docs/canon/lanes/silk_road_by_sea.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 61,
         "path": "docs/canon/lanes/smugglers_run.md"
       },
@@ -1259,78 +1273,78 @@
         "path": "docs/canon/lanes/volcanic_passage.md"
       },
       {
-        "commits": 1,
-        "lines": 206,
+        "commits": 4,
+        "lines": 250,
         "path": "docs/canon/merchants/README.md"
       },
       {
-        "commits": 1,
-        "lines": 92,
+        "commits": 2,
+        "lines": 100,
         "path": "docs/canon/merchants/adaeze_arms.md"
       },
       {
-        "commits": 1,
-        "lines": 87,
+        "commits": 2,
+        "lines": 101,
         "path": "docs/canon/merchants/chen_forge.md"
       },
       {
-        "commits": 1,
-        "lines": 87,
+        "commits": 2,
+        "lines": 101,
         "path": "docs/canon/merchants/devi_arms.md"
       },
       {
-        "commits": 1,
-        "lines": 89,
+        "commits": 2,
+        "lines": 97,
         "path": "docs/canon/merchants/fatima_armorworks.md"
       },
       {
-        "commits": 1,
-        "lines": 90,
+        "commits": 3,
+        "lines": 106,
         "path": "docs/canon/merchants/hamish_iron.md"
       },
       {
-        "commits": 1,
-        "lines": 84,
+        "commits": 2,
+        "lines": 92,
         "path": "docs/canon/merchants/kofi_leather.md"
       },
       {
-        "commits": 1,
-        "lines": 89,
+        "commits": 3,
+        "lines": 111,
         "path": "docs/canon/merchants/li_crossbow.md"
       },
       {
-        "commits": 1,
-        "lines": 90,
+        "commits": 2,
+        "lines": 98,
         "path": "docs/canon/merchants/malia_provisions.md"
       },
       {
-        "commits": 1,
-        "lines": 93,
+        "commits": 2,
+        "lines": 101,
         "path": "docs/canon/merchants/marco_the_blade.md"
       },
       {
-        "commits": 1,
-        "lines": 94,
+        "commits": 2,
+        "lines": 102,
         "path": "docs/canon/merchants/old_silva.md"
       },
       {
-        "commits": 1,
-        "lines": 96,
+        "commits": 2,
+        "lines": 104,
         "path": "docs/canon/merchants/sergeant_gruber.md"
       },
       {
-        "commits": 1,
-        "lines": 90,
+        "commits": 3,
+        "lines": 106,
         "path": "docs/canon/merchants/tane_warrior.md"
       },
       {
-        "commits": 1,
-        "lines": 90,
+        "commits": 2,
+        "lines": 98,
         "path": "docs/canon/merchants/widow_kael.md"
       },
       {
-        "commits": 1,
-        "lines": 88,
+        "commits": 2,
+        "lines": 96,
         "path": "docs/canon/merchants/yaa_sharpedge.md"
       },
       {
@@ -1364,13 +1378,13 @@
         "path": "docs/canon/officers/west_africa.md"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 2,
+        "lines": 47,
         "path": "docs/canon/player-types/README.md"
       },
       {
-        "commits": 1,
-        "lines": 100,
+        "commits": 4,
+        "lines": 108,
         "path": "docs/canon/player-types/bounty_hunter.md"
       },
       {
@@ -1379,8 +1393,8 @@
         "path": "docs/canon/player-types/corsair.md"
       },
       {
-        "commits": 1,
-        "lines": 97,
+        "commits": 2,
+        "lines": 99,
         "path": "docs/canon/player-types/dockhand.md"
       },
       {
@@ -1399,8 +1413,8 @@
         "path": "docs/canon/player-types/navigator.md"
       },
       {
-        "commits": 1,
-        "lines": 104,
+        "commits": 3,
+        "lines": 108,
         "path": "docs/canon/player-types/privateer.md"
       },
       {
@@ -1409,108 +1423,108 @@
         "path": "docs/canon/player-types/scholar.md"
       },
       {
-        "commits": 1,
-        "lines": 104,
+        "commits": 2,
+        "lines": 106,
         "path": "docs/canon/player-types/smuggler.md"
       },
       {
-        "commits": 1,
-        "lines": 157,
+        "commits": 7,
+        "lines": 175,
         "path": "docs/canon/ports/al_manar.md"
       },
       {
-        "commits": 1,
-        "lines": 161,
+        "commits": 7,
+        "lines": 175,
         "path": "docs/canon/ports/coral_throne.md"
       },
       {
-        "commits": 1,
-        "lines": 160,
+        "commits": 5,
+        "lines": 178,
         "path": "docs/canon/ports/corsairs_rest.md"
       },
       {
-        "commits": 1,
-        "lines": 153,
+        "commits": 6,
+        "lines": 169,
         "path": "docs/canon/ports/crosswind_isle.md"
       },
       {
-        "commits": 1,
-        "lines": 158,
+        "commits": 3,
+        "lines": 170,
         "path": "docs/canon/ports/dragons_gate.md"
       },
       {
-        "commits": 1,
-        "lines": 161,
+        "commits": 4,
+        "lines": 171,
         "path": "docs/canon/ports/ember_isle.md"
       },
       {
-        "commits": 1,
-        "lines": 147,
+        "commits": 3,
+        "lines": 157,
         "path": "docs/canon/ports/iron_point.md"
       },
       {
-        "commits": 1,
-        "lines": 161,
+        "commits": 7,
+        "lines": 179,
         "path": "docs/canon/ports/ironhaven.md"
       },
       {
-        "commits": 1,
-        "lines": 160,
+        "commits": 7,
+        "lines": 180,
         "path": "docs/canon/ports/jade_port.md"
       },
       {
-        "commits": 1,
-        "lines": 155,
+        "commits": 7,
+        "lines": 175,
         "path": "docs/canon/ports/monsoon_reach.md"
       },
       {
-        "commits": 1,
-        "lines": 151,
+        "commits": 5,
+        "lines": 165,
         "path": "docs/canon/ports/palm_cove.md"
       },
       {
-        "commits": 1,
-        "lines": 150,
+        "commits": 6,
+        "lines": 164,
         "path": "docs/canon/ports/pearl_shallows.md"
       },
       {
-        "commits": 1,
-        "lines": 168,
+        "commits": 6,
+        "lines": 188,
         "path": "docs/canon/ports/porto_novo.md"
       },
       {
-        "commits": 1,
-        "lines": 165,
+        "commits": 6,
+        "lines": 179,
         "path": "docs/canon/ports/silk_haven.md"
       },
       {
-        "commits": 1,
-        "lines": 164,
+        "commits": 6,
+        "lines": 178,
         "path": "docs/canon/ports/silva_bay.md"
       },
       {
-        "commits": 1,
-        "lines": 165,
+        "commits": 5,
+        "lines": 179,
         "path": "docs/canon/ports/spice_narrows.md"
       },
       {
-        "commits": 1,
-        "lines": 156,
+        "commits": 5,
+        "lines": 168,
         "path": "docs/canon/ports/stormwall.md"
       },
       {
-        "commits": 1,
-        "lines": 155,
+        "commits": 9,
+        "lines": 179,
         "path": "docs/canon/ports/sun_harbor.md"
       },
       {
-        "commits": 1,
-        "lines": 151,
+        "commits": 7,
+        "lines": 167,
         "path": "docs/canon/ports/thornport.md"
       },
       {
-        "commits": 1,
-        "lines": 154,
+        "commits": 7,
+        "lines": 168,
         "path": "docs/canon/ports/typhoon_anchorage.md"
       },
       {
@@ -1519,89 +1533,94 @@
         "path": "docs/canon/relations-matrix.md"
       },
       {
-        "commits": 1,
-        "lines": 138,
+        "commits": 3,
+        "lines": 170,
         "path": "docs/canon/skill-trainers/README.md"
       },
       {
-        "commits": 1,
-        "lines": 71,
+        "commits": 2,
+        "lines": 81,
         "path": "docs/canon/skill-trainers/forge_master_erik.md"
       },
       {
-        "commits": 1,
-        "lines": 70,
+        "commits": 2,
+        "lines": 78,
         "path": "docs/canon/skill-trainers/monsoon_tinker.md"
       },
       {
-        "commits": 1,
-        "lines": 70,
+        "commits": 2,
+        "lines": 78,
         "path": "docs/canon/skill-trainers/old_vasquez.md"
       },
       {
-        "commits": 1,
-        "lines": 69,
+        "commits": 2,
+        "lines": 77,
         "path": "docs/canon/skill-trainers/silva_bay_smiths.md"
       },
       {
-        "commits": 1,
-        "lines": 71,
+        "commits": 2,
+        "lines": 81,
         "path": "docs/canon/skill-trainers/typhoon_smith.md"
       },
       {
-        "commits": 1,
-        "lines": 165,
+        "commits": 4,
+        "lines": 227,
         "path": "docs/canon/style-masters/README.md"
       },
       {
-        "commits": 1,
-        "lines": 76,
+        "commits": 2,
+        "lines": 84,
         "path": "docs/canon/style-masters/dewi_ayu.md"
       },
       {
-        "commits": 1,
-        "lines": 76,
+        "commits": 2,
+        "lines": 84,
         "path": "docs/canon/style-masters/jarl_solveig.md"
       },
       {
-        "commits": 1,
-        "lines": 75,
+        "commits": 2,
+        "lines": 83,
         "path": "docs/canon/style-masters/kahoku_the_elder.md"
       },
       {
-        "commits": 1,
-        "lines": 76,
+        "commits": 2,
+        "lines": 84,
         "path": "docs/canon/style-masters/kolo_the_fist.md"
       },
       {
-        "commits": 1,
-        "lines": 77,
+        "commits": 2,
+        "lines": 85,
         "path": "docs/canon/style-masters/leilani_bonecatcher.md"
       },
       {
-        "commits": 1,
-        "lines": 75,
+        "commits": 3,
+        "lines": 87,
         "path": "docs/canon/style-masters/maestro_luciano.md"
       },
       {
-        "commits": 1,
-        "lines": 75,
+        "commits": 2,
+        "lines": 83,
         "path": "docs/canon/style-masters/nneka_ironfist.md"
       },
       {
-        "commits": 1,
-        "lines": 75,
+        "commits": 2,
+        "lines": 83,
         "path": "docs/canon/style-masters/pak_reza.md"
       },
       {
-        "commits": 1,
-        "lines": 77,
+        "commits": 2,
+        "lines": 85,
         "path": "docs/canon/style-masters/red_hamish.md"
       },
       {
-        "commits": 1,
-        "lines": 75,
+        "commits": 3,
+        "lines": 103,
         "path": "docs/canon/style-masters/senora_vega.md"
+      },
+      {
+        "commits": 3,
+        "lines": 22,
+        "path": "docs/playtest/README.md"
       },
       {
         "commits": 1,
@@ -1609,17 +1628,77 @@
         "path": "docs/playtest/balance/contraband-probe.md"
       },
       {
-        "commits": 1,
-        "lines": 58,
+        "commits": 8,
+        "lines": 308,
         "path": "docs/playtest/balance/pt-s0r-summary.md"
       },
       {
-        "commits": 1,
-        "lines": 811,
+        "commits": 8,
+        "lines": 10445,
         "path": "docs/playtest/balance/pt-s0r.csv"
       },
       {
-        "commits": 1,
+        "commits": 2,
+        "lines": 128,
+        "path": "docs/playtest/fix-a-acceptance-player.md"
+      },
+      {
+        "commits": 2,
+        "lines": 280,
+        "path": "docs/playtest/playtest-bridge-consult-brief.md"
+      },
+      {
+        "commits": 3,
+        "lines": 178,
+        "path": "docs/playtest/playtest-contract-strip-criteria-STUB.md"
+      },
+      {
+        "commits": 3,
+        "lines": 504,
+        "path": "docs/playtest/playtest-criteria-draft.md"
+      },
+      {
+        "commits": 4,
+        "lines": 238,
+        "path": "docs/playtest/playtest-escape-undock-criteria.md"
+      },
+      {
+        "commits": 3,
+        "lines": 104,
+        "path": "docs/playtest/playtest-harness-status.md"
+      },
+      {
+        "commits": 2,
+        "lines": 152,
+        "path": "docs/playtest/playtest-mike-runbook.md"
+      },
+      {
+        "commits": 3,
+        "lines": 186,
+        "path": "docs/playtest/playtest-pier-after-fix-a-STUB.md"
+      },
+      {
+        "commits": 3,
+        "lines": 360,
+        "path": "docs/playtest/playtest-plan-portable-for-mike.md"
+      },
+      {
+        "commits": 2,
+        "lines": 220,
+        "path": "docs/playtest/playtest-portlight-v0.playtest.json"
+      },
+      {
+        "commits": 7,
+        "lines": 174,
+        "path": "docs/playtest/playtest-rpc-choice-ids.md"
+      },
+      {
+        "commits": 2,
+        "lines": 66,
+        "path": "docs/playtest/playtest-seats-README.md"
+      },
+      {
+        "commits": 15,
         "lines": 0,
         "path": "docs/screenshots/chart-1280.png"
       },
@@ -1629,7 +1708,7 @@
         "path": "docs/screenshots/chart-at-sea-first.png"
       },
       {
-        "commits": 1,
+        "commits": 8,
         "lines": 0,
         "path": "docs/screenshots/chart-cutter-f7.png"
       },
@@ -1639,17 +1718,17 @@
         "path": "docs/screenshots/chart-hint-first-contract.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/chart-status-banked.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/contract-strip-active.png"
       },
       {
-        "commits": 1,
+        "commits": 5,
         "lines": 0,
         "path": "docs/screenshots/contract-strip-urgent.png"
       },
@@ -1659,17 +1738,17 @@
         "path": "docs/screenshots/contracts-abandon-armed.png"
       },
       {
-        "commits": 1,
+        "commits": 7,
         "lines": 0,
         "path": "docs/screenshots/contracts-active.png"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "docs/screenshots/contracts-board.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/contracts-empty.png"
       },
@@ -1679,102 +1758,102 @@
         "path": "docs/screenshots/contracts-recap-abandoned.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/crew-companions.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/crew-provisions.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/crew-roster.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/crew-training.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/day-report-arrival.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/day-report-deadline.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/day-report-expired.png"
       },
       {
-        "commits": 1,
+        "commits": 5,
         "lines": 0,
         "path": "docs/screenshots/day-report-full.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/day-report-over-encounter.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/day-report-over-screen.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/day-report-week.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/departure-check-worst.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/departure-check.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/encounter-approach.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/encounter-boarding.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/encounter-fight.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/encounter-galleon.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/encounter-loss-outcome.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/encounter-naval.png"
       },
       {
-        "commits": 1,
+        "commits": 9,
         "lines": 0,
         "path": "docs/screenshots/encounter-outcome.png"
       },
@@ -1784,12 +1863,12 @@
         "path": "docs/screenshots/encounter-recap-sunk-full.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/encounter-recap-sunk.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/encounter-recap-won.png"
       },
@@ -1804,107 +1883,107 @@
         "path": "docs/screenshots/flat-deck-z100.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/harbour-bank.png"
       },
       {
-        "commits": 1,
+        "commits": 7,
         "lines": 0,
         "path": "docs/screenshots/harbour-broker.png"
       },
       {
-        "commits": 1,
+        "commits": 7,
         "lines": 0,
         "path": "docs/screenshots/harbour-finance.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/harbour-insurance.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/harbour-seam-vertex-crop.png"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "docs/screenshots/harbour-seam-z072.png"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "docs/screenshots/harbour-seam-z100.png"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "docs/screenshots/harbour-warehouse.png"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "docs/screenshots/hunt-active.png"
       },
       {
-        "commits": 1,
+        "commits": 6,
         "lines": 0,
         "path": "docs/screenshots/hunt-board.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/hunt-confirm.png"
       },
       {
-        "commits": 1,
+        "commits": 5,
         "lines": 0,
         "path": "docs/screenshots/hunt-forage.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/journal-chronicle.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/journal-memories.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/journal-victory.png"
       },
       {
-        "commits": 1,
+        "commits": 5,
         "lines": 0,
         "path": "docs/screenshots/market-contract-paid-more.png"
       },
       {
-        "commits": 1,
+        "commits": 5,
         "lines": 0,
         "path": "docs/screenshots/market-contract-paid.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/market-contract-progress.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/market-contract-recap-paid-two.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/market-contract-recap-paid.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/newgame-captains.png"
       },
@@ -1914,12 +1993,12 @@
         "path": "docs/screenshots/newgame-custom.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/newgame-load.png"
       },
       {
-        "commits": 1,
+        "commits": 10,
         "lines": 0,
         "path": "docs/screenshots/newgame-save.png"
       },
@@ -1929,32 +2008,32 @@
         "path": "docs/screenshots/newgame-title.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/quay-paving-z072.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/quay-paving-z100.png"
       },
       {
-        "commits": 1,
+        "commits": 4,
         "lines": 0,
         "path": "docs/screenshots/shipyard-flagship.png"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 0,
         "path": "docs/screenshots/shipyard-fleet.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/shipyard-yard.png"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "docs/screenshots/storm-recap-sunk.png"
       },
@@ -2069,8 +2148,8 @@
         "path": "godot/assets/catalog/locked-ids.csv"
       },
       {
-        "commits": 1,
-        "lines": 5466,
+        "commits": 7,
+        "lines": 6082,
         "path": "godot/assets/landing/MANIFEST.json"
       },
       {
@@ -2474,7 +2553,7 @@
         "path": "godot/assets/landing/chart/ships/ship_sloop/ship_sloop_wake.png.import"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "godot/assets/landing/ground/quay_flag_a.png"
       },
@@ -2484,7 +2563,7 @@
         "path": "godot/assets/landing/ground/quay_flag_a.png.import"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "godot/assets/landing/ground/quay_flag_b.png"
       },
@@ -2494,7 +2573,7 @@
         "path": "godot/assets/landing/ground/quay_flag_b.png.import"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 0,
         "path": "godot/assets/landing/ground/quay_flag_c.png"
       },
@@ -2874,17 +2953,17 @@
         "path": "godot/icon.svg.import"
       },
       {
-        "commits": 1,
-        "lines": 168,
+        "commits": 3,
+        "lines": 170,
         "path": "godot/playtest_bridge.gd"
       },
       {
-        "commits": 1,
-        "lines": 16,
+        "commits": 2,
+        "lines": 24,
         "path": "godot/portlight.gdextension"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 35,
         "path": "godot/project.godot"
       },
@@ -2909,8 +2988,8 @@
         "path": "hf/portlight-bounty-landing-art/metadata.jsonl"
       },
       {
-        "commits": 1,
-        "lines": 668,
+        "commits": 12,
+        "lines": 974,
         "path": "parity/expected_divergences.json"
       },
       {
@@ -3049,8 +3128,8 @@
         "path": "parity/golden/board_fleet_ship.json"
       },
       {
-        "commits": 1,
-        "lines": 2440,
+        "commits": 3,
+        "lines": 2472,
         "path": "parity/golden/boarding.json"
       },
       {
@@ -3059,13 +3138,13 @@
         "path": "parity/golden/bounty_board.json"
       },
       {
-        "commits": 1,
-        "lines": 2493,
+        "commits": 4,
+        "lines": 2511,
         "path": "parity/golden/bounty_claim.json"
       },
       {
-        "commits": 1,
-        "lines": 2500,
+        "commits": 3,
+        "lines": 2502,
         "path": "parity/golden/bounty_claim_sail.json"
       },
       {
@@ -3114,32 +3193,32 @@
         "path": "parity/golden/buy_warehouse.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1831,
         "path": "parity/golden/captain_bounty_hunter_s1.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1948,
         "path": "parity/golden/captain_bounty_hunter_s42.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1770,
         "path": "parity/golden/captain_corsair_s1.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1902,
         "path": "parity/golden/captain_corsair_s42.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1841,
         "path": "parity/golden/captain_dockhand_s1.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1933,
         "path": "parity/golden/captain_dockhand_s42.json"
       },
@@ -3174,42 +3253,42 @@
         "path": "parity/golden/captain_navigator_s42.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1834,
         "path": "parity/golden/captain_privateer_s1.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1951,
         "path": "parity/golden/captain_privateer_s42.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1809,
         "path": "parity/golden/captain_scholar_s1.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1897,
         "path": "parity/golden/captain_scholar_s42.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1827,
         "path": "parity/golden/captain_smuggler_s1.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1919,
         "path": "parity/golden/captain_smuggler_s42.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 7676,
         "path": "parity/golden/capture_decline.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 6162,
         "path": "parity/golden/capture_fleet_full.json"
       },
@@ -3219,23 +3298,23 @@
         "path": "parity/golden/capture_prize.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 2447,
         "path": "parity/golden/capture_spare_prefix.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 7631,
         "path": "parity/golden/capture_too_few.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 7631,
         "path": "parity/golden/capture_too_many.json"
       },
       {
-        "commits": 1,
-        "lines": 1830,
+        "commits": 3,
+        "lines": 1924,
         "path": "parity/golden/cargo_loss.json"
       },
       {
@@ -3244,8 +3323,8 @@
         "path": "parity/golden/consequences.json"
       },
       {
-        "commits": 1,
-        "lines": 2015,
+        "commits": 4,
+        "lines": 2961,
         "path": "parity/golden/contraband_sell.json"
       },
       {
@@ -3254,17 +3333,17 @@
         "path": "parity/golden/contract_accept.json"
       },
       {
-        "commits": 1,
-        "lines": 1896,
+        "commits": 3,
+        "lines": 2204,
         "path": "parity/golden/contract_arrival_rng.json"
       },
       {
-        "commits": 1,
-        "lines": 1923,
+        "commits": 3,
+        "lines": 1995,
         "path": "parity/golden/contract_complete.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1793,
         "path": "parity/golden/contract_expire.json"
       },
@@ -3274,8 +3353,8 @@
         "path": "parity/golden/credit_default.json"
       },
       {
-        "commits": 1,
-        "lines": 1996,
+        "commits": 3,
+        "lines": 2040,
         "path": "parity/golden/crew_minimum.json"
       },
       {
@@ -3374,28 +3453,28 @@
         "path": "parity/golden/dock_work.json"
       },
       {
-        "commits": 1,
-        "lines": 5191,
+        "commits": 2,
+        "lines": 6367,
         "path": "parity/golden/dry_dock_named.json"
       },
       {
-        "commits": 1,
-        "lines": 1713,
+        "commits": 3,
+        "lines": 1715,
         "path": "parity/golden/duel_block.json"
       },
       {
-        "commits": 1,
-        "lines": 1801,
+        "commits": 4,
+        "lines": 1853,
         "path": "parity/golden/duel_draw.json"
       },
       {
-        "commits": 1,
-        "lines": 1706,
+        "commits": 3,
+        "lines": 1708,
         "path": "parity/golden/duel_invalid.json"
       },
       {
-        "commits": 1,
-        "lines": 1772,
+        "commits": 4,
+        "lines": 1786,
         "path": "parity/golden/duel_loss.json"
       },
       {
@@ -3404,18 +3483,18 @@
         "path": "parity/golden/duel_none.json"
       },
       {
-        "commits": 1,
-        "lines": 1774,
+        "commits": 4,
+        "lines": 1844,
         "path": "parity/golden/duel_resolve.json"
       },
       {
-        "commits": 1,
-        "lines": 1706,
+        "commits": 3,
+        "lines": 1708,
         "path": "parity/golden/duel_short.json"
       },
       {
-        "commits": 1,
-        "lines": 1798,
+        "commits": 4,
+        "lines": 1846,
         "path": "parity/golden/duel_win.json"
       },
       {
@@ -3429,23 +3508,23 @@
         "path": "parity/golden/encounter_negotiate.json"
       },
       {
-        "commits": 1,
-        "lines": 1647,
+        "commits": 3,
+        "lines": 1649,
         "path": "parity/golden/event_ceremony.json"
       },
       {
-        "commits": 1,
-        "lines": 1765,
+        "commits": 4,
+        "lines": 1855,
         "path": "parity/golden/event_foreign.json"
       },
       {
-        "commits": 1,
-        "lines": 1685,
+        "commits": 3,
+        "lines": 1733,
         "path": "parity/golden/event_musician.json"
       },
       {
-        "commits": 1,
-        "lines": 1670,
+        "commits": 3,
+        "lines": 1672,
         "path": "parity/golden/event_whale.json"
       },
       {
@@ -3454,8 +3533,8 @@
         "path": "parity/golden/fire_crew.json"
       },
       {
-        "commits": 1,
-        "lines": 1684,
+        "commits": 2,
+        "lines": 1686,
         "path": "parity/golden/fleet_convoy.json"
       },
       {
@@ -3469,18 +3548,18 @@
         "path": "parity/golden/fleet_transfer.json"
       },
       {
-        "commits": 1,
-        "lines": 1960,
+        "commits": 5,
+        "lines": 4742,
         "path": "parity/golden/g9.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 2451,
         "path": "parity/golden/gear_armor.json"
       },
       {
-        "commits": 1,
-        "lines": 1997,
+        "commits": 3,
+        "lines": 2033,
         "path": "parity/golden/hire_and_sail.json"
       },
       {
@@ -3509,8 +3588,8 @@
         "path": "parity/golden/hire_sea.json"
       },
       {
-        "commits": 1,
-        "lines": 2612,
+        "commits": 4,
+        "lines": 3380,
         "path": "parity/golden/hull_day20.json"
       },
       {
@@ -3539,17 +3618,17 @@
         "path": "parity/golden/hunt_sea_success.json"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 2460,
         "path": "parity/golden/injury_heal.json"
       },
       {
-        "commits": 1,
-        "lines": 1823,
+        "commits": 3,
+        "lines": 1933,
         "path": "parity/golden/inspection_rep.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1800,
         "path": "parity/golden/insurance_claim.json"
       },
@@ -3579,7 +3658,7 @@
         "path": "parity/golden/narrative_beats.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1896,
         "path": "parity/golden/naval_combat.json"
       },
@@ -3599,7 +3678,7 @@
         "path": "parity/golden/port_arrival.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1618,
         "path": "parity/golden/port_days.json"
       },
@@ -3629,8 +3708,8 @@
         "path": "parity/golden/rename_ship.json"
       },
       {
-        "commits": 1,
-        "lines": 1792,
+        "commits": 2,
+        "lines": 1838,
         "path": "parity/golden/repair_fleet.json"
       },
       {
@@ -3649,8 +3728,8 @@
         "path": "parity/golden/save_reload.json"
       },
       {
-        "commits": 1,
-        "lines": 1723,
+        "commits": 4,
+        "lines": 1751,
         "path": "parity/golden/save_roundtrip.json"
       },
       {
@@ -3659,13 +3738,13 @@
         "path": "parity/golden/save_slots.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 298,
         "path": "parity/golden/save_v1.json"
       },
       {
-        "commits": 1,
-        "lines": 1894,
+        "commits": 2,
+        "lines": 1944,
         "path": "parity/golden/sea_captain_agency.json"
       },
       {
@@ -3684,8 +3763,8 @@
         "path": "parity/golden/skill_spend.json"
       },
       {
-        "commits": 1,
-        "lines": 1875,
+        "commits": 4,
+        "lines": 2913,
         "path": "parity/golden/smuggler.json"
       },
       {
@@ -3694,7 +3773,7 @@
         "path": "parity/golden/take_credit.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1683,
         "path": "parity/golden/trade_in_port.json"
       },
@@ -3704,7 +3783,7 @@
         "path": "parity/golden/train_crew.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 1699,
         "path": "parity/golden/upgrade_naval.json"
       },
@@ -3714,23 +3793,23 @@
         "path": "parity/golden/victory_cases.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 2575,
         "path": "parity/golden/victory_provenance.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 2449,
         "path": "parity/golden/victory_spare.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 2450,
         "path": "parity/golden/victory_takeall.json"
       },
       {
-        "commits": 1,
-        "lines": 1934,
+        "commits": 4,
+        "lines": 2902,
         "path": "parity/golden/voyage.json"
       },
       {
@@ -3749,8 +3828,8 @@
         "path": "parity/golden/work_at_sea.json"
       },
       {
-        "commits": 1,
-        "lines": 16030,
+        "commits": 3,
+        "lines": 125216,
         "path": "parity/rust_tuned_pins.json"
       },
       {
@@ -3869,8 +3948,8 @@
         "path": "parity/scripts/bounty_unknown.txt"
       },
       {
-        "commits": 1,
-        "lines": 8,
+        "commits": 2,
+        "lines": 12,
         "path": "parity/scripts/broker_board.txt"
       },
       {
@@ -4034,8 +4113,8 @@
         "path": "parity/scripts/contract_arrival_rng.txt"
       },
       {
-        "commits": 1,
-        "lines": 12,
+        "commits": 2,
+        "lines": 14,
         "path": "parity/scripts/contract_complete.txt"
       },
       {
@@ -4149,8 +4228,8 @@
         "path": "parity/scripts/dock_work.txt"
       },
       {
-        "commits": 1,
-        "lines": 114,
+        "commits": 2,
+        "lines": 130,
         "path": "parity/scripts/dry_dock_named.txt"
       },
       {
@@ -4159,8 +4238,8 @@
         "path": "parity/scripts/duel_block.txt"
       },
       {
-        "commits": 1,
-        "lines": 6,
+        "commits": 2,
+        "lines": 8,
         "path": "parity/scripts/duel_draw.txt"
       },
       {
@@ -4189,8 +4268,8 @@
         "path": "parity/scripts/duel_short.txt"
       },
       {
-        "commits": 1,
-        "lines": 6,
+        "commits": 2,
+        "lines": 8,
         "path": "parity/scripts/duel_win.txt"
       },
       {
@@ -4284,8 +4363,8 @@
         "path": "parity/scripts/hire_sea.txt"
       },
       {
-        "commits": 1,
-        "lines": 55,
+        "commits": 2,
+        "lines": 57,
         "path": "parity/scripts/hull_day20.txt"
       },
       {
@@ -4404,8 +4483,8 @@
         "path": "parity/scripts/rename_ship.txt"
       },
       {
-        "commits": 1,
-        "lines": 10,
+        "commits": 2,
+        "lines": 16,
         "path": "parity/scripts/repair_fleet.txt"
       },
       {
@@ -4419,8 +4498,8 @@
         "path": "parity/scripts/save_reload.txt"
       },
       {
-        "commits": 1,
-        "lines": 16,
+        "commits": 2,
+        "lines": 18,
         "path": "parity/scripts/sea_captain_agency.txt"
       },
       {
@@ -4479,8 +4558,8 @@
         "path": "parity/scripts/victory_takeall.txt"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 24,
         "path": "parity/scripts/voyage.txt"
       },
       {
@@ -4499,38 +4578,38 @@
         "path": "parity/scripts/work_at_sea.txt"
       },
       {
-        "commits": 1,
-        "lines": 55,
+        "commits": 2,
+        "lines": 67,
         "path": "parity/shipped/README.md"
       },
       {
-        "commits": 1,
-        "lines": 1892,
+        "commits": 3,
+        "lines": 1940,
         "path": "parity/shipped/golden/contract_delivery_reputation.json"
       },
       {
-        "commits": 1,
-        "lines": 1679,
+        "commits": 3,
+        "lines": 1825,
         "path": "parity/shipped/golden/dock_wait_sell_back.json"
       },
       {
-        "commits": 1,
-        "lines": 1920,
+        "commits": 3,
+        "lines": 2088,
         "path": "parity/shipped/golden/duel_pay_off.json"
       },
       {
-        "commits": 1,
-        "lines": 1666,
+        "commits": 2,
+        "lines": 2346,
         "path": "parity/shipped/golden/order_pricing.json"
       },
       {
-        "commits": 1,
-        "lines": 1726,
+        "commits": 2,
+        "lines": 2400,
         "path": "parity/shipped/golden/order_pricing_single_units.json"
       },
       {
-        "commits": 1,
-        "lines": 1946,
+        "commits": 3,
+        "lines": 2062,
         "path": "parity/shipped/golden/pending_duel_freeze.json"
       },
       {
@@ -4539,33 +4618,33 @@
         "path": "parity/shipped/golden/pending_duel_still_at_sea.json"
       },
       {
-        "commits": 1,
-        "lines": 1834,
+        "commits": 3,
+        "lines": 2564,
         "path": "parity/shipped/golden/same_day_round_trips.json"
       },
       {
-        "commits": 1,
-        "lines": 1667,
+        "commits": 3,
+        "lines": 2429,
         "path": "parity/shipped/golden/same_port_sell_back.json"
       },
       {
-        "commits": 1,
-        "lines": 1791,
+        "commits": 2,
+        "lines": 1837,
         "path": "parity/shipped/golden/unpaid_wages_at_sea.json"
       },
       {
-        "commits": 1,
-        "lines": 1588,
+        "commits": 2,
+        "lines": 2256,
         "path": "parity/shipped/golden/weapon_field_repair_not_owned.json"
       },
       {
-        "commits": 1,
-        "lines": 1588,
+        "commits": 2,
+        "lines": 2256,
         "path": "parity/shipped/golden/weapon_maintain_not_owned.json"
       },
       {
-        "commits": 1,
-        "lines": 1588,
+        "commits": 2,
+        "lines": 2256,
         "path": "parity/shipped/golden/weapon_smith_not_owned.json"
       },
       {
@@ -4614,8 +4693,8 @@
         "path": "parity/shipped/scripts/same_port_sell_back.txt"
       },
       {
-        "commits": 1,
-        "lines": 12,
+        "commits": 2,
+        "lines": 16,
         "path": "parity/shipped/scripts/unpaid_wages_at_sea.txt"
       },
       {
@@ -4634,18 +4713,23 @@
         "path": "parity/shipped/scripts/weapon_smith_not_owned.txt"
       },
       {
-        "commits": 1,
-        "lines": 44,
+        "commits": 11,
+        "lines": 92,
         "path": "playtest/README.md"
       },
       {
-        "commits": 1,
-        "lines": 106,
+        "commits": 2,
+        "lines": 92,
+        "path": "playtest/_plumbing-fixture.playtest.json"
+      },
+      {
+        "commits": 3,
+        "lines": 112,
         "path": "playtest/portlight-godot.playtest.json"
       },
       {
-        "commits": 1,
-        "lines": 709,
+        "commits": 7,
+        "lines": 869,
         "path": "playtest/probe-bridge.mjs"
       },
       {
@@ -4654,33 +4738,38 @@
         "path": "pyproject.toml"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 6,
         "path": "rust-toolchain.toml"
       },
       {
         "commits": 1,
-        "lines": 19,
+        "lines": 850,
+        "path": "scripts/ci_godot_smoke.sh"
+      },
+      {
+        "commits": 2,
+        "lines": 23,
         "path": "scripts/verify.ps1"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 18,
         "path": "scripts/verify.sh"
       },
       {
-        "commits": 1,
-        "lines": 37,
+        "commits": 3,
+        "lines": 46,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 1,
-        "lines": 5817,
+        "commits": 4,
+        "lines": 7664,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 18,
+        "commits": 4,
+        "lines": 34,
         "path": "site/package.json"
       },
       {
@@ -4695,57 +4784,62 @@
       },
       {
         "commits": 1,
+        "lines": 17,
+        "path": "site/src/components/CodeCardGrid.astro"
+      },
+      {
+        "commits": 1,
         "lines": 7,
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 1,
-        "lines": 28,
+        "commits": 8,
+        "lines": 54,
         "path": "site/src/content/docs/handbook/art.md"
       },
       {
-        "commits": 1,
-        "lines": 41,
+        "commits": 4,
+        "lines": 47,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 1,
-        "lines": 28,
+        "commits": 6,
+        "lines": 64,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 44,
         "path": "site/src/content/docs/handbook/play.md"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 7,
+        "lines": 65,
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
-        "commits": 1,
-        "lines": 42,
+        "commits": 5,
+        "lines": 52,
         "path": "site/src/content/docs/handbook/simulation.md"
       },
       {
-        "commits": 1,
-        "lines": 35,
+        "commits": 2,
+        "lines": 37,
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 1,
-        "lines": 74,
+        "commits": 7,
+        "lines": 104,
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 16,
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 1,
-        "lines": 11,
+        "commits": 4,
+        "lines": 19,
         "path": "site/src/styles/starlight-custom.css"
       },
       {
@@ -4754,13 +4848,13 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 210,
         "path": "tools/build_hf_art_dataset.py"
       },
       {
-        "commits": 1,
-        "lines": 1099,
+        "commits": 9,
+        "lines": 1595,
         "path": "tools/build_manifest_pb002.py"
       },
       {
@@ -4769,69 +4863,74 @@
         "path": "tools/export_windows.ps1"
       },
       {
-        "commits": 1,
-        "lines": 1062,
+        "commits": 12,
+        "lines": 1074,
         "path": "tools/extract_content.py"
       },
       {
-        "commits": 1,
-        "lines": 894,
+        "commits": 10,
+        "lines": 1096,
         "path": "tools/parity/check.py"
       },
       {
-        "commits": 1,
-        "lines": 165,
+        "commits": 2,
+        "lines": 169,
         "path": "tools/parity/custom_captain_save.py"
       },
       {
-        "commits": 1,
-        "lines": 3524,
+        "commits": 15,
+        "lines": 3802,
         "path": "tools/parity/oracle.py"
       },
       {
-        "commits": 1,
-        "lines": 276,
+        "commits": 5,
+        "lines": 294,
         "path": "tools/parity/pin_tuned.py"
       },
       {
-        "commits": 1,
-        "lines": 125,
+        "commits": 3,
+        "lines": 129,
         "path": "tools/parity/roster_options.py"
       },
       {
-        "commits": 1,
-        "lines": 62,
+        "commits": 4,
+        "lines": 70,
         "path": "tools/parity/save_slot.py"
       },
       {
-        "commits": 1,
-        "lines": 122,
+        "commits": 2,
+        "lines": 124,
         "path": "tools/parity/save_slots.py"
       },
       {
-        "commits": 1,
-        "lines": 372,
+        "commits": 2,
+        "lines": 376,
         "path": "tools/parity/session_runner.py"
       },
       {
-        "commits": 1,
-        "lines": 714,
+        "commits": 10,
+        "lines": 808,
         "path": "tools/parity/test_check.py"
       },
       {
-        "commits": 1,
-        "lines": 307,
+        "commits": 3,
+        "lines": 311,
         "path": "tools/parity/victory_cases.py"
       },
       {
-        "commits": 1,
-        "lines": 109,
+        "commits": 2,
+        "lines": 131,
         "path": "tools/test_build_hf_art_dataset.py"
       },
       {
-        "commits": 1,
-        "lines": 1416,
+        "commits": 8,
+        "lines": 1914,
         "path": "tools/test_build_manifest_gates.py"
+      },
+      {
+        "commits": 1,
+        "lines": 103,
+        "path": "tools/test_ci_and_site_hygiene.py"
       },
       {
         "commits": 1,
@@ -4842,11 +4941,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+    "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T09:32:35.346Z",
+  "generatedAt": "2027-01-02T13:45:16.025Z",
   "generatedFrom": {
-    "commit": "f6c7fcd4481100363e60ab6fa88e1a784a0fd5ef"
+    "commit": "6a82a4f6f5804247a6d4d020d2c8758f3fec7bdb"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -4856,7 +4955,561 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [],
+  "pairs": [
+    {
+      "a": "Cargo.lock",
+      "b": "SCORECARD.md",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "Cargo.lock",
+      "b": "SHIP_GATE.md",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "SECURITY.md",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "SHIP_GATE.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "site/src/content/docs/handbook/art.md",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "site/src/content/docs/handbook/reference.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "SCORECARD.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "SECURITY.md",
+      "b": "SHIP_GATE.md",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "SECURITY.md",
+      "b": "site/src/content/docs/handbook/art.md",
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
+    },
+    {
+      "a": "SECURITY.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "SECURITY.md",
+      "b": "site/src/content/docs/handbook/reference.md",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "SECURITY.md",
+      "b": "site/src/site-config.ts",
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
+    },
+    {
+      "a": "SHIP_GATE.md",
+      "b": "site/src/content/docs/handbook/art.md",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "SHIP_GATE.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "SHIP_GATE.md",
+      "b": "site/src/content/docs/handbook/reference.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "SHIP_GATE.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 19,
+      "shared": 19,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 19,
+      "shared": 19,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 19,
+      "shared": 19,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 19,
+      "shared": 19,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 19,
+      "shared": 19,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 19,
+      "shared": 19,
+      "strength": 1
+    },
+    {
+      "a": "crates/portlight-chart/src/assets.rs",
+      "b": "crates/portlight-chart/src/harbour.rs",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "crates/portlight-chart/src/assets.rs",
+      "b": "crates/portlight-chart/src/lib.rs",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "crates/portlight-chart/src/harbour.rs",
+      "b": "crates/portlight-chart/src/lib.rs",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "crates/portlight-chart/src/harbour.rs",
+      "b": "docs/screenshots/harbour-seam-z072.png",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "crates/portlight-chart/src/harbour.rs",
+      "b": "docs/screenshots/harbour-seam-z100.png",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "crates/portlight-chart/src/landing.rs",
+      "b": "godot/assets/landing/MANIFEST.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "crates/portlight-chart/src/lib.rs",
+      "b": "docs/screenshots/harbour-seam-z072.png",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "crates/portlight-chart/src/lib.rs",
+      "b": "docs/screenshots/harbour-seam-z100.png",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "crates/portlight-godot/src/game.rs",
+      "b": "crates/portlight-godot/src/logic.rs",
+      "either": 61,
+      "shared": 36,
+      "strength": 0.590164
+    },
+    {
+      "a": "crates/portlight-sim/data/content.json",
+      "b": "tools/extract_content.py",
+      "either": 8,
+      "shared": 7,
+      "strength": 0.875
+    },
+    {
+      "a": "crates/portlight-sim/src/lib.rs",
+      "b": "crates/portlight-sim/src/model.rs",
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
+    },
+    {
+      "a": "crates/portlight-sim/src/lib.rs",
+      "b": "crates/portlight-sim/src/snapshot.rs",
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
+    },
+    {
+      "a": "crates/portlight-sim/src/model.rs",
+      "b": "crates/portlight-sim/src/snapshot.rs",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "crates/portlight-sim/src/save.rs",
+      "b": "crates/portlight-sim/tests/save_parity.rs",
+      "either": 16,
+      "shared": 8,
+      "strength": 0.5
+    },
+    {
+      "a": "crates/portlight-sim/tests/balance_bot.rs",
+      "b": "docs/playtest/balance/pt-s0r-summary.md",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "crates/portlight-sim/tests/balance_bot.rs",
+      "b": "docs/playtest/balance/pt-s0r.csv",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "crates/portlight-sim/tests/tuned_overlay.rs",
+      "b": "tools/parity/pin_tuned.py",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "docs/canon/README.md",
+      "b": "docs/canon/data-fixes.md",
+      "either": 14,
+      "shared": 7,
+      "strength": 0.5
+    },
+    {
+      "a": "docs/canon/README.md",
+      "b": "docs/canon/ports/al_manar.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "docs/canon/README.md",
+      "b": "docs/canon/ports/ironhaven.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "docs/canon/README.md",
+      "b": "docs/canon/ports/sun_harbor.md",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "docs/canon/README.md",
+      "b": "docs/canon/ports/thornport.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "docs/canon/README.md",
+      "b": "docs/canon/ports/typhoon_anchorage.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "docs/canon/captains/README.md",
+      "b": "docs/canon/ports/sun_harbor.md",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "docs/canon/ports/al_manar.md",
+      "b": "docs/canon/ports/ironhaven.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "docs/canon/ports/al_manar.md",
+      "b": "docs/canon/ports/sun_harbor.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "docs/canon/ports/al_manar.md",
+      "b": "docs/canon/ports/thornport.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "docs/canon/ports/al_manar.md",
+      "b": "docs/canon/ports/typhoon_anchorage.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "docs/canon/ports/ironhaven.md",
+      "b": "docs/canon/ports/sun_harbor.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "docs/canon/ports/ironhaven.md",
+      "b": "docs/canon/ports/thornport.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "docs/canon/ports/ironhaven.md",
+      "b": "docs/canon/ports/typhoon_anchorage.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "docs/canon/ports/sun_harbor.md",
+      "b": "docs/canon/ports/thornport.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "docs/canon/ports/sun_harbor.md",
+      "b": "docs/canon/ports/typhoon_anchorage.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "docs/canon/ports/thornport.md",
+      "b": "docs/canon/ports/typhoon_anchorage.md",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "docs/playtest/balance/pt-s0r-summary.md",
+      "b": "docs/playtest/balance/pt-s0r.csv",
+      "either": 8,
+      "shared": 8,
+      "strength": 1
+    },
+    {
+      "a": "docs/screenshots/chart-1280.png",
+      "b": "docs/screenshots/newgame-save.png",
+      "either": 14,
+      "shared": 10,
+      "strength": 0.714286
+    },
+    {
+      "a": "docs/screenshots/contracts-active.png",
+      "b": "docs/screenshots/contracts-board.png",
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
+    },
+    {
+      "a": "docs/screenshots/harbour-broker.png",
+      "b": "docs/screenshots/harbour-finance.png",
+      "either": 7,
+      "shared": 7,
+      "strength": 1
+    },
+    {
+      "a": "docs/screenshots/harbour-broker.png",
+      "b": "docs/screenshots/harbour-warehouse.png",
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
+    },
+    {
+      "a": "docs/screenshots/harbour-finance.png",
+      "b": "docs/screenshots/harbour-warehouse.png",
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
+    },
+    {
+      "a": "docs/screenshots/harbour-seam-z072.png",
+      "b": "docs/screenshots/harbour-seam-z100.png",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "docs/screenshots/hunt-active.png",
+      "b": "docs/screenshots/hunt-board.png",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "docs/screenshots/hunt-active.png",
+      "b": "docs/screenshots/hunt-forage.png",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "docs/screenshots/hunt-board.png",
+      "b": "docs/screenshots/hunt-forage.png",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "docs/screenshots/market-contract-paid-more.png",
+      "b": "docs/screenshots/market-contract-paid.png",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "playtest/README.md",
+      "b": "playtest/probe-bridge.mjs",
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
+    },
+    {
+      "a": "site/src/content/docs/handbook/art.md",
+      "b": "site/src/content/docs/handbook/index.md",
+      "either": 8,
+      "shared": 6,
+      "strength": 0.75
+    },
+    {
+      "a": "site/src/content/docs/handbook/art.md",
+      "b": "site/src/content/docs/handbook/reference.md",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "site/src/content/docs/handbook/art.md",
+      "b": "site/src/site-config.ts",
+      "either": 8,
+      "shared": 7,
+      "strength": 0.875
+    },
+    {
+      "a": "site/src/content/docs/handbook/index.md",
+      "b": "site/src/content/docs/handbook/reference.md",
+      "either": 7,
+      "shared": 5,
+      "strength": 0.714286
+    },
+    {
+      "a": "site/src/content/docs/handbook/index.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
+    },
+    {
+      "a": "site/src/content/docs/handbook/reference.md",
+      "b": "site/src/site-config.ts",
+      "either": 8,
+      "shared": 5,
+      "strength": 0.625
+    },
+    {
+      "a": "tools/build_manifest_pb002.py",
+      "b": "tools/test_build_manifest_gates.py",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": "tools/parity/check.py",
+      "b": "tools/parity/pin_tuned.py",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "tools/parity/check.py",
+      "b": "tools/parity/test_check.py",
+      "either": 9,
+      "shared": 7,
+      "strength": 0.777778
+    },
+    {
+      "a": "tools/parity/pin_tuned.py",
+      "b": "tools/parity/test_check.py",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    }
+  ],
   "parameters": {
     "appliedChangesetLimit": 50,
     "changeset": 50,
@@ -4866,17 +5519,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "both",
-    "headDate": "2027-01-02T02:50:41-05:00",
+    "floorTrigger": "revision-depth",
+    "headDate": "2027-01-02T04:40:22-05:00",
     "inScopeFiles": 926,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 0,
+    "qualifyingCommits": 144,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T07:50:41.000Z",
+    "since": "2026-07-06T09:40:22.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -4892,7 +5545,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 0,
+    "sourceFilesReachingStrongFloor": 16,
     "strength": 0.5,
     "windowDays": 180
   },

@@ -6,11 +6,12 @@ use crate::model::{Captain, CargoItem, FleetShip, Ship};
 use crate::ship::{self, resolve_cargo_capacity, resolve_speed, resolve_storm_resist};
 use crate::util::py_trunc;
 
-/// Ships docked at `port_id` join the voyage. Empty `docked_port_id` means
-/// in transit. Calling this twice does not undock anyone.
+/// Seaworthy ships docked at `port_id` join the voyage. Empty `docked_port_id`
+/// means in transit. Zero-hull escorts stay docked so they cannot sail derelict.
+/// Calling this twice does not undock anyone.
 pub fn form_convoy(captain: &mut Captain, port_id: &str) {
     for owned in &mut captain.fleet {
-        if owned.docked_port_id == port_id {
+        if owned.docked_port_id == port_id && owned.ship.hull > 0 {
             owned.docked_port_id.clear();
         }
     }
@@ -82,11 +83,17 @@ pub fn dock_flagship(captain: &mut Captain, port_id: &str) -> Result<(), String>
     if captain.ship.is_none() {
         return Err("No ship to dock".to_string());
     }
-    let Some(idx) = captain
+    let idx = captain
         .fleet
         .iter()
-        .position(|owned| owned.docked_port_id == port_id)
-    else {
+        .position(|owned| owned.docked_port_id == port_id && owned.ship.hull > 0)
+        .or_else(|| {
+            captain
+                .fleet
+                .iter()
+                .position(|owned| owned.docked_port_id == port_id)
+        });
+    let Some(idx) = idx else {
         return Err("No other ship at this port to switch to".to_string());
     };
     swap_flagship(captain, idx, port_id);
@@ -348,5 +355,33 @@ mod tests {
         escort(&mut world.captain, 8.0, "porto_novo");
         world.captain.fleet[0].ship.crew = 4;
         assert_eq!(fleet_daily_wages(&world.captain), 4);
+    }
+
+    #[test]
+    fn zero_hull_escort_stays_docked_and_is_skipped_by_auto_dock_flagship() {
+        let mut world = new_game("Ada", "merchant", 1, Some("porto_novo")).unwrap();
+        escort(&mut world.captain, 4.0, "porto_novo");
+        world.captain.fleet[0].ship.name = "Derelict".into();
+        world.captain.fleet[0].ship.hull = 0;
+
+        escort(&mut world.captain, 5.0, "porto_novo");
+        world.captain.fleet[1].ship.name = "Seaworthy".into();
+        world.captain.fleet[1].ship.hull = 35;
+
+        // form_convoy leaves zero-hull escorts safely docked at port
+        form_convoy(&mut world.captain, "porto_novo");
+        assert_eq!(world.captain.fleet[0].docked_port_id, "porto_novo");
+        assert_eq!(world.captain.fleet[1].docked_port_id, "");
+
+        // Re-dock Seaworthy and verify dock_flagship prefers Seaworthy over Derelict
+        world.captain.fleet[1].docked_port_id = "porto_novo".into();
+        dock_flagship(&mut world.captain, "porto_novo").unwrap();
+        assert_eq!(world.captain.ship.as_ref().unwrap().name, "Seaworthy");
+
+        // When only a zero-hull ship is docked, boarding/switching still works so it can be repaired
+        world.captain.fleet.retain(|f| f.ship.name == "Derelict");
+        dock_flagship(&mut world.captain, "porto_novo").unwrap();
+        assert_eq!(world.captain.ship.as_ref().unwrap().name, "Derelict");
+        assert_eq!(world.captain.ship.as_ref().unwrap().hull, 0);
     }
 }
