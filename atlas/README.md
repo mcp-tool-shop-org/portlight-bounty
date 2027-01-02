@@ -1,18 +1,24 @@
 # portlight-bounty: how it works
 
-Mapped at 2027-01-01 from commit 813798d by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit f6c7fcd by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly Rust (88 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).
+13 parts, mostly Rust (88 files), Python (16), Astro (2), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), shell (2) and GDScript (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).
 
-## What changed since 2027-01-01 (9a3d91a)
+## What changed since 2027-01-01 (813798d)
 
-Nothing structural changed since 2027-01-01; 2 files changed content.
+- CI now also runs scripts/ci_godot_smoke.sh and tools/test_ci_and_site_hygiene.py.
+- CI no longer runs godot/scenes/harbour_seam.tscn and godot/scenes/main.tscn.
+- .github/workflows/ is now read by tools/test_ci_and_site_hygiene.py.
+- .github/workflows/*.yml is now read by tools/test_ci_and_site_hygiene.py.
+- .github/workflows/ci.yml is now also read by tools/test_ci_and_site_hygiene.py.
+- And 5 more new writers and readers of places.
+- 3 files added and 11 changed content, across 6 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main except when only **/*.md or docs/** change; or by hand. Runs godot/scenes/harbour_seam.tscn, godot/scenes/main.tscn, tools/parity/check.py and 75 more; checks tools/, crates/portlight-chart/src/bin/gen_placeholders.rs, crates/portlight-chart/src/lib.rs and 2 more.
+1. **CI.** On a pull request; on a push to main except when only **/*.md or docs/** change; or by hand. Runs scripts/ci_godot_smoke.sh, tools/parity/check.py, tools/parity/custom_captain_save.py and 75 more; checks tools/, crates/portlight-chart/src/bin/gen_placeholders.rs, crates/portlight-chart/src/lib.rs and 2 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. Runs no file this map can see.
 4. **fuzz_target_1** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_target_1.rs.
@@ -22,7 +28,7 @@ Nothing structural changed since 2027-01-01; 2 files changed content.
 
 ## What happens through CI
 
-1. The workflow runs godot/scenes/harbour_seam.tscn and godot/scenes/main.tscn in godot, 7 files in portlight-chart, crates/portlight-cli/ in portlight-cli, 17 files in portlight-godot, 43 files in portlight-sim, and 8 files in tools; it checks crates/portlight-chart/src/bin/gen_placeholders.rs and crates/portlight-chart/src/lib.rs in portlight-chart, crates/portlight-godot/src/lib.rs in portlight-godot, crates/portlight-sim/src/lib.rs in portlight-sim, and tools/ in tools.
+1. The workflow runs 7 files in portlight-chart, crates/portlight-cli/ in portlight-cli, 17 files in portlight-godot, 43 files in portlight-sim, scripts/ci_godot_smoke.sh in scripts, and 9 files in tools; it checks crates/portlight-chart/src/bin/gen_placeholders.rs and crates/portlight-chart/src/lib.rs in portlight-chart, crates/portlight-godot/src/lib.rs in portlight-godot, crates/portlight-sim/src/lib.rs in portlight-sim, and tools/ in tools.
    1. Inside tools/parity/test_check.py, `broker_paths` does, in order: `load_divergences` and `listed`.
 2. It writes to parity/golden/ and parity/saves/custom_captain_v12.json.
 3. It also writes to portlight-newgame-smoke/ and portlight-playtest-saves/, which are not tracked.
@@ -50,7 +56,6 @@ Nothing structural changed since 2027-01-01; 2 files changed content.
 
 - **portlight-sim** is imported by 4 parts (fuzz, portlight-chart, portlight-cli, portlight-godot) and sits on the path of 4 doors.
 - **portlight-chart** is imported by 1 part (portlight-godot) and sits on the path of 2 doors.
-- **godot** is imported by no other part and sits on the path of 2 doors.
 - **portlight-cli** is imported by no other part and sits on the path of 2 doors.
 - **crates/portlight-sim/data/content.json** is written by tools and read by portlight-sim and tools; a hand edit reaches every reader.
 - **parity/golden/** is written by tools and read by tools; a hand edit reaches every reader.
@@ -59,17 +64,9 @@ scripts holds only PowerShell and shell files, which this map does not read, so 
 
 ## What tends to change together
 
-- **crates/portlight-sim/src/model.rs** and **crates/portlight-sim/src/snapshot.rs** changed together in 5 of 7 commits, inside the portlight-sim part.
-- **crates/portlight-sim/src/lib.rs** and **crates/portlight-sim/src/model.rs** changed together in 6 of 9 commits, inside the portlight-sim part.
-- **crates/portlight-sim/src/lib.rs** and **crates/portlight-sim/src/snapshot.rs** changed together in 6 of 9 commits, inside the portlight-sim part.
-- **crates/portlight-sim/tests/tuned_overlay.rs** and **tools/parity/pin_tuned.py** changed together in 4 of 6 commits, though neither part imports the other.
-- **crates/portlight-godot/src/game.rs** and **crates/portlight-godot/src/logic.rs** changed together in 36 of 60 commits, inside the portlight-godot part.
+No two source files changed together often enough to name.
 
-1 file changed together with its own test, as expected.
-
-Confidence is low: fewer than 25 source files reach 10 revisions in the window.
-
-Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
 ## What no test touches
 
@@ -117,6 +114,6 @@ Start at fuzz/fuzz_targets/fuzz_target_1.rs, which leads on to crates/portlight-
 - 11 writes and 20 reads go to a path their caller passes, not to this repository.
 - 1 write and 1 read go to a temporary directory, not to this repository.
 - 5 files belong to no part: hf/portlight-bounty-landing-art/README.md, hf/portlight-bounty-landing-art/metadata.jsonl, playtest/README.md and 2 more.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "43279345baa9c9f96cb0063cb6bd72e855afad977821ea100a356bd788b6c15e",
+          "hash": "227732cf3d09047b9ea8af76f5bd6c0cccb1ae351aa8a6f9747823233b718025",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -4146,225 +4146,225 @@
             {
               "in": "repay_credit",
               "kind": "match-err",
-              "line": 5404
+              "line": 5402
             },
             {
               "in": "draw_from_field",
               "kind": "match-err",
-              "line": 5413
+              "line": 5411
             },
             {
               "in": "bank_from_field",
               "kind": "match-err",
-              "line": 5433
+              "line": 5431
             },
             {
               "in": "emergency_from_field",
               "kind": "match-err",
-              "line": 5444
+              "line": 5442
             },
             {
               "in": "apply_hire",
               "kind": "match-err",
-              "line": 5826
+              "line": 5824
             },
             {
               "in": "crew_fire",
               "kind": "match-err",
-              "line": 5847
+              "line": 5845
             },
             {
               "in": "crew_provision",
               "kind": "match-err",
-              "line": 5877
+              "line": 5875
             },
             {
               "in": "apply_train",
               "kind": "match-err",
-              "line": 6076
+              "line": 6074
             },
             {
               "in": "crew_equip_style",
               "kind": "match-err",
-              "line": 6093
+              "line": 6091
             },
             {
               "in": "apply_skill",
               "kind": "match-err",
-              "line": 6116
+              "line": 6114
             },
             {
               "in": "apply_recruit",
               "kind": "match-err",
-              "line": 6145
+              "line": 6143
             },
             {
               "in": "apply_dismiss",
               "kind": "match-err",
-              "line": 6162
+              "line": 6160
             },
             {
               "in": "apply_gear",
               "kind": "match-err",
-              "line": 6180
+              "line": 6178
             },
             {
               "in": "apply_maintain_gear",
               "kind": "match-err",
-              "line": 6198
+              "line": 6196
             },
             {
               "in": "apply_upgrade_gear",
               "kind": "match-err",
-              "line": 6222
+              "line": 6220
             },
             {
               "in": "pay_off_duel",
               "kind": "match-err",
-              "line": 6923
+              "line": 6921
             },
             {
               "in": "finish_duel_result",
               "kind": "match-err",
-              "line": 6945
+              "line": 6943
             },
             {
               "in": "check_report_under_bounty_fight",
               "kind": "match-err",
-              "line": 7215
+              "line": 7213
             },
             {
               "in": "check_report_under_bounty_fight",
               "kind": "match-err",
-              "line": 7221
+              "line": 7219
             },
             {
               "in": "accept_contract_offer",
               "kind": "match-err",
-              "line": 7962
+              "line": 7960
             },
             {
               "in": "complete_contract_offer",
               "kind": "match-err",
-              "line": 7979
+              "line": 7977
             },
             {
               "in": "confirm_abandon",
               "kind": "match-err",
-              "line": 8033
+              "line": 8031
             },
             {
               "in": "stage_progress_abandon",
               "kind": "match-err",
-              "line": 8402
+              "line": 8400
             },
             {
               "in": "finish_victory",
               "kind": "match-err",
-              "line": 9714
+              "line": 9712
             },
             {
               "in": "run_capture_cost",
               "kind": "match-err",
-              "line": 9780
+              "line": 9778
             },
             {
               "in": "open_bounty_hunt",
               "kind": "match-err",
-              "line": 9877
+              "line": 9875
             },
             {
               "in": "open_bounty_hunt",
               "kind": "match-err",
-              "line": 9880
+              "line": 9878
             },
             {
               "in": "ingest",
               "kind": "match-err",
-              "line": 9896
+              "line": 9894
             },
             {
               "in": "adopt_step",
               "kind": "match-err",
-              "line": 9934
+              "line": 9932
             },
             {
               "in": "adopt_step",
               "kind": "match-err",
-              "line": 9942
+              "line": 9940
             },
             {
               "in": "probe_naval",
               "kind": "match-err",
-              "line": 10066
+              "line": 10064
             },
             {
               "in": "run_hunt_smoke",
               "kind": "match-err",
-              "line": 10308
+              "line": 10306
             },
             {
               "in": "run_day_report_smoke",
               "kind": "match-err",
-              "line": 10771
+              "line": 10769
             },
             {
               "in": "run_contract_strip_smoke",
               "kind": "match-err",
-              "line": 12001
+              "line": 11999
             },
             {
               "in": "forage_day",
               "kind": "match-err",
-              "line": 12672
+              "line": 12670
             },
             {
               "in": "accept_listed",
               "kind": "match-err",
-              "line": 12699
+              "line": 12697
             },
             {
               "in": "pursue_bounty",
               "kind": "match-err",
-              "line": 12751
+              "line": 12749
             },
             {
               "in": "claim_listed",
               "kind": "match-err",
-              "line": 12768
+              "line": 12766
             },
             {
               "in": "advance_encounter_shot",
               "kind": "match-err",
-              "line": 14049
+              "line": 14047
             },
             {
               "in": "prepare_scripted_voyage",
               "kind": "match-err",
-              "line": 14162
+              "line": 14160
             },
             {
               "in": "prepare_scripted_voyage",
               "kind": "match-err",
-              "line": 14168
+              "line": 14166
             },
             {
               "in": "run_report_same_tick_encounter",
               "kind": "match-err",
-              "line": 14639
+              "line": 14637
             },
             {
               "in": "run_bounty_encounter",
               "kind": "match-err",
-              "line": 14749
+              "line": 14747
             },
             {
               "in": "run_bounty_encounter",
               "kind": "match-err",
-              "line": 14764
+              "line": 14762
             }
           ],
-          "hash": "33054c3e6d5877511c53c13a89521277402acca3c4185140460fc4550b1f2aa5",
+          "hash": "2d989082496b834346b8f7c57636ff3a96690623b26426a9ab1e523c0ade1ec1",
           "importOrder": [
             "crates/portlight-chart/src/lib.rs",
             "crates/portlight-sim/src/economy.rs",
@@ -4468,6 +4468,7 @@
             "muted_label",
             "parse_positive",
             "policy_name",
+            "repayment_due",
             "section_label",
             "style_danger_button",
             "trust_block",
@@ -4477,15 +4478,15 @@
             {
               "in": "insurance_stage_session",
               "kind": "err",
-              "line": 1194
+              "line": 1174
             },
             {
               "in": "parse_positive",
               "kind": "err",
-              "line": 1269
+              "line": 1261
             }
           ],
-          "hash": "3d75924e7a1d35d682af7e998bdf9e33f478a335feb2eb462a0a9747ac7fa3eb",
+          "hash": "6b73ba91f3c0b0270cc1af5f23fe287a6d440bddfc55b4f8fdd644e16695fb51",
           "importOrder": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/economy.rs",
@@ -5720,6 +5721,7 @@
             "purchase_license",
             "purchase_policy",
             "repay_credit",
+            "repayment_due",
             "resolve_claim",
             "resolve_wreck_claim",
             "tick_credit",
@@ -5905,60 +5907,60 @@
             {
               "in": "repay_credit",
               "kind": "err",
-              "line": 1000
+              "line": 1029
             },
             {
               "in": "repay_credit",
               "kind": "err",
-              "line": 1003
+              "line": 1032
             },
             {
               "in": "repay_credit",
               "kind": "err",
-              "line": 1012
+              "line": 1036
             },
             {
               "in": "repay_credit",
               "kind": "err",
-              "line": 1016
+              "line": 1040
             },
             {
               "in": "emergency_loan",
               "kind": "err",
-              "line": 1125
+              "line": 1150
             },
             {
               "in": "emergency_loan",
               "kind": "err",
-              "line": 1128
+              "line": 1153
             },
             {
               "in": "emergency_loan",
-              "kind": "err",
-              "line": 1135
-            },
-            {
-              "in": "dry_dock",
               "kind": "err",
               "line": 1160
             },
             {
               "in": "dry_dock",
               "kind": "err",
-              "line": 1169
+              "line": 1185
             },
             {
               "in": "dry_dock",
               "kind": "err",
-              "line": 1173
+              "line": 1194
             },
             {
               "in": "dry_dock",
               "kind": "err",
-              "line": 1178
+              "line": 1198
+            },
+            {
+              "in": "dry_dock",
+              "kind": "err",
+              "line": 1203
             }
           ],
-          "hash": "0dccb7fedf707d42c98e703aa4bd26ea4ad2f653eb205683c4169b736632b7f1",
+          "hash": "c10852573138608b39a979702b66b3b256c77d589ebf7d6c36a5e70c0e50c3a5",
           "importsFiles": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/economy.rs",
@@ -7787,6 +7789,10 @@
       "externals": 0,
       "files": [
         {
+          "hash": "5458467765e3c9c69e1073b5a94bc500e7ed778fbdf1db172e5dbb57d715c878",
+          "path": "scripts/ci_godot_smoke.sh"
+        },
+        {
           "hash": "5f7466df0fd8349ceba4aa7d20a8e89b1802db46c04f136e65b513ace93e37f0",
           "path": "scripts/verify.ps1"
         },
@@ -7814,7 +7820,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "ec08437d199b8f06547662b156954107ba292119d62846962420c899ad68ef34",
+          "hash": "f99f655e92f24134decb5b1dfb098dc6f7ce037187ad2123588a7654904d83a6",
           "importNames": [
             {
               "form": "import",
@@ -7870,11 +7876,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "9fc66ddf3f6b5e52809a7977a69fd455a0ecbc5b97acbbb1dea5393f4d2b0299",
+          "hash": "aed8885857d89cf89590189d23587e809c0ed521bab60e6305623d43a2426054",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "1565e2b705841d22d9cf35c76d90bf8ac8ba2a33d624c69b31891064fe2a29eb",
+          "hash": "8a8764ceb85c5f31d0b48c8a66ebb340008f2f204f4a177a4a27ddfe756b3d72",
           "path": "site/package.json"
         },
         {
@@ -7884,6 +7890,10 @@
         {
           "hash": "b586bafeb311941b1e15b4a67292d5b2cd5b945b87ca71f5214d2c18c276e48e",
           "path": "site/src/assets/logo.png"
+        },
+        {
+          "hash": "f48ea98d0b8553d7146d0d537197a1563366646bd0c8020ebfff7da4e5f33e4b",
+          "path": "site/src/components/CodeCardGrid.astro"
         },
         {
           "constantOnly": true,
@@ -7947,7 +7957,7 @@
           "path": "site/src/content/docs/handbook/simulation.md"
         },
         {
-          "hash": "4fb84a646c4d833c33f4058e1ed1775849e855c65e5adb7e45d2a633674bd603",
+          "hash": "0e299879daa2164887dbe35a7b9b198d81cfadca805968761d6f715ff4c19285",
           "importNames": [
             {
               "form": "import",
@@ -8011,18 +8021,6 @@
             },
             {
               "form": "import",
-              "line": 8,
-              "names": [
-                {
-                  "name": "default"
-                }
-              ],
-              "purl": "pkg:npm/%40mcptoolshop/site-theme",
-              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
               "line": 9,
               "names": [
                 {
@@ -8036,9 +8034,11 @@
           ],
           "importOrder": [
             "site/src/styles/global.css",
+            "site/src/components/CodeCardGrid.astro",
             "site/src/site-config.ts"
           ],
           "importsFiles": [
+            "site/src/components/CodeCardGrid.astro",
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
@@ -8077,11 +8077,11 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "hash": "a2f0c1bcc73e5ba58e86d9b5d8a5f616aa30f15e4d5d2604e81c8735a65f4ec8",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "cdb0845dea4e7835ceb5c750caa9358e03cb03132cd85c17931a9fb96299b94f",
+          "hash": "e30b514d99520b97bafa1326e1595d078112ebb487467a9bd83d247a7547e090",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -10192,7 +10192,7 @@
             "write_json",
             "write_text"
           ],
-          "hash": "02fcbd55e2847a96956a27460db603b35816df229d30fa745b8c0e67e76fe83a",
+          "hash": "17ae31a5e664404d6d0d4ca3c6b4238e3c74237e14c375c854ea9a38b85889d5",
           "importsFiles": [
             "tools/build_manifest_pb002.py"
           ],
@@ -10259,6 +10259,20 @@
             }
           ],
           "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_all_workflow_checkouts_disable_persisted_credentials",
+            "test_godot_downloads_verify_sha256_in_ci",
+            "test_godot_smoke_extracted_from_ci",
+            "test_site_scrollable_regions_are_keyboard_focusable"
+          ],
+          "hash": "b60e55192f75c61a5d8019ce46558ad05b54520b2817e8b9f12566d5110d6f14",
+          "names": [
+            "site/astro.config.mjs"
+          ],
+          "path": "tools/test_ci_and_site_hygiene.py",
+          "pytestStyle": true
         }
       ],
       "globs": [
@@ -10368,7 +10382,7 @@
           "programs": [
             "uv"
           ],
-          "step": "Manifest gate, dataset, and parity allowlist tests"
+          "step": "Manifest gate, dataset, parity allowlist, and CI/site hygiene tests"
         },
         {
           "dir": "",
@@ -10485,7 +10499,9 @@
           "job": "godot",
           "programs": [
             "curl",
+            "echo",
             "godot",
+            "sha256sum",
             "sudo",
             "unzip"
           ],
@@ -10495,22 +10511,7 @@
           "dir": "",
           "job": "godot",
           "programs": [
-            "1",
-            "awk",
-            "cat",
-            "cmp",
-            "cmp_committed",
-            "cp",
-            "echo",
-            "expect_explicit_headless_shot_fails",
-            "expect_illegal_seam",
-            "find",
-            "grep",
-            "mkdir",
-            "reject_renderer_errors",
-            "rm",
-            "run_godot",
-            "sha256sum",
+            "bash",
             "sudo"
           ],
           "step": "Import and smoke-test the chart"
@@ -10520,8 +10521,10 @@
           "job": "export-windows",
           "programs": [
             "-not",
+            ".Hash.ToLowerInvariant",
             "Copy-Item",
             "Expand-Archive",
+            "Get-FileHash",
             "Invoke-WebRequest",
             "New-Item",
             "Out-File",
@@ -10733,11 +10736,6 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "godot",
-          "depth": 0,
-          "files": 2
-        },
-        {
           "boundary": "portlight-chart",
           "depth": 0,
           "files": 10
@@ -10758,9 +10756,14 @@
           "files": 53
         },
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "tools",
           "depth": 0,
-          "files": 15
+          "files": 16
         }
       ],
       "readers": [
@@ -11610,12 +11613,7 @@
         },
         {
           "job": "godot",
-          "path": "godot/scenes/harbour_seam.tscn",
-          "runKind": "executes"
-        },
-        {
-          "job": "godot",
-          "path": "godot/scenes/main.tscn",
+          "path": "scripts/ci_godot_smoke.sh",
           "runKind": "executes"
         },
         {
@@ -11668,6 +11666,11 @@
           "job": "test",
           "path": "tools/test_build_manifest_gates.py",
           "runKind": "executes"
+        },
+        {
+          "job": "test",
+          "path": "tools/test_ci_and_site_hygiene.py",
+          "runKind": "executes"
         }
       ],
       "runsCount": 78,
@@ -11705,10 +11708,10 @@
           "step": "Test (python-base, tuned overlay off)"
         },
         {
-          "files": 3,
+          "files": 4,
           "job": "test",
           "runner": "pytest",
-          "step": "Manifest gate, dataset, and parity allowlist tests"
+          "step": "Manifest gate, dataset, parity allowlist, and CI/site hygiene tests"
         },
         {
           "files": 1,
@@ -11738,8 +11741,7 @@
         {
           "job": "godot",
           "ran": [
-            "godot/scenes/harbour_seam.tscn",
-            "godot/scenes/main.tscn"
+            "scripts/ci_godot_smoke.sh"
           ],
           "runner": null,
           "step": "Import and smoke-test the chart"
@@ -11877,7 +11879,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [],
@@ -12231,15 +12233,39 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "813798db9346de160baa233142eb03b1759f3a52",
-    "tracked": 918
+    "commit": "f6c7fcd4481100363e60ab6fa88e1a784a0fd5ef",
+    "tracked": 921
   },
   "landings": [
     {
       "readers": [
         {
-          "by": "tools/test_build_manifest_gates.py",
-          "call": "open",
+          "by": "tools/test_ci_and_site_hygiene.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tools/test_ci_and_site_hygiene.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows/*.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tools/test_ci_and_site_hygiene.py",
+          "call": "read_text",
           "confidence": "ast",
           "fromTests": true
         }
@@ -13637,6 +13663,48 @@
     {
       "readers": [
         {
+          "by": "tools/test_build_manifest_gates.py",
+          "call": "open",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tools/test_ci_and_site_hygiene.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "scripts/ci_godot_smoke.sh",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tools/test_ci_and_site_hygiene.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/astro.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tools/test_ci_and_site_hygiene.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/CodeCardGrid.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -13654,6 +13722,30 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tools/test_ci_and_site_hygiene.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/pages/index.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tools/test_ci_and_site_hygiene.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/starlight-custom.css",
       "writers": []
     },
     {
@@ -13752,8 +13844,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "^2.4.3",
+      "version": "2.4.3",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -13791,7 +13883,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 71,
+  "testFiles": 72,
   "unassigned": [
     {
       "hash": "99613ac3501e5fb0c4b3ad965d47b55ef26e31cd82b7811b00e2f9dcbc3b6356",

@@ -33,14 +33,6 @@
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
-      "name": "godot",
-      "partLabel": "godot"
-    },
-    {
-      "doors": 2,
-      "importedBy": [],
-      "importedByTests": [],
-      "kind": "part",
       "name": "portlight-cli",
       "partLabel": "portlight-cli"
     },
@@ -68,113 +60,82 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 3,
       "assigned": 0,
-      "changed": 2,
+      "changed": 11,
       "moved": 0,
-      "parts": 2,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs scripts/ci_godot_smoke.sh and tools/test_ci_and_site_hygiene.py.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "scripts/ci_godot_smoke.sh",
+          "tools/test_ci_and_site_hygiene.py"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI no longer runs godot/scenes/harbour_seam.tscn and godot/scenes/main.tscn.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "godot/scenes/harbour_seam.tscn",
+          "godot/scenes/main.tscn"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": ".github/workflows/ is now read by tools/test_ci_and_site_hygiene.py.",
+        "subjects": [
+          ".github/workflows/",
+          "tools/test_ci_and_site_hygiene.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": ".github/workflows/*.yml is now read by tools/test_ci_and_site_hygiene.py.",
+        "subjects": [
+          ".github/workflows/*.yml",
+          "tools/test_ci_and_site_hygiene.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": ".github/workflows/ci.yml is now also read by tools/test_ci_and_site_hygiene.py.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "tools/test_ci_and_site_hygiene.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 5 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-01; 2 files changed content.",
+        "sentence": "3 files added and 11 changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9a3d91aad22af38388074c5bbef656e9b5218fd7",
-      "generatedAt": "2027-01-01T09:24:08.483Z"
+      "commit": "813798db9346de160baa233142eb03b1759f3a52",
+      "generatedAt": "2027-01-01T09:44:54.757Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
-  "changesTogether": [
-    {
-      "a": "crates/portlight-sim/src/model.rs",
-      "b": "crates/portlight-sim/src/snapshot.rs",
-      "either": 7,
-      "partLabels": [
-        "portlight-sim",
-        "portlight-sim"
-      ],
-      "parts": [
-        "portlight-sim",
-        "portlight-sim"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "crates/portlight-sim/src/lib.rs",
-      "b": "crates/portlight-sim/src/model.rs",
-      "either": 9,
-      "partLabels": [
-        "portlight-sim",
-        "portlight-sim"
-      ],
-      "parts": [
-        "portlight-sim",
-        "portlight-sim"
-      ],
-      "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "crates/portlight-sim/src/lib.rs",
-      "b": "crates/portlight-sim/src/snapshot.rs",
-      "either": 9,
-      "partLabels": [
-        "portlight-sim",
-        "portlight-sim"
-      ],
-      "parts": [
-        "portlight-sim",
-        "portlight-sim"
-      ],
-      "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "crates/portlight-sim/tests/tuned_overlay.rs",
-      "b": "tools/parity/pin_tuned.py",
-      "either": 6,
-      "partLabels": [
-        "portlight-sim",
-        "tools"
-      ],
-      "parts": [
-        "portlight-sim",
-        "tools"
-      ],
-      "relation": "none",
-      "shared": 4
-    },
-    {
-      "a": "crates/portlight-godot/src/game.rs",
-      "b": "crates/portlight-godot/src/logic.rs",
-      "either": 60,
-      "partLabels": [
-        "portlight-godot",
-        "portlight-godot"
-      ],
-      "parts": [
-        "portlight-godot",
-        "portlight-godot"
-      ],
-      "relation": "inside",
-      "shared": 36
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "1 file changed together with its own test, as expected.",
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
-  "changesTogetherWithTests": 1,
-  "commit": "813798db9346de160baa233142eb03b1759f3a52",
-  "defaultBranch": "main",
-  "derived": "13 parts, mostly Rust (88 files), Python (15), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), Astro (1), GDScript (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).",
+  "changesTogetherWithTests": 0,
+  "commit": "f6c7fcd4481100363e60ab6fa88e1a784a0fd5ef",
+  "defaultBranch": "stitch/wave-ac-portlight-bounty",
+  "derived": "13 parts, mostly Rust (88 files), Python (16), Astro (2), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), shell (2) and GDScript (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
@@ -196,11 +157,6 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "godot",
-          "depth": 0,
-          "files": 2
-        },
-        {
           "boundary": "portlight-chart",
           "depth": 0,
           "files": 10
@@ -221,14 +177,18 @@
           "files": 53
         },
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
           "boundary": "tools",
           "depth": 0,
-          "files": 15
+          "files": 16
         }
       ],
       "runs": [
-        "godot/scenes/harbour_seam.tscn",
-        "godot/scenes/main.tscn",
+        "scripts/ci_godot_smoke.sh",
         "tools/parity/check.py",
         "tools/parity/custom_captain_save.py",
         "tools/parity/roster_options.py",
@@ -237,6 +197,7 @@
         "tools/parity/victory_cases.py",
         "tools/test_build_hf_art_dataset.py",
         "tools/test_build_manifest_gates.py",
+        "tools/test_ci_and_site_hygiene.py",
         "crates/portlight-chart/src/assets.rs",
         "crates/portlight-chart/src/harbour.rs",
         "crates/portlight-chart/src/landing.rs",
@@ -324,7 +285,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -541,7 +502,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T09:44:54.757Z",
+  "generatedAt": "2027-01-02T09:32:35.346Z",
   "limits": [
     "2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.",
     "7 writes and 12 reads use paths built at run time and are not named here.",
@@ -549,7 +510,7 @@
     "11 writes and 20 reads go to a path their caller passes, not to this repository.",
     "1 write and 1 read go to a temporary directory, not to this repository.",
     "5 files belong to no part: hf/portlight-bounty-landing-art/README.md, hf/portlight-bounty-landing-art/metadata.jsonl, playtest/README.md and 2 more.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -616,7 +577,7 @@
   },
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 71,
+  "testFiles": 72,
   "testedBy": {
     "fuzz": 0,
     "godot": 0,

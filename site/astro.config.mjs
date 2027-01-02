@@ -29,6 +29,13 @@ export default defineConfig({
         },
       ],
       customCss: ['./src/styles/starlight-custom.css'],
+      head: [
+        {
+          tag: 'script',
+          content:
+            "document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.sl-markdown-content pre, .sl-markdown-content table').forEach((el)=>{if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');});});",
+        },
+      ],
     }),
   ],
   vite: {
