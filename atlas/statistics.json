@@ -154,7 +154,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "portlight-sim",
-      "qualifyingSourceCommits": 48,
+      "qualifyingSourceCommits": 49,
       "rebaseline": null
     },
     {
@@ -333,8 +333,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 21,
-        "lines": 626,
+        "commits": 22,
+        "lines": 652,
         "path": "atlas/README.md"
       },
       {
@@ -343,18 +343,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 21,
-        "lines": 2627,
+        "commits": 22,
+        "lines": 2780,
         "path": "atlas/page.json"
       },
       {
-        "commits": 21,
-        "lines": 17724,
+        "commits": 22,
+        "lines": 19819,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 21,
-        "lines": 39842,
+        "commits": 22,
+        "lines": 39887,
         "path": "atlas/structure.json"
       },
       {
@@ -633,13 +633,13 @@
         "path": "crates/portlight-sim/src/encounter.rs"
       },
       {
-        "commits": 11,
-        "lines": 529,
+        "commits": 12,
+        "lines": 537,
         "path": "crates/portlight-sim/src/error.rs"
       },
       {
-        "commits": 2,
-        "lines": 352,
+        "commits": 3,
+        "lines": 399,
         "path": "crates/portlight-sim/src/fleet.rs"
       },
       {
@@ -763,8 +763,8 @@
         "path": "crates/portlight-sim/src/util.rs"
       },
       {
-        "commits": 9,
-        "lines": 1360,
+        "commits": 10,
+        "lines": 1380,
         "path": "crates/portlight-sim/src/voyage.rs"
       },
       {
@@ -4943,9 +4943,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T13:45:16.025Z",
+  "generatedAt": "2027-01-02T14:26:29.035Z",
   "generatedFrom": {
-    "commit": "6a82a4f6f5804247a6d4d020d2c8758f3fec7bdb"
+    "commit": "681fd1048df63d6c7182edb0c0297d97db8937b3"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -5078,43 +5078,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 19,
-      "shared": 19,
+      "either": 20,
+      "shared": 20,
       "strength": 1
     },
     {
@@ -5520,16 +5520,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T04:40:22-05:00",
+    "headDate": "2027-01-02T08:55:37-05:00",
     "inScopeFiles": 926,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 144,
+    "qualifyingCommits": 145,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T09:40:22.000Z",
+    "since": "2026-07-06T13:55:37.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

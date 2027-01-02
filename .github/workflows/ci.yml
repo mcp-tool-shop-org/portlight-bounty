@@ -24,7 +24,7 @@ on:
 # A newer commit on the same PR or on main cancels the run it supersedes.
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read

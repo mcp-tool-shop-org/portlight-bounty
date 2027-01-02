@@ -1,19 +1,20 @@
 # portlight-bounty: how it works
 
-Mapped at 2027-01-02 from commit 6a82a4f by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 681fd10 by Atlas 1.28.0.
 
 ## What this is
 
 13 parts, mostly Rust (88 files), Python (16), Astro (2), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), shell (2) and GDScript (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).
 
-## What changed since 2027-01-02 (f6c7fcd)
+## What changed since 2027-01-02 (6a82a4f)
 
-Nothing structural changed since 2027-01-02; 3 files changed content.
+- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
+- 2 files changed content, across 1 part.
 
 ## What comes in
 
 1. **CI.** On a pull request; on a push to main except when only **/*.md or docs/** change; or by hand. Runs scripts/ci_godot_smoke.sh, tools/parity/check.py, tools/parity/custom_captain_save.py and 75 more; checks tools/, crates/portlight-chart/src/bin/gen_placeholders.rs, crates/portlight-chart/src/lib.rs and 2 more.
-2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+2. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`53 13 * * 3`), Wednesday at 13:53 UTC; or by hand. Runs no file this map can see.
 4. **fuzz_target_1** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_target_1.rs.
 5. **gen_placeholders** (a command built from crates/portlight-chart, which nothing ships). Runs crates/portlight-chart/src/bin/gen_placeholders.rs.
@@ -34,7 +35,7 @@ Nothing structural changed since 2027-01-02; 3 files changed content.
 
 ## The other doors
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
