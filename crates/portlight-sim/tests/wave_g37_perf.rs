@@ -10,11 +10,13 @@ use std::path::PathBuf;
 use std::process;
 
 use portlight_sim::campaign::{
-    compute_victory_progress, evaluate_milestones, evaluate_victory_closure,
+    compute_victory_progress, evaluate_milestones, evaluate_victory_closure, ActiveLicense,
+    BrokerSite, CompletedContract, CreditBook, HouseBooks, WarehouseSite, PATH_COMMERCIAL_EMPIRE,
+    PATH_LAWFUL_HOUSE, PATH_OCEANIC_REACH, PATH_SHADOW_NETWORK,
 };
-use portlight_sim::content::{content, PricingDef};
+use portlight_sim::content::{content, PricingDef, REGIONS};
 use portlight_sim::economy::{execute_sell_order, quote_sell};
-use portlight_sim::model::CargoItem;
+use portlight_sim::model::{CargoItem, DeferredFee};
 use portlight_sim::save::list_save_slots;
 use portlight_sim::Session;
 
@@ -82,16 +84,32 @@ fn streaming_list_save_slots_handles_non_object_captain_and_large_payloads() {
         r#"{"captain":["not","an","object"],"day":5}"#,
     )
     .unwrap();
+    fs::write(saves.join("bool_cap.json"), r#"{"captain":true,"day":6}"#).unwrap();
+    fs::write(saves.join("num_cap.json"), r#"{"captain":-7,"day":7}"#).unwrap();
+    fs::write(saves.join("uint_cap.json"), r#"{"captain":7,"day":8}"#).unwrap();
+    fs::write(saves.join("flt_cap.json"), r#"{"captain":1.5,"day":9}"#).unwrap();
+    fs::write(saves.join("str_cap.json"), r#"{"captain":"raw","day":10}"#).unwrap();
+    fs::write(saves.join("null_cap.json"), r#"{"captain":null,"day":11}"#).unwrap();
     fs::write(saves.join("array_root.json"), r#"[1, 2, 3]"#).unwrap();
 
     let slots = list_save_slots(&dir);
-    assert_eq!(slots.len(), 2);
-    assert_eq!(slots[0].slot, "non_obj_cap");
-    assert_eq!(slots[0].captain, "");
-    assert_eq!(slots[0].day, 5);
-    assert_eq!(slots[1].slot, "ok");
-    assert_eq!(slots[1].captain, "Kestrel");
-    assert_eq!(slots[1].day, 12);
+    assert_eq!(slots.len(), 8);
+    let ok_slot = slots.iter().find(|s| s.slot == "ok").unwrap();
+    assert_eq!(ok_slot.captain, "Kestrel");
+    assert_eq!(ok_slot.day, 12);
+    for (name, expected_day) in [
+        ("non_obj_cap", 5),
+        ("bool_cap", 6),
+        ("num_cap", 7),
+        ("uint_cap", 8),
+        ("flt_cap", 9),
+        ("str_cap", 10),
+        ("null_cap", 11),
+    ] {
+        let slot = slots.iter().find(|s| s.slot == name).unwrap();
+        assert_eq!(slot.captain, "");
+        assert_eq!(slot.day, expected_day);
+    }
 
     let _ = fs::remove_dir_all(&dir);
 }
@@ -159,6 +177,153 @@ fn victory_closure_matches_full_progress_and_milestones_deduplicate() {
     // produces no duplicates.
     let dup = evaluate_milestones(session.world(), session.books());
     assert!(dup.is_empty());
+}
+
+#[test]
+fn victory_closure_evaluates_all_four_victory_paths_and_skips_completed() {
+    let session = Session::new("Ada", "merchant", 11, None).unwrap();
+    let cat = content();
+    let ei_idx = REGIONS.iter().position(|&r| r == "East Indies").unwrap();
+    let ei_port = cat
+        .ports
+        .iter()
+        .find(|p| p.region == "East Indies")
+        .unwrap()
+        .id
+        .clone();
+    let brig_id = cat
+        .ships
+        .iter()
+        .find(|s| s.ship_class == "brigantine" || s.ship_class == "galleon")
+        .unwrap()
+        .id
+        .clone();
+
+    let mut world = session.world().clone();
+    world.captain.silver = 6000;
+    world.captain.standing.commercial_trust = 50;
+    world.captain.standing.regional = [25, 25, 25, 25, 25];
+    world.captain.standing.regional[ei_idx] = 25;
+    world.captain.standing.heat = [0; 5];
+    world.captain.deferred_fees.push(DeferredFee {
+        fee_type: "emergency_loan".to_string(),
+        amount: 200,
+        day: 1,
+    });
+    if let Some(ship) = world.captain.ship.as_mut() {
+        ship.template_id = brig_id;
+    }
+
+    let mut contracts = Vec::new();
+    for i in 0..10 {
+        contracts.push(CompletedContract {
+            outcome_type: "completed".to_string(),
+            family: if i < 2 {
+                Some("luxury_discreet".to_string())
+            } else {
+                Some("procurement".to_string())
+            },
+            summary: format!("Contract {i}"),
+        });
+    }
+
+    let mut books = HouseBooks {
+        total_buys: 1000,
+        total_sells: 4000,
+        net_profit: 3000,
+        trade_count: 10,
+        completed_contracts: contracts,
+        warehouses: vec![WarehouseSite {
+            port_id: ei_port,
+            active: true,
+        }],
+        brokers: vec![
+            BrokerSite {
+                region: "Mediterranean".to_string(),
+                active: true,
+                tier: "local".to_string(),
+            },
+            BrokerSite {
+                region: "North Atlantic".to_string(),
+                active: true,
+                tier: "local".to_string(),
+            },
+            BrokerSite {
+                region: "East Indies".to_string(),
+                active: true,
+                tier: "local".to_string(),
+            },
+        ],
+        licenses: vec![
+            ActiveLicense {
+                license_id: "high_rep_charter".to_string(),
+                active: true,
+            },
+            ActiveLicense {
+                license_id: "ei_access_charter".to_string(),
+                active: true,
+            },
+            ActiveLicense {
+                license_id: "west_africa_charter".to_string(),
+                active: true,
+            },
+        ],
+        policies: 1,
+        credit: Some(CreditBook {
+            total_borrowed: 500,
+            defaults: 0,
+            active: true,
+            total_repaid: 0,
+        }),
+        credit_owed: 150,
+        ..HouseBooks::default()
+    };
+
+    // With low heat: lawful_house, oceanic_reach, and commercial_empire complete.
+    let first_closure = evaluate_victory_closure(&world, &books);
+    let first_ids: Vec<&str> = first_closure.iter().map(|v| v.path_id.as_str()).collect();
+    assert_eq!(
+        first_ids,
+        vec![
+            PATH_LAWFUL_HOUSE,
+            PATH_OCEANIC_REACH,
+            PATH_COMMERCIAL_EMPIRE
+        ]
+    );
+    assert!(first_closure[0].is_first);
+    assert!(!first_closure[1].is_first);
+
+    // Record those completed paths, remove East Indies broker to exercise the
+    // warehouse fallback in is_oceanic_complete, and raise heat into 10..=40
+    // so shadow_network completes while already-recorded paths are skipped.
+    books.completed_paths.push(first_closure[0].clone());
+    books.completed_paths.push(first_closure[2].clone());
+    books.brokers.retain(|b| b.region != "East Indies");
+    world.captain.standing.heat[0] = 20;
+
+    let second_closure = evaluate_victory_closure(&world, &books);
+    let second_ids: Vec<&str> = second_closure.iter().map(|v| v.path_id.as_str()).collect();
+    assert_eq!(second_ids, vec![PATH_SHADOW_NETWORK, PATH_OCEANIC_REACH]);
+    assert!(!second_closure[0].is_first);
+
+    // Exact parity against compute_victory_progress.
+    let progress = compute_victory_progress(&world, &books);
+    let expected: Vec<&str> = progress
+        .iter()
+        .filter(|p| {
+            p.requirements.iter().all(|r| r.status == "met")
+                && !books
+                    .completed_paths
+                    .iter()
+                    .any(|done| done.path_id == p.path_id)
+        })
+        .map(|p| p.path_id.as_str())
+        .collect();
+    let mut got_sorted = second_ids.clone();
+    let mut exp_sorted = expected;
+    got_sorted.sort_unstable();
+    exp_sorted.sort_unstable();
+    assert_eq!(got_sorted, exp_sorted);
 }
 
 #[test]
