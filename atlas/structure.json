@@ -5593,7 +5593,7 @@
           "path": "crates/portlight-sim/src/encounter.rs"
         },
         {
-          "hash": "0d9a4b29eb13de4aa7b7c47f580868327fbc3dc335244bfe60bbeeda89fd1b94",
+          "hash": "fd61efa690aeb548c9c6c0916d4b7778781fd54170d327e2aaff89ce99cefa5a",
           "path": "crates/portlight-sim/src/error.rs",
           "testsInside": true
         },
@@ -5614,60 +5614,60 @@
             {
               "in": "dock_flagship",
               "kind": "err",
-              "line": 83
+              "line": 84
             },
             {
               "in": "dock_flagship",
               "kind": "err",
-              "line": 90
+              "line": 97
             },
             {
               "in": "board_ship",
               "kind": "err",
-              "line": 98
+              "line": 105
             },
             {
               "in": "board_ship",
               "kind": "err",
-              "line": 106
+              "line": 113
             },
             {
               "in": "transfer_cargo",
               "kind": "err",
-              "line": 136
+              "line": 143
             },
             {
               "in": "transfer_cargo",
               "kind": "err",
-              "line": 141
+              "line": 148
             },
             {
               "in": "transfer_cargo",
               "kind": "err",
-              "line": 144
+              "line": 151
             },
             {
               "in": "transfer_cargo",
               "kind": "err",
-              "line": 153
+              "line": 160
             },
             {
               "in": "transfer_cargo",
               "kind": "err",
-              "line": 170
+              "line": 177
             },
             {
               "in": "sell_docked_ship",
               "kind": "err",
-              "line": 215
+              "line": 222
             },
             {
               "in": "sell_docked_ship",
               "kind": "err",
-              "line": 218
+              "line": 225
             }
           ],
-          "hash": "afd57048e741804dadea79913d8702ed808a772433bd6ce58453c536466bc104",
+          "hash": "3d786e8687a2454d01d03a684972073e76222abc00b7e44802fab771cd760e40",
           "importOrder": [
             "crates/portlight-sim/src/economy.rs",
             "crates/portlight-sim/src/model.rs",
@@ -7389,30 +7389,35 @@
             {
               "in": "depart",
               "kind": "err",
-              "line": 838
+              "line": 837
             },
             {
               "in": "depart",
               "kind": "err",
-              "line": 843
+              "line": 841
             },
             {
               "in": "depart",
               "kind": "err",
-              "line": 861
+              "line": 846
+            },
+            {
+              "in": "depart",
+              "kind": "err",
+              "line": 864
             },
             {
               "in": "advance_day_ext",
               "kind": "err",
-              "line": 1079
+              "line": 1082
             },
             {
               "in": "arrive",
               "kind": "err",
-              "line": 1116
+              "line": 1119
             }
           ],
-          "hash": "cc65ea27d9e135d425a49f2350aca2e51eceb4dd768cf4824b47b2c13d9c0b06",
+          "hash": "bdb20433d5c37f24c40e0c6e3c06d95646d1399d2648149914a259d0d78aefb7",
           "importOrder": [
             "crates/portlight-sim/src/content.rs",
             "crates/portlight-sim/src/economy.rs",
@@ -12233,7 +12238,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "f6c7fcd4481100363e60ab6fa88e1a784a0fd5ef",
+    "commit": "6a82a4f6f5804247a6d4d020d2c8758f3fec7bdb",
     "tracked": 921
   },
   "landings": [

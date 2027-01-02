@@ -29,6 +29,10 @@ pub enum SimError {
         need: i64,
         have: i64,
     },
+    /// A breached ship with zero hull must be repaired before sailing.
+    HullTooLowToSail {
+        have: i64,
+    },
     NeedPortFee {
         fee: i64,
         have: i64,
@@ -188,6 +192,9 @@ impl fmt::Display for SimError {
             Self::NeedSilver { need, have } => write!(f, "Need {need} silver, have {have}"),
             Self::HullTooLowToHunt { need, have } => {
                 write!(f, "Need at least {need} hull to hunt, have {have}. Repair first.")
+            }
+            Self::HullTooLowToSail { have } => {
+                write!(f, "Ship hull is breached ({have} HP). Repair before departing.")
             }
             Self::NeedPortFee { fee, have } => {
                 write!(f, "Need {fee} silver for port fee, have {have}")
@@ -380,6 +387,7 @@ mod tests {
                 have: 50,
             },
             SimError::HullTooLowToHunt { need: 20, have: 10 },
+            SimError::HullTooLowToSail { have: 0 },
             SimError::NeedPortFee { fee: 15, have: 5 },
             SimError::QuantityMustBePositive,
             SimError::QuantityMustBeAPositiveNumber,

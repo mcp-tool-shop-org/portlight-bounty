@@ -833,6 +833,9 @@ pub fn depart(world: &mut World, destination_id: &str, defer_fee: bool) -> Resul
     let Some(ship) = world.captain.ship.as_ref() else {
         return Err(SimError::NoShip);
     };
+    if ship.hull <= 0 {
+        return Err(SimError::HullTooLowToSail { have: ship.hull });
+    }
     if let Some(note) = check_route_suitability(&min_class, &ship.template_id, &ship.name) {
         if note.starts_with("BLOCKED") {
             return Err(SimError::RouteBlocked(note));
@@ -1296,5 +1299,22 @@ mod tests {
         }
         assert!(wore, "hull wear did not fire");
         assert!(hull_max > 20);
+    }
+
+    #[test]
+    fn zero_hull_flagship_cannot_depart_until_repaired() {
+        let mut world = new_game("Ada", "merchant", 42, Some("porto_novo")).expect("game");
+        let silver_before = world.captain.silver;
+        world.captain.ship.as_mut().expect("ship").hull = 0;
+
+        let err = depart(&mut world, "silva_bay", false).unwrap_err();
+        assert_eq!(err, SimError::HullTooLowToSail { have: 0 });
+        assert_eq!(world.voyage.status, VoyageStatus::InPort);
+        assert_eq!(world.captain.silver, silver_before);
+
+        // Once repaired above zero hull, departure succeeds normally
+        world.captain.ship.as_mut().expect("ship").hull = 1;
+        depart(&mut world, "silva_bay", false).expect("repaired ship can depart");
+        assert_eq!(world.voyage.status, VoyageStatus::AtSea);
     }
 }
