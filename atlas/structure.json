@@ -13,11 +13,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "227732cf3d09047b9ea8af76f5bd6c0cccb1ae351aa8a6f9747823233b718025",
+          "hash": "653e910acd4218868fa2be68d6a36504f9c256c7d5fab14c32dfcc9b0f78db46",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "3c59602e37f6bd53b25a6f7c377036e407a4302d761f7f6e37cae6946eef00dd",
+          "hash": "6d847d9f42adeae7e71f06042c0066d0595686566d2a1dddd02ef4a819418ad2",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -11821,6 +11821,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -11908,7 +11928,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -11919,6 +11939,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -12238,7 +12268,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "6a82a4f6f5804247a6d4d020d2c8758f3fec7bdb",
+    "commit": "681fd1048df63d6c7182edb0c0297d97db8937b3",
     "tracked": 921
   },
   "landings": [

@@ -62,7 +62,7 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 3,
+      "changed": 2,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -70,16 +70,23 @@
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 3 files changed content.",
+        "sentence": "2 files changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "f6c7fcd4481100363e60ab6fa88e1a784a0fd5ef",
-      "generatedAt": "2027-01-02T09:32:35.346Z"
+      "commit": "6a82a4f6f5804247a6d4d020d2c8758f3fec7bdb",
+      "generatedAt": "2027-01-02T13:45:16.025Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -164,7 +171,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "6a82a4f6f5804247a6d4d020d2c8758f3fec7bdb",
+  "commit": "681fd1048df63d6c7182edb0c0297d97db8937b3",
   "defaultBranch": "main",
   "derived": "13 parts, mostly Rust (88 files), Python (16), Astro (2), CSS (2), JavaScript (2), PowerShell (2), TypeScript (2), shell (2) and GDScript (1). Work enters through 7 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run portlight. People run the game. fuzz_target_1 and gen_placeholders are commands built from crates/portlight-chart and fuzz (nothing ships them).",
   "doors": [
@@ -326,10 +333,11 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
         "or by hand"
       ]
@@ -533,7 +541,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T13:45:16.025Z",
+  "generatedAt": "2027-01-02T14:26:29.035Z",
   "limits": [
     "2 imports could not be resolved: `crates/portlight-sim/src/memory.rs` imports `md5::Digest`; `crates/portlight-sim/src/memory.rs` imports `md5::Md5`.",
     "7 writes and 12 reads use paths built at run time and are not named here.",
